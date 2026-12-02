@@ -498,6 +498,61 @@ details.fc>summary::-webkit-details-marker{display:none}
 @media(min-width:641px){.cal.c5 li:nth-child(4)::after{content:"→";left:auto;right:-1.3rem;top:50%;bottom:auto;transform:translateY(-50%)}}
 @media(min-width:641px) and (max-width:900px){.cal.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}}
 .loopc.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.loopc.two{grid-template-columns:1fr}}
+#layers{border-top:0;padding-top:0}
+#layers>details.L:first-of-type{border-top:0}
+.lb>details.L:last-child{border-bottom:0}
+#contact{border-top:0}
+/* only big-section dividers */
+.mh,.mh li,.wf li,.panel li,.c6 li,.kg li,.co li,.wkd,.seg th,.seg td,.mx th,.mx td{border:0!important}
+details.L details.L,.lb details.L{border:0!important}
+.mh li,.wf li{padding:.5rem 0}
+.seg td,.mx td{padding-top:.6rem;padding-bottom:.6rem}
+.pace{margin:0 0 .5rem;background:var(--card);border-radius:18px;padding:1rem 1rem .75rem}
+.pace svg{width:100%;height:auto;display:block;overflow:visible}
+.pace .pg{stroke:var(--line);stroke-width:1}
+.pace .pv{stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4;opacity:.6}
+.pace .pt{fill:var(--mute);font-size:11px}
+.pace .lp{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+.pace .ln2{fill:none;stroke:var(--accent);stroke-width:2.5}
+.pace .pp{fill:var(--mute);stroke:var(--card);stroke-width:2}
+.pace .pn{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.pace circle{cursor:default}.pace circle:hover{r:6}
+.pace .pl1,.pace .pl2{fill:var(--ink);font-size:12px;font-weight:500}
+.pace figcaption{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.8rem;color:var(--ink);margin-top:.4rem}
+.pace figcaption i{display:inline-block;width:1.1rem;height:0;border-top:2.5px solid var(--accent);vertical-align:middle;margin-right:.4rem}
+.pace figcaption i.kp{border-top:2px dashed var(--mute)}
+.etl{margin:.75rem 0 2rem;--c-pb:#FBD3A4;--c-pa:var(--accent);--c-pz:var(--ink)}
+.etl .bands{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;margin-bottom:1.6rem}
+.etl .bands span{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:.35rem .5rem;border-radius:999px}
+.etl .bands .pb{background:var(--c-pb);color:#15171B}.etl .bands .pa{background:var(--c-pa);color:#15171B}.etl .bands .pz{background:var(--c-pz);color:var(--bg)}
+.etl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;position:relative}
+.etl ol::before{content:"";position:absolute;left:0;right:0;bottom:2.05rem;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--c-pb) 0%,var(--c-pb) 40%,var(--c-pa) 46%,var(--c-pa) 82%,var(--c-pz) 90%)}
+.etl li{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.etl .ic{width:3.4rem;height:3.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;margin-bottom:-1.7rem;box-shadow:0 0 0 5px var(--bg)}
+.etl .ic svg{width:1.55rem;height:1.55rem;fill:none;stroke:#15171B;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.etl .cd{background:var(--card);width:100%;flex:1;padding:2.3rem .7rem 1.9rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.2rem),50% 100%,0 calc(100% - 1.2rem));border-radius:14px 14px 0 0;display:flex;flex-direction:column;gap:.35rem}
+.etl .ph{display:none;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.etl b{font-weight:600;font-size:.95rem;line-height:1.2}
+.etl .tx{font-size:.78rem;line-height:1.4;color:var(--mute)}
+.etl .dot{width:1rem;height:1rem;border-radius:50%;margin:1rem 0 .5rem;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg)}
+.etl time{font-size:.85rem;font-weight:600;white-space:nowrap}
+.etl .pb .ic,.etl .pb .dot{background:var(--c-pb)}.etl .pa .ic,.etl .pa .dot{background:var(--c-pa)}.etl .pz .ic,.etl .pz .dot{background:var(--c-pz)}
+.etl .pz .ic svg{stroke:var(--bg)}
+.etl .pa time{color:var(--accent)}
+@media (max-width:900px){
+ .etl .bands{display:none}
+ .etl ol{grid-template-columns:1fr;gap:.9rem}
+ .etl ol::before{left:1.7rem;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,var(--c-pb) 0%,var(--c-pb) 40%,var(--c-pa) 46%,var(--c-pa) 82%,var(--c-pz) 92%)}
+ .etl li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:.9rem;text-align:left;align-items:start}
+ .etl .ic{margin:0;grid-row:1/3}
+ .etl time{grid-column:2;grid-row:1;padding-top:.2rem}
+ .etl .cd{grid-column:2;grid-row:2;clip-path:none;border-radius:14px;padding:.8rem .9rem}
+ .etl .dot{display:none}
+ .etl .ph{display:block}
+}
+h1.wide.one{font-size:clamp(1.6rem,3.7vw,3rem);white-space:nowrap}@media(max-width:700px){h1.wide.one{white-space:normal}}
+.etl time small{display:block;font-size:.75rem;font-weight:400;color:var(--mute);margin-top:.1rem}
+@media (min-width:901px){.etl.dated ol::before{bottom:3.12rem}}
 </style>
 </head>
 <body>
@@ -514,16 +569,21 @@ details.fc>summary::-webkit-details-marker{display:none}
 
 
 <header class="hero">
-  <h1 class="wide">Senior Events Growth Manager <span style="white-space:nowrap">— My plan</span></h1>
+  <h1 class="wide one">Senior Events Growth Manager <span style="white-space:nowrap">— My plan</span></h1>
 </header>
 
 <section id="layers">
-  <details class="L" id="s1" open>
-    <summary><span class="ln">01</span><span><span class="lt">The playbook</span><span class="ls">Repeated in every city: target, audience, channels, timeline, attendance, measure</span></span><span class="pl" aria-hidden="true">+</span></summary>
+  <details class="L" id="s1">
+    <summary><span class="ln">01</span><span><span class="lt">The Growth Events Playbook</span><span class="ls">Repeated in every city: target, audience, channels, timeline, attendance, measure</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
       <div class="loopc two">
         <div><span class="label">Reuse</span><b>The same toolkit</b><span class="d">Brief template, Luma page template, internal database campaigns, email sequences, partner map format and scorecard.</span></div>
         <div><span class="label">Adapt</span><b>What changes per city</b><span class="d">Local partners, speakers and leaders, holidays and timing, language and the city's own audience list.</span></div>
+      </div>
+      <h3 class="sub">The event timeline <span class="mut">· T = event day · new city starts at T-16, established city at T-14</span></h3>
+      <div class="etl">
+        <div class="bands"><span class="pb" style="grid-column:1/4">Before the event</span><span class="pa" style="grid-column:4/7">Pull attendance</span><span class="pz" style="grid-column:7/8">After</span></div>
+        <ol><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 11h6M9 15h4"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Brief &amp; audience</b><span class="tx">Targets by source, HubSpot lists, partner and speaker map.</span></div><span class="dot"></span><time>T-16</time></li><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-4l11-5v14L4 14z"/><path d="M15 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 15l1 5h3l-1-4.5"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Launch</b><span class="tx">Luma page, announcement, database invites, partner and sponsor codes.</span></div><span class="dot"></span><time>T-14</time></li><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Build demand</b><span class="tx">Pre-warm events, social, paid &amp; ABM, team offer, plus growth tests.</span></div><span class="dot"></span><time>T-12 → T-4</time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Last push</b><span class="tx">"Who's in the room", price deadline, FOMO to engaged non-buyers.</span></div><span class="dot"></span><time>T-2 wks</time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Reconfirm</b><span class="tx">Reminders, add to calendar, transfer the ticket if they can't come.</span></div><span class="dot"></span><time>T-7 days</time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Event day</b><span class="tx">Check-in synced to HubSpot, live content, leaders at the VIP dinner.</span></div><span class="dot"></span><time>T</time></li><li class="pz"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span><div class="cd"><span class="ph">After the event</span><b>Follow-up &amp; retro</b><span class="tx">Attendees and no-shows on separate tracks, leaders to sales, scorecard, retention flywheel.</span></div><span class="dot"></span><time>T+2 → T+14</time></li></ol>
       </div>
       <h3 class="sub">1 · Target <span class="mut">· example: 400 in the room</span></h3>
       <p class="intro"><b>400 in the room ≈ 470 tickets</b> at an 80–90% show-up, split by source.</p>
@@ -553,18 +613,7 @@ details.fc>summary::-webkit-details-marker{display:none}
       </div>
       <h3 class="sub">3 · Channels <span class="mut">· must-haves for every event</span></h3>
       <ul class="mh"><li><b>Database invites</b><span>past attendees and city lists, by role, seniority and whether they attended</span></li><li><b>Partner co-marketing</b><span>partners promote to their audiences with tracked codes</span></li><li><b>Pre-warm events</b><span>roundtables, VIP dinners and meetups in each city, promoted by ambassadors and the community</span></li><li><b>Social media</b><span>success stories, curated content by job title, and weekly speaker and agenda drops</span></li><li><b>Paid &amp; sponsored media</b><span>LinkedIn by title and account, newsletter sponsorships</span></li><li><b>"New to PlatformCon" ABM</b><span>companies that match the profile but aren't in HubSpot yet, 1:1 for top accounts</span></li><li><b>FOMO push, 2 weeks out</b><span>for contacts with 1–2 touchpoints who haven't registered yet</span></li></ul>
-      <h3 class="sub">4 · Timeline <span class="mut">· T = event day</span></h3>
-      <ol class="cal"><li><time>T-14 wks</time><b>1. Brief</b><span>City, date, capacity, attendance and decision-maker targets, budget.</span></li><li><time>T-14 wks</time><b>2. Audience</b><span>Past attendees and city lists from HubSpot; partner, speaker and leader lists.</span></li><li><time>T-12 wks</time><b>3. Event page</b><span>Luma page with design, content, qualifying questions and the team offer.</span></li><li><time>T-12 → T-1 wk</time><b>4. Campaigns</b><span>Database invites, partners, paid and sponsored media, speaker and agenda drops.</span></li><li><time>T-7 days → T</time><b>5. Attendance</b><span>Reconfirm or release, reminders, logistics, waitlist.</span></li><li><time>T+1 → T+14</time><b>6. Follow-up</b><span>Attendees and no-shows on separate tracks; vendor accounts to sales.</span></li><li><time>T+14</time><b>7. Retro</b><span>Scorecard per channel and partner; update the playbook.</span></li></ol>
-      <h3 class="sub">5 · Attendance <span class="mut">· after they register</span></h3>
-      <p class="intro">Filling the room doesn't end at the ticket: the warm-up is what makes people show up.</p>
-      <ol class="cal c5">
-        <li><time>At purchase</time><b>Lock it in</b><span>Add to calendar, a name on every team seat, agenda by role.</span></li>
-        <li><time>T-4 → T-2 wks</time><b>Warm up</b><span>City roundtable and meetup invites, speaker content.</span></li>
-        <li><time>T-14 days</time><b>Who's in the room</b><span>Companies, roles and speakers attending.</span></li>
-        <li><time>T-7 days</time><b>Reconfirm</b><span>Can't make it? Transfer the ticket to a colleague.</span></li>
-        <li><time>T-2 → T</time><b>Logistics</b><span>Check-in, personal agenda, day-of message.</span></li>
-      </ol>
-      <h3 class="sub">6 · Measure</h3>
+      <h3 class="sub">4 · Measure</h3>
       <ul class="mh">
         <li><b>Weekly pacing</b><span>Tickets vs. the curve of a past edition, by source and persona</span></li>
         <li><b>Efficiency</b><span>Cost per ticket and per attendee, by channel and partner</span></li>
@@ -574,10 +623,10 @@ details.fc>summary::-webkit-details-marker{display:none}
   </details>
 
   <details class="L" id="s2">
-    <summary><span class="ln">02</span><span><span class="lt">New city: Singapore</span><span class="ls">Launch around TOKEN2049, October 2027</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <summary><span class="ln">02</span><span><span class="lt">New City: Singapore</span><span class="ls">Launch around TOKEN2049, October 2027</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
       <div class="sgcal" role="table" aria-label="Singapore launch calendar, September to October 2027">
-        <div class="sgh"><span>September – October 2027</span><span class="leg"><i class="main"></i>Our events <i class="anc"></i>TOKEN2049 <i class="pre"></i>Side events, dinner &amp; follow-up</span></div>
+        <div class="sgh"><span>September – October 2027 <span class="mut" style="font-weight:400;font-size:.8rem">· illustrative dates, built around TOKEN2049</span></span><span class="leg"><i class="main"></i>Our events <i class="anc"></i>TOKEN2049 <i class="pre"></i>Side events, dinner &amp; follow-up</span></div>
         <div class="sgg"><div class="dc "><span class="dn"><b>27</b> Mon · Sep</span></div><div class="dc "><span class="dn"><b>28</b> Tue</span></div><div class="dc pre"><span class="dn"><b>29</b> Wed</span><span class="de">Side event with a local partner</span></div><div class="dc "><span class="dn"><b>30</b> Thu</span></div><div class="dc "><span class="dn"><b>1</b> Fri · Oct</span></div><div class="dc "><span class="dn"><b>2</b> Sat</span></div><div class="dc "><span class="dn"><b>3</b> Sun</span></div><div class="dc "><span class="dn"><b>4</b> Mon</span></div><div class="dc pre"><span class="dn"><b>5</b> Tue</span><span class="de">VIP dinner: platform leaders with sponsors</span></div><div class="dc anc"><span class="dn"><b>6</b> Wed</span><span class="de">TOKEN2049</span></div><div class="dc anc"><span class="dn"><b>7</b> Thu</span><span class="de">TOKEN2049</span></div><div class="dc main"><span class="dn"><b>8</b> Fri</span><span class="de">PlatformCon Singapore</span></div><div class="dc "><span class="dn"><b>9</b> Sat</span></div><div class="dc "><span class="dn"><b>10</b> Sun</span></div><div class="dc main"><span class="dn"><b>11</b> Mon</span><span class="de">AgenticCon Singapore</span></div><div class="dc pre"><span class="dn"><b>12</b> Tue</span><span class="de">Follow-ups + House of Kube push</span></div><div class="dc "><span class="dn"><b>13</b> Wed</span></div><div class="dc "><span class="dn"><b>14</b> Thu</span></div><div class="dc main"><span class="dn"><b>15</b> Fri</span><span class="de">House of Kube · promoted for two weeks before</span></div><div class="dc "><span class="dn"><b>16</b> Sat</span></div><div class="dc "><span class="dn"><b>17</b> Sun</span></div></div>
       </div>
 
@@ -589,12 +638,11 @@ details.fc>summary::-webkit-details-marker{display:none}
         <div><span class="label">Web3 test</span><b>TOKEN2049 week</b><span class="d">Coinbase, Consensys and Chainlink Labs all hire for platform and infrastructure, and 500+ Web3 companies exhibit at TOKEN2049.</span></div>
       </div>
 
-      <h3 class="sub">Before the week: pre-warm</h3>
-      <ul class="mh">
-        <li><b>T-12 weeks</b><span>"Platform Engineering Singapore" meetup, co-hosted with CNCF Singapore or KSUG.AI</span></li>
-        <li><b>T-8 weeks</b><span>Talk in GovTech's STACK community, with a platform team as guest speakers</span></li>
-        <li><b>T-4 weeks</b><span>Leaders track and VIP dinner invites, 1:1</span></li>
-      </ul>
+      <h3 class="sub">Singapore timeline <span class="mut">· new city, starts at T-16 · T = PlatformCon, Fri 8 Oct</span></h3>
+      <div class="etl dated">
+        <div class="bands"><span class="pb" style="grid-column:1/4">Before the event</span><span class="pa" style="grid-column:4/7">Pull attendance</span><span class="pz" style="grid-column:7/8">After</span></div>
+        <ol><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 11h6M9 15h4"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Brief &amp; audience</b><span class="tx">Hunter.io to ~1,000 SG accounts; SG Leaders, Practitioners and APAC alumni lists; partner map.</span></div><span class="dot"></span><time>T-16<small>18 Jun</small></time></li><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-4l11-5v14L4 14z"/><path d="M15 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 15l1 5h3l-1-4.5"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Launch</b><span class="tx">Luma page, announcement, APAC alumni early access, codes for CNCF SG, KSUG.AI and STACK.</span></div><span class="dot"></span><time>T-14<small>2 Jul</small></time></li><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Build demand</b><span class="tx">Partner meetup (T-12), STACK talk (T-8), 3 LinkedIn campaigns, leaders &amp; VIP invites (T-4), growth tests.</span></div><span class="dot"></span><time>T-12 → T-4<small>16 Jul → 10 Sep</small></time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Last push</b><span class="tx">"Who's in the room", side event with a partner on 29 Sep, FOMO to engaged non-buyers.</span></div><span class="dot"></span><time>T-2 wks<small>24 Sep</small></time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Reconfirm</b><span class="tx">Reminders, VIP dinner on 5 Oct, last-mile invites at TOKEN2049 on 6–7 Oct.</span></div><span class="dot"></span><time>T-7 days<small>1 Oct</small></time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Event day</b><span class="tx">PlatformCon Singapore, then AgenticCon on Mon 11 Oct. Check-in synced to HubSpot.</span></div><span class="dot"></span><time>T<small>8 Oct</small></time></li><li class="pz"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span><div class="cd"><span class="ph">After the event</span><b>Follow-up &amp; retro</b><span class="tx">Follow-ups and House of Kube push, House of Kube on 15 Oct, scorecard, APAC alumni for the next city.</span></div><span class="dot"></span><time>T+4 → T+14<small>12 → 22 Oct</small></time></li></ol>
+      </div>
 
       <details class="L" id="sg-hunter">
         <summary><span class="ln">Data</span><span><span class="lt">Building the audience with Hunter.io</span><span class="ls">From zero contacts to a target list</span></span><span class="pl" aria-hidden="true">+</span></summary>
@@ -627,16 +675,14 @@ details.fc>summary::-webkit-details-marker{display:none}
   </details>
 
   <details class="L" id="s3">
-    <summary><span class="ln">03</span><span><span class="lt">Established city: London (and San Francisco)</span><span class="ls">Same canvas, different levers: the audience already exists</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <summary><span class="ln">03</span><span><span class="lt">Established City: London (and San Francisco)</span><span class="ls">Same canvas, different levers: the audience already exists</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
-      <p class="intro">London (22 June 2027) already has an audience. The job is to <b>bring last year's attendees back, add new accounts and move more leaders into the room</b>.</p>
-      <ul class="mh">
-        <li><b>Alumni first</b><span>Early access and an alumni price for past London attendees, leaders first</span></li>
-        <li><b>Sponsors as a channel</b><span>Invite codes for every sponsor, plus their target accounts invited 1:1</span></li>
-        <li><b>Team offer</b><span>"Convince your manager": 20% for 3+ seats, by email</span></li>
-        <li><b>Community</b><span>London meetups and partners as co-hosts of a pre-warm event</span></li>
-        <li><b>KubeCon EU</b><span>A side event or roundtable there to invite European leaders to London</span></li>
-      </ul>
+      <p class="intro">London already has an audience. The job is to <b>bring last year's attendees back, add new accounts and move more leaders into the room</b>.</p>
+      <h3 class="sub">London timeline <span class="mut">· established city, starts at T-14 · T = event day</span></h3>
+      <div class="etl">
+        <div class="bands"><span class="pb" style="grid-column:1/4">Before the event</span><span class="pa" style="grid-column:4/7">Pull attendance</span><span class="pz" style="grid-column:7/8">After</span></div>
+        <ol><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 11h6M9 15h4"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Brief &amp; audience</b><span class="tx">Alumni, last year's no-shows, engaged non-buyers, new UK ICP leaders; sponsor lists.</span></div><span class="dot"></span><time>T-14</time></li><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-4l11-5v14L4 14z"/><path d="M15 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 15l1 5h3l-1-4.5"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Launch</b><span class="tx">Alumni early access and price, leaders first; invite codes for every sponsor.</span></div><span class="dot"></span><time>T-12</time></li><li class="pb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="cd"><span class="ph">Before the event</span><b>Build demand</b><span class="tx">3 LinkedIn campaigns, pre-warm with London meetups, KubeCon EU roundtable, team offer, growth tests.</span></div><span class="dot"></span><time>T-12 → T-4</time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Last push</b><span class="tx">"Who's in the room" with last year's highlights, alumni price deadline, FOMO.</span></div><span class="dot"></span><time>T-2 wks</time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Reconfirm</b><span class="tx">Reminders; transferable tickets, especially for last year's no-shows.</span></div><span class="dot"></span><time>T-7 days</time></li><li class="pa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span><div class="cd"><span class="ph">Pull attendance</span><b>Event day</b><span class="tx">Leaders track and VIP dinner with sponsors; check-in synced to HubSpot.</span></div><span class="dot"></span><time>T</time></li><li class="pz"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span><div class="cd"><span class="ph">After the event</span><b>Follow-up &amp; retro</b><span class="tx">Attendees vs no-shows, leaders to sales, compare with last year, retention flywheel.</span></div><span class="dot"></span><time>T+2 → T+14</time></li></ol>
+      </div>
 
       <details class="L" id="ldn-linkedin">
         <summary><span class="ln">LinkedIn</span><span><span class="lt">Paid campaign: "London is back"</span><span class="ls">Three campaigns, like Singapore; sponsors co-promote with their own codes</span></span><span class="pl" aria-hidden="true">+</span></summary>
@@ -661,7 +707,7 @@ details.fc>summary::-webkit-details-marker{display:none}
   </details>
 
   <details class="L" id="s4">
-    <summary><span class="ln">04</span><span><span class="lt">Side events &amp; House of Kube</span><span class="ls">Acquisition before the main event, and a party that fills the next one</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <summary><span class="ln">04</span><span><span class="lt">Side Events &amp; House of Kube</span><span class="ls">Acquisition before the main event, and a party that fills the next one</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
       <div class="loopc">
         <div><span class="label">Before</span><b>Pre-warm in the city</b><span class="d">Meetups, roundtables and a VIP dinner 4–12 weeks out, co-hosted with local communities and promoted by ambassadors.</span></div>
@@ -681,27 +727,10 @@ details.fc>summary::-webkit-details-marker{display:none}
     </div>
   </details>
 
-  <details class="L" id="s5">
-    <summary><span class="ln">05</span><span><span class="lt">Behind on pacing</span><span class="ls">One month out at 50% of target: diagnose first, then warmest audiences first</span></span><span class="pl" aria-hidden="true">+</span></summary>
-    <div class="lb">
-      <h3 class="sub" style="margin-top:0">First, diagnose</h3>
-      <ul class="mh">
-        <li><b>Is it really behind?</b><span>A large share of tickets usually sells in the last four weeks. Compare with the pacing curve of past editions.</span></li>
-        <li><b>Where is the gap?</b><span>By source, persona and segment: which channel is under its number?</span></li>
-      </ul>
-      <h3 class="sub">Then four weeks of action</h3>
-      <ol class="cal c4">
-        <li><time>Week 1</time><b>Almost-buyers</b><span>Engaged non-buyers, abandoned checkouts and alumni; sponsors pushed to use their codes; speakers share with their networks.</span></li>
-        <li><time>Week 2</time><b>Teams &amp; partners</b><span>Team offer to companies that already have one attendee; partner co-marketing blast; more budget on retargeting and ABM.</span></li>
-        <li><time>Week 3</time><b>Social proof</b><span>"Who's in the room" and a price deadline.</span></li>
-        <li><time>Week 4</time><b>Last call</b><span>Final push, plus targeted complimentary invites for decision makers, so the room is right for sponsors.</span></li>
-      </ol>
-      <p class="note">No broad discounts: they train the audience to wait. Pacing reported daily in the last month.</p>
-    </div>
-  </details>
+  
 
   <details class="L" id="s6">
-    <summary><span class="ln">06</span><span><span class="lt">CRM</span><span class="ls">HubSpot: attendance data, segments, workflows, scoring and attribution</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <summary><span class="ln">05</span><span><span class="lt">CRM, Segmentation &amp; Workflows</span><span class="ls">HubSpot: attendance data, segments, workflows, scoring, attribution and lifecycle</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
       <ol class="wf">
         <li><b>Attendance data</b><span>One record per event (registered, attended, no-show), via properties or HubSpot Marketing Events. Luma syncs to HubSpot through ops (n8n or Zapier). Contacts associated to companies, so results are measured by account.</span></li>
@@ -711,6 +740,13 @@ details.fc>summary::-webkit-details-marker{display:none}
         <li><b>Attribution</b><span>UTM discipline, original vs. latest source, codes per partner and sponsor, and a dashboard of cost per ticket and per attendee by channel.</span></li>
         <li><b>Data hygiene</b><span>Deduplication, job titles normalised into personas, GDPR / PDPA consent, bounces removed.</span></li>
       </ol>
+      <h3 class="sub">Between events <span class="mut">· lifecycle</span></h3>
+      <ul class="mh">
+        <li><b>Attendees → alumni</b><span>Early access and alumni price for the next city; leaders invited to the next VIP dinner</span></li>
+        <li><b>No-show recovery</b><span>"Sorry we missed you": recordings, plus a transferable seat or code for the next event</span></li>
+        <li><b>Engaged, not bought</b><span>Newsletter and content by persona until the next city opens</span></li>
+        <li><b>List health</b><span>Sunset inactive contacts, re-permission before big sends, protect deliverability</span></li>
+      </ul>
       <h3 class="sub">Example: Singapore (new city)</h3>
       <div class="scroll">
             <table class="seg">
@@ -725,7 +761,7 @@ details.fc>summary::-webkit-details-marker{display:none}
             </table>
           </div>
       <ol class="wf">
-            <li><b>T-12 weeks</b><span>Announcement plus a meetup invite, branched by persona.</span></li>
+            <li><b>T-14 weeks</b><span>Announcement plus an invite to the T-12 meetup, branched by persona.</span></li>
             <li><b>+7 days</b><span>Clicked: agenda for their role. No click: moved to the LinkedIn retargeting audience.</span></li>
             <li><b>Attended a meetup</b><span>Tagged "SG · Warm" and given priority access to the team offer.</span></li>
             <li><b>2+ visits to tickets, no purchase</b><span>Leaders: a task for the account owner. Everyone else: FOMO email at T-14.</span></li>
@@ -745,7 +781,7 @@ details.fc>summary::-webkit-details-marker{display:none}
             </table>
           </div>
       <ol class="wf">
-            <li><b>T-16 weeks · Alumni</b><span>Early access; a reminder 7 days before the alumni price ends.</span></li>
+            <li><b>T-14 weeks · Alumni</b><span>Early access; a reminder 7 days before the alumni price ends.</span></li>
             <li><b>No-shows</b><span>"What stopped you?" plus a transferable ticket, so a colleague can come instead.</span></li>
             <li><b>Engaged, not bought</b><span>Agenda by role, then FOMO at T-14 days.</span></li>
             <li><b>New leaders</b><span>A task for the account owner: 1:1 invite to the leaders track or VIP dinner.</span></li>
@@ -755,20 +791,27 @@ details.fc>summary::-webkit-details-marker{display:none}
   </details>
 
   <details class="L" id="s7">
-    <summary><span class="ln">07</span><span><span class="lt">What to test next &amp; the flywheel</span><span class="ls">Top 5 growth initiatives, and the loop that connects them</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <summary><span class="ln">06</span><span><span class="lt">Growth Tests &amp; Retention Flywheel</span><span class="ls">Growth initiatives by effort and reward, and the loop that connects them</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
-      <h3 class="sub" style="margin-top:0">Top 5 tests</h3>
-      <p class="intro">Beyond the must-haves: the five tests I'd start with, ranked by effort and reward.</p>
+      <p class="intro">Beyond the must-haves: what I'd test, ranked by effort and reward.</p>
       <p class="legend"><span class="lv lo">Low</span><span class="lv md">Medium</span><span class="lv mh">Med–High</span><span class="lv hi">High</span></p>
       <div class="scroll">
         <table class="mx">
           <thead><tr><th>Type</th><th>Test</th><th>What I'd do</th><th>Effort</th><th>Reward</th><th>KPI</th></tr></thead>
           <tbody>
-            <tr><td><span class="q bt">Bet</span></td><td><b>"New to PlatformCon" ABM campaign</b></td><td><span>Companies that match the profile but aren't in HubSpot: 1:1 for top accounts, industry sequences, LinkedIn matched audiences and lookalikes.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv hi">High</span></td><td><span>Net-new accounts · leaders from new accounts</span></td></tr>
-            <tr><td><span class="q bt">Bet</span></td><td><b>Side events &amp; roundtables at major dev events</b></td><td><span>Small, invite-only sessions for platform and AI leaders next to KubeCon, AWS re:Invent or Devcon, converting them to PlatformCon and AgenticCon.</span></td><td><span class="lv mh">Med–High</span></td><td><span class="lv md">Medium</span></td><td><span>Decision makers met · registrations after</span></td></tr>
-            <tr><td><span class="q bb">Big bet</span></td><td><b>Leaders track &amp; VIP dinners</b></td><td><span>Invite-only roundtables and dinners in every city, curated with sponsors.</span></td><td><span class="lv mh">Med–High</span></td><td><span class="lv hi">High</span></td><td><span>Decision makers registered and present</span></td></tr>
             <tr><td><span class="q bt">Bet</span></td><td><b><a href="https://ricardojcastro.pt/investmentplanner" target="_blank" rel="noopener">Platform Investment Planner</a></b></td><td><span>An interactive planner for platform leaders, used as a lead magnet: it captures role and company and invites qualified users to the next event.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv md">Medium</span></td><td><span>Qualified leads · registrations from planner users</span></td></tr>
+            <tr><td><span class="q qw">Quick win</span></td><td><b>"Convince your manager" team offer</b></td><td><span>20% for 3+ seats, requested by email, with a ready-made note for the manager. Captures the budget holder in HubSpot.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv md">Medium</span></td><td><span>Seats per order · managers captured</span></td></tr>
+            <tr><td><span class="q qw">Quick win</span></td><td><b>Alumni ticket</b></td><td><span>Early access and an alumni price for past attendees, leaders first.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv md">Medium</span></td><td><span>Share of returning attendees</span></td></tr>
+            <tr><td><span class="q qw">Quick win</span></td><td><b>Sponsor invite codes</b></td><td><span>A code and a copy kit for every sponsor to invite their customers and prospects.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv md">Medium</span></td><td><span>Registrations per sponsor code</span></td></tr>
+            <tr><td><span class="q qw">Quick win</span></td><td><b>"I'm attending" social proof</b></td><td><span>Share cards after registration, plus a speaker kit with personal codes.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv lo">Low</span></td><td><span>Referral share</span></td></tr>
+            <tr><td><span class="q bt">Bet</span></td><td><b>"New to PlatformCon" ABM campaign</b></td><td><span>Companies that match the profile but aren't in HubSpot: 1:1 for top accounts, industry sequences, LinkedIn matched audiences and lookalikes.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv hi">High</span></td><td><span>Net-new accounts · leaders from new accounts</span></td></tr>
+            <tr><td><span class="q bt">Bet</span></td><td><b>KubeCon sponsors charm campaign</b></td><td><span>ABM to leaders at KubeCon sponsor companies, inviting them to bring their own attendee and customer lists with invite codes. Vendor accounts go to sales.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv hi">High</span></td><td><span>Leaders registered · accounts to sales</span></td></tr>
+            <tr><td><span class="q bt">Bet</span></td><td><b>Side events &amp; roundtables at major dev events</b></td><td><span>Small, invite-only sessions for platform and AI leaders next to KubeCon, AWS re:Invent or Devcon, converting them to PlatformCon and AgenticCon.</span></td><td><span class="lv mh">Med–High</span></td><td><span class="lv md">Medium</span></td><td><span>Decision makers met · registrations after</span></td></tr>
+            <tr><td><span class="q bt">Bet</span></td><td><b>"Platform engineering for Web3 infrastructure"</b></td><td><span>A side event for infrastructure and platform leaders during a dev-focused Web3 event, such as Devcon 9 in Lisbon.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv hi">High</span></td><td><span>Qualified share · accounts to sales</span></td></tr>
+            <tr><td><span class="q bt">Bet</span></td><td><b>Ambassador tasks with <a href="https://brandchamp.io/" target="_blank" rel="noopener">BrandChamp</a></b></td><td><span>If it isn't in place yet: give ambassadors and city hosts tasks (share the event, invite their team, post "I'm attending"), with points and rewards tracked in one place.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv md">Medium</span></td><td><span>Tasks completed · registrations per ambassador</span></td></tr>
             <tr><td><span class="q bb">Big bet</span></td><td><b>Growth &amp; retention flywheel</b></td><td><span>The six stages below, run in every city so each event fills the next.</span></td><td><span class="lv mh">Med–High</span></td><td><span class="lv hi">High</span></td><td><span>Repeat attendance · organic share</span></td></tr>
+            <tr><td><span class="q bb">Big bet</span></td><td><b>Leaders track &amp; VIP dinners</b></td><td><span>Invite-only roundtables and dinners in every city, curated with sponsors.</span></td><td><span class="lv mh">Med–High</span></td><td><span class="lv hi">High</span></td><td><span>Decision makers registered and present</span></td></tr>
+            <tr><td><span class="q bx">Big test</span></td><td><b>Top 20 Web3 &amp; blockchain infrastructure companies</b></td><td><span>Coinbase, Consensys, Chainlink Labs and similar: map their platform and AI leaders, invite them 1:1 with the team offer, and track them as sponsor prospects.</span></td><td><span class="lv hi">High</span></td><td><span class="lv hi">High</span></td><td><span>Accounts engaged · leaders registered · sponsor conversations</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -833,32 +876,44 @@ details.fc>summary::-webkit-details-marker{display:none}
           </div>
         </div>
       </div>
-      <details class="L" id="more-tests">
-        <summary><span class="ln">+8</span><span><span class="lt">More tests</span><span class="ls">Quick wins and later bets</span></span><span class="pl" aria-hidden="true">+</span></summary>
-        <div class="lb">
-      <div class="scroll">
-        <table class="mx">
-          <thead><tr><th>Type</th><th>Test</th><th>What I'd do</th><th>Effort</th><th>Reward</th><th>KPI</th></tr></thead>
-          <tbody>
-            <tr><td><span class="q qw">Quick win</span></td><td><b>"Convince your manager" team offer</b></td><td><span>20% for 3+ seats, requested by email, with a ready-made note for the manager. Captures the budget holder in HubSpot.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv md">Medium</span></td><td><span>Seats per order · managers captured</span></td></tr>
-            <tr><td><span class="q qw">Quick win</span></td><td><b>Alumni ticket</b></td><td><span>Early access and an alumni price for past attendees, leaders first.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv md">Medium</span></td><td><span>Share of returning attendees</span></td></tr>
-            <tr><td><span class="q qw">Quick win</span></td><td><b>Sponsor invite codes</b></td><td><span>A code and a copy kit for every sponsor to invite their customers and prospects.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv md">Medium</span></td><td><span>Registrations per sponsor code</span></td></tr>
-            <tr><td><span class="q qw">Quick win</span></td><td><b>"I'm attending" social proof</b></td><td><span>Share cards after registration, plus a speaker kit with personal codes.</span></td><td><span class="lv lo">Low</span></td><td><span class="lv lo">Low</span></td><td><span>Referral share</span></td></tr>
-            <tr><td><span class="q bt">Bet</span></td><td><b>KubeCon sponsors charm campaign</b></td><td><span>ABM to leaders at KubeCon sponsor companies, inviting them to bring their own attendee and customer lists with invite codes. Vendor accounts go to sales.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv hi">High</span></td><td><span>Leaders registered · accounts to sales</span></td></tr>
-            <tr><td><span class="q bt">Bet</span></td><td><b>"Platform engineering for Web3 infrastructure"</b></td><td><span>A side event for infrastructure and platform leaders during a dev-focused Web3 event, such as Devcon 9 in Lisbon.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv hi">High</span></td><td><span>Qualified share · accounts to sales</span></td></tr>
-            <tr><td><span class="q bt">Bet</span></td><td><b>Ambassador tasks with <a href="https://brandchamp.io/" target="_blank" rel="noopener">BrandChamp</a></b></td><td><span>If it isn't in place yet: give ambassadors and city hosts tasks (share the event, invite their team, post "I'm attending"), with points and rewards tracked in one place.</span></td><td><span class="lv md">Medium</span></td><td><span class="lv md">Medium</span></td><td><span>Tasks completed · registrations per ambassador</span></td></tr>
-            <tr><td><span class="q bx">Big test</span></td><td><b>Top 20 Web3 &amp; blockchain infrastructure companies</b></td><td><span>Coinbase, Consensys, Chainlink Labs and similar: map their platform and AI leaders, invite them 1:1 with the team offer, and track them as sponsor prospects.</span></td><td><span class="lv hi">High</span></td><td><span class="lv hi">High</span></td><td><span>Accounts engaged · leaders registered · sponsor conversations</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-        </div>
-      </details>
+      
       
     </div>
   </details>
 
+  <details class="L" id="s5">
+    <summary><span class="ln">07</span><span><span class="lt">Hypothesis: We are behind on pacing</span><span class="ls">One month out at 50% of target: diagnose first, then warmest audiences first</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <div class="lb">
+      <figure class="pace">
+        <svg viewBox="0 0 640 260" role="img" aria-label="Illustrative pacing: past edition reaches 55% of tickets at T-4 weeks; this year is at 50%.">
+          <line x1="44" x2="544" y1="226.0" y2="226.0" class="pg"/><text x="36" y="230.0" text-anchor="end" class="pt">0%</text><line x1="44" x2="544" y1="173.5" y2="173.5" class="pg"/><text x="36" y="177.5" text-anchor="end" class="pt">25%</text><line x1="44" x2="544" y1="121.0" y2="121.0" class="pg"/><text x="36" y="125.0" text-anchor="end" class="pt">50%</text><line x1="44" x2="544" y1="68.5" y2="68.5" class="pg"/><text x="36" y="72.5" text-anchor="end" class="pt">75%</text><line x1="44" x2="544" y1="16.0" y2="16.0" class="pg"/><text x="36" y="20.0" text-anchor="end" class="pt">100%</text><text x="44.0" y="248" text-anchor="middle" class="pt">T-16</text><text x="169.0" y="248" text-anchor="middle" class="pt">T-12</text><text x="294.0" y="248" text-anchor="middle" class="pt">T-8</text><text x="419.0" y="248" text-anchor="middle" class="pt">T-4</text><text x="481.5" y="248" text-anchor="middle" class="pt">T-2</text><text x="544.0" y="248" text-anchor="middle" class="pt">T</text>
+          <line x1="419.0" x2="419.0" y1="16" y2="226" class="pv"/>
+          <path d="M44.0,215.5 L169.0,194.5 L294.0,163.0 L419.0,110.5 L481.5,68.5 L544.0,16.0" class="lp"/>
+          <path d="M44.0,217.6 L169.0,200.8 L294.0,171.4 L419.0,121.0" class="ln2"/>
+          <circle cx="44.0" cy="215.5" r="4" class="pp"><title>Past edition · T-16: 5% of tickets</title></circle><circle cx="169.0" cy="194.5" r="4" class="pp"><title>Past edition · T-12: 15% of tickets</title></circle><circle cx="294.0" cy="163.0" r="4" class="pp"><title>Past edition · T-8: 30% of tickets</title></circle><circle cx="419.0" cy="110.5" r="4" class="pp"><title>Past edition · T-4: 55% of tickets</title></circle><circle cx="481.5" cy="68.5" r="4" class="pp"><title>Past edition · T-2: 75% of tickets</title></circle><circle cx="544.0" cy="16.0" r="4" class="pp"><title>Past edition · T: 100% of tickets</title></circle><circle cx="44.0" cy="217.6" r="4.5" class="pn"><title>This year · T-16: 4% of tickets</title></circle><circle cx="169.0" cy="200.8" r="4.5" class="pn"><title>This year · T-12: 12% of tickets</title></circle><circle cx="294.0" cy="171.4" r="4.5" class="pn"><title>This year · T-8: 26% of tickets</title></circle><circle cx="419.0" cy="121.0" r="4.5" class="pn"><title>This year · T-4: 50% of tickets</title></circle>
+          <text x="552.0" y="20.0" class="pl1">Past edition</text>
+          <text x="429.0" y="139.0" class="pl2">This year: 50%</text>
+        </svg>
+        <figcaption><span><i class="kp"></i>Past edition</span><span><i class="kn"></i>This year</span><span class="mut">Illustrative · share of target tickets sold, by week</span></figcaption>
+      </figure>
+      <h3 class="sub">First, diagnose</h3>
+      <ul class="mh">
+        <li><b>Is it really behind?</b><span>A large share of tickets usually sells in the last four weeks. Compare with the pacing curve of past editions.</span></li>
+        <li><b>Where is the gap?</b><span>By source, persona and segment: which channel is under its number?</span></li>
+      </ul>
+      <h3 class="sub">Then four weeks of action</h3>
+      <ol class="cal c4">
+        <li><time>Week 1</time><b>Almost-buyers</b><span>Engaged non-buyers, abandoned checkouts and alumni; sponsors pushed to use their codes; speakers share with their networks.</span></li>
+        <li><time>Week 2</time><b>Teams &amp; partners</b><span>Team offer to companies that already have one attendee; partner co-marketing blast; more budget on retargeting and ABM.</span></li>
+        <li><time>Week 3</time><b>Social proof</b><span>"Who's in the room" and a price deadline.</span></li>
+        <li><time>Week 4</time><b>Last call</b><span>Final push, plus targeted complimentary invites for decision makers, so the room is right for sponsors.</span></li>
+      </ol>
+      <p class="note">No broad discounts: they train the audience to wait. Pacing reported daily in the last month.</p>
+    </div>
+  </details>
+
   <details class="L" id="s8">
-    <summary><span class="ln">08</span><span><span class="lt">About me &amp; the work</span><span class="ls">Six areas, and the events and campaigns behind them</span></span><span class="pl" aria-hidden="true">+</span></summary>
+    <summary><span class="ln">08</span><span><span class="lt">About Ricardo</span><span class="ls">Six areas, and the events and campaigns behind them</span></span><span class="pl" aria-hidden="true">+</span></summary>
     <div class="lb">
       <div class="g6">
         <details class="c6"><summary><span class="label">ABM</span><h3>ABM &amp; institutional</h3><p>Target accounts, 1:1 outreach and curated rooms for senior audiences.</p><span class="pm" aria-hidden="true">+</span></summary><ul><li>VIP dinners and institutional side events with Mercado Bitcoin, Tyr Capital and Midas</li><li>Institutional newsletter and webinars ("Bitcoin as collateral")</li><li>Paid media: LinkedIn Ads and newsletter banners</li><li>Co-marketing with institutional partners</li><li>Lead magnets: Bitcoin Intelligence Tool, Lead Capture Tool</li></ul></details>
@@ -952,7 +1007,6 @@ details.fc>summary::-webkit-details-marker{display:none}
 
 
 
-<p class="note" style="text-align:center;margin:2rem auto 0"><a href="pe-old">Previous version (OLD)</a></p>
 <section id="contact">
   <div class="sh">
     <h2>Contact</h2>
