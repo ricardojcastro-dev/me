@@ -526,6 +526,51 @@ table.ckt tr.past td{color:var(--mute)}
 table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:.78rem}
 .srct td.bud{text-align:right;color:var(--mute);font-size:.85rem;white-space:nowrap}
 @media (max-width:900px){.wiz .wz1{grid-template-columns:1fr 1fr}.budg{grid-template-columns:1fr}}
+details.tlc>summary{list-style:none;cursor:pointer;margin:0}
+details.tlc>summary::-webkit-details-marker{display:none}
+details.tlc>summary .tlx{margin-left:auto;display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--soft);color:var(--accent);align-items:center;justify-content:center;font-weight:600;transition:transform .2s}
+details.tlc[open]>summary .tlx{transform:rotate(45deg)}
+details.tlc[open]>summary{margin-bottom:.6rem}
+.tlbar{display:flex;justify-content:flex-end;margin-bottom:.4rem}
+.srct td.bud .unit{display:inline-block}.srct td.bud .unit span{left:.5rem;right:auto}
+.srct td.bud input{width:6.2rem;text-align:right;padding:.3rem .4rem .3rem 1.5rem;border:1px solid var(--line);background:var(--bg);font-size:.88rem}
+.srct td.bud input::placeholder{color:var(--mute);opacity:.8}
+.srct tr.tot td.bud{padding-right:.5rem;font-weight:600;color:var(--ink)}
+.budwarn{color:#E3295C!important}
+@media (max-width:560px){
+ #src tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto 2rem;align-items:center;column-gap:.4rem}
+ #src tr>:first-child{grid-column:1/-1}
+ #src tr:not(:first-child){border-top:1px solid var(--line);padding-top:.3rem}
+ #src th:empty,#src tr.tot td:nth-child(2){display:block}
+ .srct td.bud input{width:5.4rem}}
+/* growth loop */
+.fw{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:2rem 3rem;align-items:start}
+@media (max-width:900px){.fw{grid-template-columns:1fr}}
+.wheel{position:relative;width:100%;max-width:26rem;margin:0 auto;aspect-ratio:1}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%}
+.w6 .ring{fill:none;stroke:var(--line);stroke-width:.5;stroke-dasharray:1.2 1.6}
+.w6 .seg6{fill:none;stroke:var(--accent);stroke-width:.9;stroke-linecap:round}
+.wheel .core{position:absolute;inset:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;background:var(--card)}
+.wheel .core b{font-weight:500;font-size:clamp(.95rem,2.4vw,1.15rem);line-height:1.2;letter-spacing:-.01em}
+.wheel .core span{font-size:.75rem;color:var(--mute);margin-top:.3rem}
+.wheel .fwn{position:absolute;transform:translate(-50%,-50%);min-width:5.6rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:clamp(.78rem,1.9vw,.92rem);font-weight:600;line-height:1.15;cursor:pointer;display:flex;flex-direction:row;gap:.35rem;align-items:center;justify-content:center;padding:.55rem .95rem;white-space:nowrap;box-shadow:0 1px 0 var(--line);transition:border-color .2s,background .2s}
+.wheel .fwn em{font-style:normal;color:var(--accent);font-weight:600;font-size:.78em}
+.wheel .fwn:hover{border-color:var(--accent)}
+.wheel .fwn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.wheel .fwn[aria-selected="true"] em{color:#fff}
+@media (max-width:480px){.wheel .fwn{min-width:0;padding:.45rem .7rem}}
+.fwp{background:var(--card);border-radius:18px;padding:clamp(1.25rem,3vw,1.75rem)}
+.fwp .fwl{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.fwp h3{margin:.4rem 0 .5rem;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:500;letter-spacing:-.025em}
+.fwp ul{margin:0;padding:0;list-style:none}
+.fwp li{padding:.6rem 0;font-size:.95rem}
+.fwp li b{font-weight:500}.fwp li span{color:var(--mute)}
+.fwp .who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.fwp .who span{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--soft);color:var(--mute)}
+.fwp .who span.me{background:var(--accent);color:#fff;font-weight:500}
+.fwp .fwk{margin-top:1rem;font-size:.88rem;color:var(--mute)}
+.fwp .fwk.res{margin-top:.9rem;color:var(--ink)}
+.fwp .fwk b{font-weight:600}
 </style>
 </head>
 <body>
@@ -543,15 +588,6 @@ table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:
   <button class="btn" id="b-blank" type="button" aria-expanded="false" aria-controls="wiz">Start from scratch</button>
   <button class="btn ghost" id="b-opps" type="button" aria-expanded="false" aria-controls="opps">Find opportunities</button>
   <div class="saved"><span id="savedl">Not saved yet</span><button class="linkbtn" id="b-reset" type="button">Reset draft</button></div>
-  <div class="exrow"><span class="exh">Examples</span><div class="exg"><span class="lbl">PlatformCon</span>
-  <button class="ex" type="button" data-sc="ldn" aria-pressed="false">London<small>Established market</small></button>
-  <button class="ex" type="button" data-sc="sg" aria-pressed="false">Singapore<small>Pilot</small></button></div>
-  <div class="exg"><span class="lbl">AgenticCon</span>
-  <button class="ex" type="button" data-sc="ag" aria-pressed="false">New York<small>Second brand, same city</small></button></div>
-  <div class="exg"><span class="lbl">Side events</span>
-  <button class="ex" type="button" data-sc="side" aria-pressed="false">Leaders roundtable<small>During KubeCon EU</small></button></div>
-  <div class="exg"><span class="lbl">House of Kube</span>
-  <button class="ex" type="button" data-sc="hok" aria-pressed="false">Party at re:Invent<small>Top of the funnel</small></button></div></div>
 </div>
 <div class="confirm" id="confirm" role="alertdialog" aria-live="polite" aria-labelledby="confirm-t">
   <span id="confirm-t"></span>
@@ -608,6 +644,7 @@ table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:
   <button role="tab" data-p="camp" aria-selected="false"><em>3</em>Campaigns</button>
   <button role="tab" data-p="att" aria-selected="false"><em>4</em>Attendance</button>
   <button role="tab" data-p="meas" aria-selected="false"><em>5</em>Measure</button>
+  <button role="tab" data-p="loop" aria-selected="false"><em>6</em>Growth loop</button>
   <button role="tab" data-p="exp" class="expb" aria-selected="false">Export playbook ↗</button>
 </div>
 
@@ -641,8 +678,8 @@ table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:
         <div class="full"><label class="f" for="f-type">Market</label>
           <select id="f-type" data-k="mtype"><option value="first">First edition in this city · starts at T-16</option><option value="est">Established market · starts at T-14</option><option value="pilot">Pilot · small partner-led test</option></select></div>
         <div><label class="f" for="f-budget">Budget</label><div class="cur"><select id="f-cur" data-k="cur" aria-label="Currency"><option>€</option><option>£</option><option>$</option><option>S$</option></select><input type="number" id="f-budget" data-k="budget" min="0" placeholder="0"></div></div>
-        <div><label class="f" for="f-price" data-lbl="price">Average ticket price</label><input type="number" id="f-price" data-k="price" min="0" placeholder="0"></div>
-        <div class="full"><label class="f" for="f-cac"><span data-lbl="cacl">Max acquisition cost, as a share of the ticket price</span> <b class="rv" id="cac-v">30%</b></label><input type="range" id="f-cac" data-k="cacPct" min="5" max="100" step="5"></div>
+        <div id="price-w"><label class="f" for="f-price" data-lbl="price">Average ticket price</label><input type="number" id="f-price" data-k="price" min="0" placeholder="0"></div>
+        <div class="full" id="cac-w"><label class="f" for="f-cac"><span data-lbl="cacl">Max acquisition cost, as a share of the ticket price</span> <b class="rv" id="cac-v">30%</b></label><input type="range" id="f-cac" data-k="cacPct" min="5" max="100" step="5"></div>
       </div>
     </div>
     <div>
@@ -674,11 +711,12 @@ table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:
       <li><b>Decision rule:</b> if most buyers simply switch from PlatformCon, stop the cross-sell and move budget to AI-only audiences.</li>
     </ul>
   </div>
-  <div class="card tlc">
-    <div class="tlh"><h3 style="margin:0">Timeline</h3><span class="note" id="tl-hint" style="margin:0">T = event day</span><button class="btn ghost sm" id="b-tled" type="button" aria-pressed="false">Edit</button></div>
+  <details class="card tlc" id="tl-d">
+    <summary class="tlh"><h3 style="margin:0">Timeline</h3><span class="note" id="tl-hint" style="margin:0">T = event day</span><span class="tlx" aria-hidden="true">+</span></summary>
+    <div class="tlbar"><button class="btn ghost sm" id="b-tled" type="button" aria-pressed="false">Edit</button></div>
     <ol class="tl2" id="tl"></ol>
     <div class="pbbar" id="tl-tools" hidden><button class="btn ghost sm" id="b-tladd" type="button">+ Add task</button><button class="linkbtn" id="b-tlreset" type="button">Reset to default timeline</button><span class="note" style="margin:0">Number = days from event day (negative = before). Drag tasks to move them; the date follows.</span></div>
-  </div>
+  </details>
   <div class="nextp"><button class="btn" data-go="aud">Next: audience →</button></div>
 </section>
 
@@ -809,6 +847,71 @@ table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:
   </div>
   <div class="card" style="margin-top:1rem"><h3>What we report, and when</h3><table class="ckt" id="m-kpi"></table></div>
   <div class="card" style="margin-top:1rem"><h3>If we're behind</h3><div id="m-behind"></div></div>
+  <div class="nextp"><button class="btn" data-go="loop">Next: growth loop →</button></div>
+</section>
+
+<!-- 6 GROWTH LOOP -->
+<section class="panel" id="p-loop">
+  <div class="sech"><h2>The flywheel <span style="color:var(--mute);font-weight:400">· every event fills the next one</span></h2><p class="sub">Select a stage.</p></div>
+  <div class="fw">
+    <div class="wheel w6" role="tablist" aria-label="Flywheel stages">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><marker id="ah6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7F51FF"/></marker></defs>
+        <circle class="ring" cx="50" cy="50" r="34"/>
+        <path class="seg6" d="M59.6 17.4 A34 34 0 0 1 77.3 30.1" marker-end="url(#ah6)"/>
+        <path class="seg6" d="M84 45 A34 34 0 0 1 82 62" marker-end="url(#ah6)"/>
+        <path class="seg6" d="M76 73 A34 34 0 0 1 60 82.5" marker-end="url(#ah6)"/>
+        <path class="seg6" d="M40.4 82.6 A34 34 0 0 1 22.7 69.9" marker-end="url(#ah6)"/>
+        <path class="seg6" d="M16 55 A34 34 0 0 1 18 38" marker-end="url(#ah6)"/>
+        <path class="seg6" d="M24 27 A34 34 0 0 1 40 17.5" marker-end="url(#ah6)"/>
+      </svg>
+      <div class="core"><b>Qualified<br>audience</b><span>growth</span></div>
+    </div>
+    <div class="fwp" id="fw-panel">
+      <div data-stage="1">
+        <span class="fwl">Stage 1</span><h3>Attract</h3>
+        <ul><li><b>New to PlatformCon ABM</b> <span>companies that match the profile but aren't in HubSpot yet</span></li><li><b>Sponsors' target accounts</b> <span>decision makers invited 1:1</span></li><li><b>Charm campaign</b> <span>leaders at companies sponsoring KubeCon and major AI and crypto events</span></li><li><b>Co-marketing</b> <span>partners and communities in each city</span></li><li><b>Database invites</b> <span>by role, seniority and city</span></li><li><b>Paid and sponsored media</b> <span>LinkedIn, banners and newsletter sponsorships</span></li></ul>
+        <p class="fwk res"><b>What happens:</b> New qualified contacts and accounts enter HubSpot.</p>
+        <div class="who"><span class="me">Me: owner</span><span>Performance</span><span>Lifecycle</span><span>Partners</span></div>
+        <p class="fwk"><b>Measure:</b> net-new accounts · decision makers by source</p>
+      </div>
+      <div data-stage="2">
+        <span class="fwl">Stage 2</span><h3>Register</h3>
+        <ul><li><b>Luma page</b> <span>design, content and qualifying questions</span></li><li><b>"Convince your manager"</b> <span>20% team offer by email, with a note for the manager</span></li><li><b>Alumni ticket</b> <span>early access for past attendees</span></li><li><b>Weekly drops</b> <span>speakers and agenda</span></li></ul>
+        <p class="fwk res"><b>What happens:</b> Teams register together, and we capture the budget holder.</p>
+        <div class="who"><span class="me">Me: owner</span><span>Design</span><span>Content</span></div>
+        <p class="fwk"><b>Measure:</b> page conversion · seats per order · qualified share</p>
+      </div>
+      <div data-stage="3">
+        <span class="fwl">Stage 3</span><h3>Attend</h3>
+        <ul><li><b>Leaders track and VIP dinners</b> <span>a reason for decision makers to come</span></li><li><b>Reconfirm or release</b> <span>48h before, plus reminders, calendar holds and a waitlist</span></li><li><b>Check-in synced to HubSpot</b> <span>for every attendee</span></li></ul>
+        <p class="fwk res"><b>What happens:</b> Decision makers in the room, and reliable attendance data.</p>
+        <div class="who"><span class="me">Me: owner</span><span>Lifecycle</span><span>Events team</span></div>
+        <p class="fwk"><b>Measure:</b> attendance rate · decision makers present</p>
+      </div>
+      <div data-stage="4">
+        <span class="fwl">Stage 4</span><h3>Engage</h3>
+        <ul><li><b>Follow-ups</b> <span>one track for attendees, another for no-shows</span></li><li><b>Success stories</b> <span>use cases from attendees and speakers</span></li><li><b>City rhythm</b> <span>Luma city calendars, meetups and newsletter blocks</span></li><li><b>Audience profile</b> <span>handed to sponsorship</span></li></ul>
+        <p class="fwk res"><b>What happens:</b> The audience stays warm, and its stories feed the next Attract.</p>
+        <div class="who"><span class="me">Me: owner</span><span>Lifecycle</span><span>Content</span><span>Sponsorship</span></div>
+        <p class="fwk"><b>Measure:</b> engaged share of each city's audience</p>
+      </div>
+      <div data-stage="5">
+        <span class="fwl">Stage 5</span><h3>Advocate</h3>
+        <ul><li><b>Speaker kit</b> <span>"I'm speaking" cards and personal codes</span></li><li><b>"I'm attending" cards</b> <span>for every registrant</span></li><li><b>City hosts</b> <span>ambassadors and meetup organisers co-host warm-up meetups</span></li></ul>
+        <p class="fwk res"><b>What happens:</b> Attendees and speakers promote the next event.</p>
+        <div class="who"><span class="me">Me: owner</span><span>Community</span><span>Content</span></div>
+        <p class="fwk"><b>Measure:</b> active advocates per city · repeat attendance</p>
+      </div>
+      <div data-stage="6">
+        <span class="fwl">Stage 6</span><h3>Refer</h3>
+        <ul><li><b>Referrals and team invites</b> <span>"bring your platform lead"</span></li><li><b>Best partners back</b> <span>for the next event</span></li><li><b>Accounts to sales</b> <span>vendor accounts passed on as sponsor prospects</span></li><li><b>Learn and re-segment</b> <span>update scores and rank channels by cost per attendee</span></li></ul>
+        <p class="fwk res"><b>What happens:</b> Cheaper, more qualified acquisition, and a sponsor pipeline. Back to Attract.</p>
+        <div class="who"><span class="me">Me: owner</span><span>Partners</span><span>Sales</span><span>Ops</span></div>
+        <p class="fwk"><b>Measure:</b> referral and partner share · accounts to sales</p>
+      </div>
+    </div>
+  </div>
   <div class="nextp"><button class="btn" data-go="exp">Export playbook →</button></div>
 </section>
 
@@ -1040,26 +1143,30 @@ const ETN={pc:'PlatformCon',ag:'AgenticCon',side:'Side event',hok:'House of Kube
 function LBL(){return st.tix==='free'?{u:'registrations',U:'Registrations',one:'registration',sold:'Registrations so far',su:'Show-up rate',reg:'Registered',lo:'registered',usold:'registrations so far',price:'Main-event ticket price',cacl:'Max acquisition cost, as a share of what a registration is worth'}:{u:'paid tickets',U:'Paid tickets',one:'paid ticket',sold:'Paid tickets sold',su:'Paid show-up rate',reg:'Paid',lo:'paid',usold:'paid tickets sold',price:'Average ticket price',cacl:'Max acquisition cost, as a share of the ticket price'}}
 function relabel(){const w=LBL();$$('[data-lbl]').forEach(e=>{const v=w[e.dataset.lbl];if(v!=null&&e.textContent!==v)e.textContent=v})}
 const money=v=>(st.cur||'€')+Math.round(v).toLocaleString('en-GB');
-function budg(){const m=maths(),f=st.tix==='free';const B=Math.max(0,num(st.budget,0)),pr=Math.max(0,num(st.price,0)),cp=Math.min(100,Math.max(0,num(st.cacPct,30)))/100,cv=Math.min(100,Math.max(0,num(st.conv,10)))/100;
- const val=f?pr*m.psu*cv:pr,max=val*cp,per=m.need?B/m.need:null,cap=max*m.need;return{B,pr,cp,cv,val,max,per,cap,f,m}}
-function srcBudget(){const b=budg();const ps=st.mix.map(r=>Math.max(0,num(r[1],0)));const sum=ps.reduce((a,c)=>a+c,0)||1;return ps.map(x=>b.B*x/sum)}
+function budg(){const m=maths(),f=st.tix==='free';const exMain=Math.round(m.atIn*Math.min(100,Math.max(0,num(st.conv,10)))/100);const B=Math.max(0,num(st.budget,0)),pr=Math.max(0,num(st.price,0)),cp=Math.min(100,Math.max(0,num(st.cacPct,30)))/100,cv=Math.min(100,Math.max(0,num(st.conv,10)))/100;
+ const val=f?pr*m.psu*cv:pr,max=val*cp,per=m.need?B/m.need:null,cap=max*m.need;return{B,pr,cp,cv,val,max,per,cap,f,m,exMain}}
+const isMan=r=>r[2]!=null&&String(r[2]).trim()!==''&&isFinite(parseFloat(r[2]));
+function srcBudget(){const b=budg();const man=st.mix.map(isMan);const manSum=st.mix.reduce((a,r,i)=>a+(man[i]?Math.max(0,num(r[2],0)):0),0);const rest=Math.max(0,b.B-manSum);
+ const ps=st.mix.map((r,i)=>man[i]?0:Math.max(0,num(r[1],0)));const sum=ps.reduce((a,c)=>a+c,0);return st.mix.map((r,i)=>man[i]?Math.max(0,num(r[2],0)):(sum?rest*ps[i]/sum:0))}
+function budSum(){const sb=srcBudget();return{tot:sb.reduce((a,c)=>a+c,0),man:st.mix.some(isMan),over:st.mix.reduce((a,r)=>a+(isMan(r)?Math.max(0,num(r[2],0)):0),0)-Math.max(0,num(st.budget,0))}}
 const PAIDRX=/paid|abm|ads|linkedin|media/i;
 function paidPool(){const sb=srcBudget();return{amt:st.mix.reduce((a,r,i)=>a+(PAIDRX.test(r[0])?sb[i]:0),0),names:st.mix.filter(r=>PAIDRX.test(r[0])).map(r=>r[0])}}
 function verdict(){const b=budg(),w=LBL();if(!b.B)return{c:'',t:'Add a budget to see the cost per '+w.one+'.'};if(!b.m.need)return{c:'ok',t:'Target covered: no acquisition spend needed for more '+w.u+'.'};
+ if(b.f)return{c:'',t:`${money(b.per)} per remaining registration${b.exMain?`, about ${money(b.B/b.exMain)} per expected main-event ticket (${b.exMain} at ${Math.round(b.cv*100)}% conversion)`:''}.`};
  if(!b.pr)return{c:'',t:`${money(b.per)} per remaining ${w.one}. Add ${st.tix==='free'?'the main-event ticket price':'the ticket price'} to see the ceiling.`};
  if(b.per<=b.max)return{c:'ok',t:`Fits: ${money(b.per)} per remaining ${w.one}, under the ${money(b.max)} ceiling.`};
  return{c:'bad',t:`${money(b.per)} per remaining ${w.one} is above the ${money(b.max)} ceiling. Spend at most ${money(b.cap)} on acquisition (${money(b.max)} × ${b.m.need}); the rest must come from free channels, or move the budget to another event.`}}
 function renderBudg(){const b=budg(),w=LBL(),v=verdict();
- $('#budg').innerHTML=`<div class="budg"><div><b>${b.B?money(b.B):'–'}</b><span>budget</span></div><div><b>${b.B&&b.per!=null?money(b.per):'–'}</b><span>per remaining ${w.one}</span></div><div><b>${b.pr?money(b.max):'–'}</b><span>max sensible cost per ${w.one}</span></div></div><p class="verdict ${v.c}">${esc(v.t)}${b.f&&b.pr?` A registration is worth ~${money(b.val)}: ${money(b.pr)} × ${Math.round(b.m.psu*100)}% show-up × ${Math.round(b.cv*100)}% conversion.`:''}</p>`}
+ $('#budg').innerHTML=`<div class="budg"><div><b>${b.B?money(b.B):'–'}</b><span>budget</span></div><div><b>${b.B&&b.per!=null?money(b.per):'–'}</b><span>per remaining ${w.one}</span></div>${b.f?`<div><b>${b.B&&b.exMain?money(b.B/b.exMain):'–'}</b><span>per expected main-event ticket</span></div>`:`<div><b>${b.pr?money(b.max):'–'}</b><span>max sensible cost per ${w.one}</span></div>`}</div><p class="verdict ${v.c}">${esc(v.t)}</p>`}
 /* ---------------- setup ---------------- */
 function syncInputs(){$$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='radio')el.checked=st[k]===el.value;else if(el.type==='checkbox')el.checked=!!st[k];else el.value=st[k]==null?'':st[k]});
  $$('.entry .ex').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===st.sc));$('#fict').hidden=st.sc==='blank'||!SC[st.sc];sliders()}
 function sliders(){$('#cac-v').textContent=Math.round(num(st.cacPct,30))+'%';$('#conv-v').textContent=Math.round(num(st.conv,10))+'%';$('#psu-v').textContent=Math.round(num(st.psu,85))+'%';$('#csu-v').textContent=Math.round(num(st.csu,60))+'%'}
 function renderSrc(){const m=maths();const {alloc}=allocate(m.need,st.mix);const mx=Math.max(...st.mix.map(x=>num(x[1],0)),1);
- $('#src').innerHTML=`<tr><th>Source</th><th style="text-align:right">Share</th><th style="text-align:right" data-lbl="U">${LBL().U}</th><th style="text-align:right">Budget</th><th></th></tr>`+st.mix.map((r,i)=>`<tr><td><input type="text" data-mix="${i}" data-f="0" value="${esc(r[0])}" aria-label="Source name"><div class="bar"><i style="width:${Math.min(100,num(r[1],0)*100/mx)}%"></i></div></td><td class="pct"><div class="unit"><input type="number" data-mix="${i}" data-f="1" value="${esc(r[1])}" min="0" max="100" aria-label="Share of ${esc(r[0])}"><span>%</span></div></td><td class="n" data-alloc="${i}">${alloc[i]}</td><td class="bud" data-bud="${i}"></td><td><button class="rmb" type="button" data-rms="${i}" aria-label="Remove ${esc(r[0])}">×</button></td></tr>`).join('')+`<tr class="tot"><td>Total still needed</td><td></td><td class="n" id="src-tot">${alloc.reduce((a,b)=>a+b,0)}</td><td class="bud" id="bud-tot"></td><td></td></tr>`;updSrcNums()}
-function updSrcNums(){const m=maths();const {alloc}=allocate(m.need,st.mix);alloc.forEach((a,i)=>{const c=$(`[data-alloc="${i}"]`);if(c)c.textContent=a});const t=$('#src-tot');if(t)t.textContent=alloc.reduce((a,b)=>a+b,0);const sb=srcBudget(),hasB=num(st.budget,0)>0;sb.forEach((v,i)=>{const c=$(`[data-bud="${i}"]`);if(c)c.textContent=hasB?money(v):'–'});const bt=$('#bud-tot');if(bt)bt.textContent=hasB?money(num(st.budget,0)):'–';const mx=Math.max(...st.mix.map(x=>num(x[1],0)),1);$$('#src .bar i').forEach((b,i)=>b.style.width=Math.min(100,num(st.mix[i][1],0)*100/mx)+'%');mixHint()}
-function mixHint(){const s=st.mix.reduce((a,r)=>a+Math.max(0,num(r[1],0)),0);$('#mixsum').textContent=s===100?'Shares add up to 100%.':`Shares add up to ${s}%; tickets are scaled to 100%.`}
-function renderSetup(){const m=maths(),d=eventDate();relabel();const fr=st.tix==='free';$('#conv-w').hidden=!fr;$('#k-cvw').hidden=!fr;$('#kpi2').style.gridTemplateColumns=fr?'repeat(3,minmax(0,1fr))':'1fr 1fr';$('#k-cv').textContent=Math.round(m.atIn*Math.min(100,Math.max(0,num(st.conv,10)))/100);$('#ag-note').hidden=st.etype!=='ag';
+ $('#src').innerHTML=`<tr><th>Source</th><th style="text-align:right">Share</th><th style="text-align:right" data-lbl="U">${LBL().U}</th><th style="text-align:right">Budget</th><th></th></tr>`+st.mix.map((r,i)=>`<tr><td><input type="text" data-mix="${i}" data-f="0" value="${esc(r[0])}" aria-label="Source name"><div class="bar"><i style="width:${Math.min(100,num(r[1],0)*100/mx)}%"></i></div></td><td class="pct"><div class="unit"><input type="number" data-mix="${i}" data-f="1" value="${esc(r[1])}" min="0" max="100" aria-label="Share of ${esc(r[0])}"><span>%</span></div></td><td class="n" data-alloc="${i}">${alloc[i]}</td><td class="bud"><div class="unit"><span>${esc(st.cur||"€")}</span><input type="number" min="0" step="100" data-mix="${i}" data-f="2" value="${isMan(r)?esc(r[2]):''}" aria-label="Budget for ${esc(r[0])}"></div></td><td><button class="rmb" type="button" data-rms="${i}" aria-label="Remove ${esc(r[0])}">×</button></td></tr>`).join('')+`<tr class="tot"><td>Total</td><td></td><td class="n" id="src-tot">${alloc.reduce((a,b)=>a+b,0)}</td><td class="bud" id="bud-tot"></td><td></td></tr>`;updSrcNums()}
+function updSrcNums(){const m=maths();const {alloc}=allocate(m.need,st.mix);alloc.forEach((a,i)=>{const c=$(`[data-alloc="${i}"]`);if(c)c.textContent=a});const t=$('#src-tot');if(t)t.textContent=alloc.reduce((a,b)=>a+b,0);const sb=srcBudget(),bs=budSum();sb.forEach((v,i)=>{const c=$(`#src input[data-f="2"][data-mix="${i}"]`);if(c)c.placeholder=Math.round(v).toLocaleString('en-GB')});$$('#src td.bud .unit span').forEach(x=>x.textContent=st.cur||'€');const bt=$('#bud-tot');if(bt){bt.textContent=bs.tot||bs.man?money(bs.tot):'–';bt.classList.toggle('budwarn',bs.over>0)}const mx=Math.max(...st.mix.map(x=>num(x[1],0)),1);$$('#src .bar i').forEach((b,i)=>b.style.width=Math.min(100,num(st.mix[i][1],0)*100/mx)+'%');mixHint()}
+function mixHint(){const s=st.mix.reduce((a,r)=>a+Math.max(0,num(r[1],0)),0);const bs=budSum();$('#mixsum').innerHTML=(s===100?'Shares add up to 100%.':`Shares add up to ${s}%; tickets are scaled to 100%.`)+' '+(bs.over>0?`<span class="budwarn">Source budgets are ${money(bs.over)} over the total.</span>`:(num(st.budget,0)>0||bs.man?'Budget follows the shares; type an amount to set it by hand.':''))}
+function renderSetup(){const m=maths(),d=eventDate();relabel();const fr=st.tix==='free';$('#conv-w').hidden=!fr;$('#k-cvw').hidden=!fr;$('#kpi2').style.gridTemplateColumns=fr?'repeat(3,minmax(0,1fr))':'1fr 1fr';$('#k-cv').textContent=Math.round(m.atIn*Math.min(100,Math.max(0,num(st.conv,10)))/100);$('#ag-note').hidden=st.etype!=='ag';$('#price-w').hidden=fr;$('#cac-w').hidden=fr;
  $('#k-need').textContent=m.need;$('#k-req').textContent=m.req;$('#k-now').textContent=Math.round(m.nowIn);$('#k-at').textContent=Math.round(m.atIn);
  $('#k-wk').textContent=d?Math.max(0,Math.ceil((d-TODAY)/(7*864e5))):'–';updSrcNums();
  const pct=x=>Math.round(x*100)+'%';let c;
@@ -1277,7 +1384,7 @@ function playbook(){const m=maths(),d=eventDate(),c=ctx();const L=[];const P=(..
  const w=LBL(),bb=budg(),vv=verdict();P('OBJECTIVE',m.target?(st.ttype==='room'?`${m.target} people in the room.`:`${m.target} ${w.u}.`):'Target to be set.','');
  P('INPUTS & ASSUMPTIONS',`- Event type: ${ETN[st.etype]||'—'} · ${st.tix==='free'?'free registration':'paid tickets'}`,`- Target type: ${st.ttype==='room'?'people in the room':w.u}`,`- ${w.sold}: ${m.sold}`,`- ${w.su} (assumption): ${Math.round(m.psu*100)}%`,...(st.tix==='free'?[`- Expected conversion to main-event tickets (assumption): ${Math.round(bb.cv*100)}% · ~${Math.round(m.atIn*bb.cv)} tickets`]:[]),`- Complimentary / sponsor seats: ${m.comp}, show-up ${Math.round(m.csu*100)}% (assumption); never counted as paid sales`,`- ${w.U} required: ${m.req} · still needed: ${m.need}`,`- Projected check-ins (estimate): ${Math.round(m.nowIn)} today, ${Math.round(m.atIn)} at target`);
  const {alloc}=allocate(m.need,st.mix);const sbx=srcBudget();P(`- Remaining ${w.u} by source:`,...st.mix.map((r,i)=>`  · ${r[0]} (${num(r[1],0)}%): ${alloc[i]}${bb.B?' · '+money(sbx[i]):''}`),'');
- if(bb.B||bb.pr)P('BUDGET',`- Total: ${bb.B?money(bb.B):'—'} · ${w.price.toLowerCase()}: ${bb.pr?money(bb.pr):'—'}`,`- Per remaining ${w.one}: ${bb.B&&bb.per!=null?money(bb.per):'—'} · max sensible cost per ${w.one}: ${bb.pr?money(bb.max):'—'} (${Math.round(bb.cp*100)}% of ${bb.f?'what a registration is worth':'the ticket price'})`,`- ${vv.t}`,'');
+ if(bb.B||bb.pr)P('BUDGET',`- Total: ${bb.B?money(bb.B):'—'}${bb.f?'':` · average ticket price: ${bb.pr?money(bb.pr):'—'}`}`,...(bb.f?[]:[`- Per remaining ${w.one}: ${bb.B&&bb.per!=null?money(bb.per):'—'} · max sensible cost per ${w.one}: ${bb.pr?money(bb.max):'—'} (${Math.round(bb.cp*100)}% of the ticket price)`]),`- ${vv.t}`,'');
  if(st.etype==='ag')P('AGENTICCON · DON\'T CANNIBALISE PLATFORMCON','- Main KPI: net-new AI buyers, not total tickets.','- Cross-sell only to PlatformCon contacts with an AI signal, as a two-day bundle, never a swap.','- Separate audiences, speakers and partners; no PlatformCon codes on AgenticCon.','- If most buyers switch from PlatformCon: stop the cross-sell and move budget to AI-only audiences.','');
  P('AUDIENCE',...st.qCards.map(q=>`${q.t} ${(q.v||'—').replace(/\n/g,' / ')}`));P(`Personas: ${st.persList.filter(p=>st.pers.includes(p.id)).map(p=>p.name).join(', ')||'—'}`,`Job titles: ${st.titles.join(', ')||'—'}`);
  if(st.orgs.length)P(`Communities, hosts and partners to approach: ${st.orgs.map(n=>{const o=st.customOrgs.find(x=>x.n===n);return o?`${n} (${o.type})`:n}).join(', ')}`);P('');
@@ -1352,7 +1459,6 @@ $('#wz-city').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('#wz-opps').onclick=()=>{$('#wiz').hidden=true;$('#b-blank').setAttribute('aria-expanded','false');$('#b-opps').click()};
 $('#wz-go').onclick=()=>{const c=wizCity.trim();if(!c){$('#wz-city').focus();toast('Pick or type a city');return}const x=wizExtra(wizEt,c,$('#wz-m').value);wizClose();wizEt=null;ask('blank',`Starting ${x.event}`,x)};
 function askOpp(label,ex){if(wizEt){ex=wizExtra(wizEt,ex.city,(wizEt==='pc'||wizEt==='ag')?'first':'pilot',{date:ex.date,whyCity:ex.whyCity});wizEt=null}ask('blank',label,ex)}
-$$('.entry .ex').forEach(b=>b.onclick=()=>ask(b.dataset.sc,`Loading ${SC[b.dataset.sc].label}`));
 $('#b-reset').onclick=()=>{if(!hasWork()){try{localStorage.removeItem(KEY)}catch(e){}apply('blank',true);$('#savedl').textContent='Draft cleared from this browser';return}pendingSc='reset';$('#confirm-t').textContent='Reset clears your saved draft in this browser. Copy the playbook first if you want to keep it.';$('#confirm').classList.add('on');$('#c-no').focus()};
 $('#b-opps').onclick=()=>{const o=$('#opps');o.hidden=!o.hidden;$('#b-opps').setAttribute('aria-expanded',!o.hidden);if(!o.hidden){renderOpps();o.scrollIntoView({behavior:'smooth',block:'start'});if(!liveRes.length)liveSearch()}};
 $('#b-osearch').onclick=liveSearch;['#oq-k','#oq-c'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();liveSearch()}}));
@@ -1363,9 +1469,10 @@ $('#opps-x').onclick=()=>{$('#opps').hidden=true;$('#b-opps').setAttribute('aria
 function renderAll(withInputs){if(withInputs){syncInputs();renderSrc();renderPB();renderQ()}renderSetup();renderAud();renderCamp();renderAtt();renderMeasure();renderExp();requestAnimationFrame(growAll)}
 document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA')grow(t);
  if(t.dataset.k&&t.type!=='radio'&&t.type!=='checkbox'){const k=t.dataset.k;if(k==='mtype')return;st[k]=t.value;
+  if(k==='etype'){st.tix=(t.value==='side'||t.value==='hok')?'free':'paid';$$('input[name="tix"]').forEach(r=>r.checked=r.value===st.tix);renderSrc();renderPaid()}
   if(k==='psu'||k==='csu')sliders();
   if(k==='curve'){touch();renderMeasure();renderExp();return}
-  touch();renderSetup();if(['city','event','date'].includes(k)){renderAud();renderAdsSoc();renderPB()}if(['budget','cur','price','cacPct','conv','psu'].includes(k))renderPaid();if(k==='cacPct'||k==='conv')sliders();renderAtt();renderMeasure();renderExp();return}
+  touch();renderSetup();if(['city','event','date'].includes(k)){renderAud();renderAdsSoc();renderPB()}if(['budget','cur','price','cacPct','conv','psu'].includes(k)){renderPaid();updSrcNums()}if(k==='cacPct'||k==='conv')sliders();renderAtt();renderMeasure();renderExp();return}
  if(t.dataset.mix){st.mix[+t.dataset.mix][+t.dataset.f]=t.value;touch();updSrcNums();renderPaid();renderExp();return}
  if(t.dataset.r){st.rows[+t.dataset.r][t.dataset.f]=t.value;if(t.tagName==='SELECT')t.dataset.v=t.value;else eqRow(t.closest('tr'));touch();renderExp();return}
  if(t.dataset.q){st.qCards[+t.dataset.q][t.dataset.qf]=t.value;touch();renderExp();return}
@@ -1432,6 +1539,10 @@ $('#dlb').onclick=()=>{dl(`event_playbook_${slug()}.txt`,playbook(),'text/plain'
 $('#csv2').onclick=csv;
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('og')){d.open?openGroups.add(d.dataset.g):openGroups.delete(d.dataset.g)}if(d.open)requestAnimationFrame(growAll)},true);
 window.addEventListener('resize',()=>$$('#pb tbody tr').forEach(eqRow));
+(function(){const names=['Attract','Register','Attend','Engage','Advocate','Refer'];const wheel=$('#p-loop .wheel');const stages=$$('#fw-panel [data-stage]');const btns=[];
+ const show=(i,focus)=>{stages.forEach((s,j)=>s.hidden=j!==i);btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});if(focus)btns[i].focus()};
+ names.forEach((n,i)=>{const a=(-90+i*360/names.length)*Math.PI/180;const b=document.createElement('button');b.className='fwn';b.type='button';b.setAttribute('role','tab');b.style.left=(50+40*Math.cos(a))+'%';b.style.top=(50+40*Math.sin(a))+'%';b.innerHTML='<em>0'+(i+1)+'</em>'+n;
+  b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show((i+1)%names.length,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show((i+names.length-1)%names.length,true)}});wheel.appendChild(b);btns.push(b)});show(0)})();
 const restored=load();renderAll(true);
 if(restored){$('#savedl').textContent=`Restored your draft from this browser${st.saved?' (saved '+st.saved+')':''}`}
 })();
