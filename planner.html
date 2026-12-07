@@ -275,6 +275,257 @@ select.tsel[data-v="Test"]{background:#FFF1E2;color:#7A3A00}
 .tail .tc h3{margin:.3rem 0 .3rem}.tail .tc ul{margin:.4rem 0 .8rem;padding-left:1.1rem;font-size:.86rem}.tail .tc li{margin:.25rem 0}
 .tail .tc .rule{font-size:.78rem;color:var(--mute);margin:0 0 .7rem}
 @media (max-width:900px){.wfc,.tail{grid-template-columns:1fr}.mxg{grid-template-columns:3.5rem repeat(3,minmax(0,1fr))}}
+
+/* ---- v6 ---- */
+header{padding:1rem 0 1.25rem}
+.btn.sm{padding:.4rem .85rem;font-size:.84rem}
+.opt{font-weight:400;color:var(--mute);font-size:.72rem;margin-left:.25rem}
+.f.lab{display:block;font-size:.8rem;color:var(--mute);margin:.75rem 0 .3rem;font-weight:500}
+label.f .rv{float:right;color:var(--accent);font-weight:600;font-size:.85rem}
+input[type=range]{width:100%;accent-color:#7F51FF;height:1.4rem}
+.sech h2,.gcs h2{margin:0 0 .2rem}
+.sech{margin-bottom:.8rem}
+/* opportunities */
+.opps{background:var(--card);border-radius:20px;padding:1.1rem 1.2rem;margin:-.25rem 0 1.2rem;border:1px solid var(--pb)}
+.opph{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.opph h2{margin:0}
+.oppf{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 1rem}
+.oppf button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;color:var(--mute)}
+.oppf button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.oppf a{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500}
+.oppg{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.8rem}
+.oc{border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem;background:var(--bg)}
+.oc h3{margin:0;font-size:1.05rem}
+.oc .tags{display:flex;gap:.3rem;flex-wrap:wrap}
+.oc .tg{font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:.1rem .45rem;background:var(--soft);color:var(--accent)}
+.oc .tg.ev{background:#E3DAFD;color:#281B4B}.oc .tg.hub{background:#E7FBF1;color:#0B5B37}.oc .tg.pe{background:#FFF1E2;color:#7A3A00}
+.oc p{margin:0;font-size:.86rem}.oc .fmt{font-size:.8rem;color:var(--mute)}
+.oc .src{font-size:.76rem;color:var(--mute)}.oc .src a{color:var(--accent)}
+.oc .row{margin-top:auto;padding-top:.4rem}
+/* sources table */
+.srct td{padding:.3rem .25rem;vertical-align:middle}
+.srct input[type=text]{border:1px solid transparent;background:transparent;padding:.3rem .4rem;font-size:.9rem}
+.srct input[type=text]:hover,.srct input:focus{border-color:var(--line);background:var(--bg)}
+.srct .pct{width:4.4rem}.srct .pct input{text-align:right;padding:.3rem 1.4rem .3rem .4rem;border:1px solid var(--line);background:var(--bg)}
+.srct .unit span{right:.45rem}
+/* timeline */
+.tlc{margin-top:1rem}
+.tlh{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}.tlh #b-tled{margin-left:auto}
+#b-tled[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tl2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.6rem}
+.tl2 li{background:var(--bg);border-radius:14px;padding:.7rem .8rem;border:1px solid var(--line);position:relative;display:flex;flex-direction:column;gap:.2rem}
+.tl2 li.past{opacity:.5}
+.tl2 li .w{display:flex;gap:.4rem;align-items:center;font-size:.78rem;font-weight:600}
+.tl2 li .w time{color:var(--ink)}.tl2 li .w .off{color:var(--mute);font-weight:500}
+.tl2 li b{font-weight:500;font-size:.92rem}.tl2 li .d{font-size:.8rem;color:var(--mute);line-height:1.35}
+.tl2 li .bar2{position:absolute;left:0;top:.7rem;bottom:.7rem;width:3px;border-radius:3px;background:var(--pb)}
+.tl2 li.a .bar2{background:var(--accent)}.tl2 li.z .bar2{background:var(--hero)}
+.tl2.ed li{cursor:grab;border-style:dashed}
+.tl2.ed li.drag{opacity:.4}.tl2.ed li.over{border-color:var(--accent);border-style:solid}
+.tl2 li input,.tl2 li select{font-size:.8rem;padding:.25rem .4rem}
+.tl2 li .er{display:grid;grid-template-columns:4.2rem 1fr;gap:.3rem}
+.tl2.ed li{padding-top:1.9rem}.tl2 li .x{position:absolute;top:.2rem;right:.25rem;width:1.6rem;height:1.6rem}
+/* playbook equal cards */
+table.pb{table-layout:fixed;min-width:0;width:100%}
+@media (max-width:1100px){table.pb{min-width:60rem}}
+table.pb textarea{height:7.2rem;min-height:7.2rem;resize:none;overflow:auto}
+/* tailored */
+.tailsec{margin:1.6rem 0;background:linear-gradient(135deg,var(--hero) 0%,#2D1F54 100%);border-radius:22px;padding:1.4rem;color:#fff}
+.tailhd h2{margin:.4rem 0 .2rem;color:#fff;font-size:1.5rem}
+.tailhd p{margin:0 0 1rem;color:#D4CFE0;font-size:.92rem}
+.tailsec .tail{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+@media (min-width:1100px){.tailsec .tail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tailsec .tc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column}
+.tailsec .tc h3{color:#fff}.tailsec .tc ul{color:#E9E7F0}.tailsec .tc .rule{color:#BEB7D1}
+.tailsec .tc .addpb{margin-top:auto;align-self:flex-start;border-color:#AB96FF;color:#fff}
+.tailsec .tc .addpb:hover{background:#7F51FF;border-color:#7F51FF}
+.tailsec .tc .ico{font-size:1.4rem;line-height:1}
+/* growth campaigns */
+.gcs{background:var(--card);border-radius:20px;padding:1.2rem}
+.mxg{gap:.5rem}
+.mxg .cell{background:var(--bg);border:1px dashed var(--line);min-height:6.2rem}
+.mxg .cell.qw{background:var(--bg);border-color:#9ADBB9}.mxg .cell.bb{background:var(--bg);border-color:#BAA3F9}.mxg .cell.av{background:var(--bg);border-color:#F3B2C0}
+.mxg .cell.over{border-style:solid;border-color:var(--accent);background:var(--soft)}
+.tbtn{display:flex;align-items:center;gap:.35rem;cursor:grab;width:100%}
+.tbtn .dot{width:.45rem;height:.45rem;border-radius:50%;flex:none;background:var(--accent)}
+.tbtn a{margin-left:auto;color:var(--accent);text-decoration:none;font-weight:700}
+.tdet a{color:var(--accent)}
+.tform{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:.5rem;margin-top:.8rem}
+.tform .w2{grid-column:span 2}
+/* hubspot-style workflow */
+.wfbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.8rem}
+.wfbar button.wt{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;color:var(--ink)}
+.wfbar button.wt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);font-weight:600}
+.hs{background:#F5F8FA;border:1px solid #CBD6E2;border-radius:10px;overflow:hidden;color:#33475B;font-size:.86rem}
+.hs .top{display:flex;align-items:center;gap:.6rem;background:#fff;border-bottom:1px solid #CBD6E2;padding:.6rem .9rem}
+.hs .top b{font-size:.95rem}.hs .top .pill{font-size:.7rem;font-weight:700;border-radius:3px;padding:.15rem .45rem;background:#EAF0F6;color:#516F90}
+.hs .top .on{background:#00BDA5;color:#fff}.hs .top .ill{margin-left:auto;font-size:.72rem;color:#7C98B6}
+.hs .canvas{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:1rem;padding:1rem;background-image:radial-gradient(#DFE3EB 1px,transparent 1px);background-size:16px 16px}
+.hs .flow{display:flex;flex-direction:column;align-items:center}
+.hs .node{width:min(26rem,100%);background:#fff;border:1px solid #CBD6E2;border-radius:6px;box-shadow:0 1px 2px rgba(45,62,80,.08);overflow:hidden}
+.hs .node .nh{display:flex;align-items:center;gap:.45rem;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:.4rem .7rem;border-bottom:1px solid #EAF0F6;color:#516F90}
+.hs .node .nh i{width:1.2rem;height:1.2rem;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:.7rem}
+.hs .node .nb{padding:.55rem .7rem;line-height:1.4}
+.hs .node.trig{border-top:3px solid #FF7A59}.hs .node.trig .nh i{background:#FF7A59}
+.hs .node.email .nh i{background:#7F51FF}.hs .node.delay .nh i{background:#7C98B6}.hs .node.branch .nh i{background:#F5C26B;color:#33475B}
+.hs .node.prop .nh i{background:#00A4BD}.hs .node.task .nh i{background:#516F90}.hs .node.enroll .nh i{background:#00BDA5}
+.hs .conn{width:2px;height:1.1rem;background:#99AFC4;position:relative}
+.hs .conn::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);border:4px solid transparent;border-top-color:#99AFC4}
+.hs .lanes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:min(26rem,100%);margin-top:.4rem}
+.hs .lane{border:1px dashed #CBD6E2;border-radius:6px;padding:.45rem .55rem;background:#fff;font-size:.8rem}
+.hs .lane b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:#516F90;margin-bottom:.15rem}
+.hs .side{display:flex;flex-direction:column;gap:.7rem}
+.hs .goal{background:#fff;border:1px solid #CBD6E2;border-left:3px solid #00BDA5;border-radius:6px;padding:.6rem .7rem}
+.hs .goal h4,.hs .handoff h4{margin:0 0 .25rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#516F90}
+.hs .handoff{background:#E5F8F6;border:1px solid #7FDED2;border-radius:6px;padding:.6rem .7rem}
+.hs .handoff .arrow{font-weight:700;color:#00A38D}
+.hs .edrow{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 1.8rem;gap:.35rem;margin:.3rem 0;width:min(34rem,100%)}
+.hs .edrow input,.hs .edrow select,.hs .edin{font-size:.82rem;padding:.35rem .45rem;border:1px solid #CBD6E2;border-radius:4px;background:#fff;color:#33475B}
+.hs .edin{width:100%}
+.wfact{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+@media (max-width:900px){.hs .canvas{grid-template-columns:1fr}.tform{grid-template-columns:1fr 1fr}.tform .w2{grid-column:span 2}}
+
+/* v7 */
+.tabs button.hot{background:#FFE6D9;color:#B3410E;font-weight:600}
+.tabs button.hot[aria-selected="true"]{background:#F36510;color:#fff}
+#c-tail .intro2{display:flex;gap:.6rem;align-items:center;background:#FFF1E8;border:1px solid #FFC9AD;border-radius:14px;padding:.7rem .9rem;margin-bottom:.9rem;color:#7A2E07;font-size:.9rem}
+#c-tail .tail{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+#c-tail .tc{border:1px solid #FFC9AD;border-top:4px solid #F36510;background:var(--card);display:flex;flex-direction:column}
+#c-tail .tc .ico{font-size:1.35rem;line-height:1}
+#c-tail .tc .addpb{margin-top:auto;align-self:flex-start;border-color:#F36510;color:#B3410E}
+#c-tail .tc .addpb:hover{background:#F36510;color:#fff}
+#c-tail .tc .row{margin-top:auto;display:flex;gap:.6rem;align-items:center}
+#c-tail .tform{grid-template-columns:4rem 2fr 2fr 1fr}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button.hot{background:#3A1E10;color:#FFB48F}:root:not([data-theme="light"]) #c-tail .intro2{background:#2A1408;border-color:#6B2E0E;color:#FFC9AD}:root:not([data-theme="light"]) #c-tail .tc{border-color:#6B2E0E}}
+/* vertical timeline */
+.tl2{display:block!important}
+.tl2 li{display:grid!important;grid-template-columns:7rem 5.5rem minmax(0,1fr);gap:.2rem .8rem;align-items:baseline;border:0!important;border-radius:0!important;background:none!important;padding:.6rem 0 .6rem .9rem!important;border-top:1px solid var(--line)!important;flex-direction:initial}
+.tl2 li:first-child{border-top:0!important}
+.tl2 li .bar2{top:.65rem;bottom:.65rem}
+.tl2 li time{font-weight:600;font-size:.88rem}.tl2 li .off{color:var(--mute);font-size:.78rem}
+.tl2 li .c b{display:block}
+.tl2.ed li{grid-template-columns:1.2rem 5.5rem 7.5rem minmax(0,1fr) minmax(0,1.3fr) 2rem;align-items:center;cursor:grab;padding-top:.45rem!important}
+.tl2.ed li .hdl{color:var(--mute);cursor:grab;font-size:1rem;line-height:1}
+.tl2.ed li.over{background:var(--soft)!important}
+.tl2.ed li .x{position:static!important}
+.tl2.ed li .dt{grid-column:2/4;font-size:.74rem;color:var(--mute)}
+/* collapsible org groups */
+details.og{border:1px solid var(--line);border-radius:14px;margin-top:.6rem;background:var(--bg)}
+details.og>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;padding:.65rem .9rem;font-size:.86rem;font-weight:600}
+details.og>summary::-webkit-details-marker{display:none}
+details.og>summary::before{content:"›";display:inline-block;transition:transform .15s;color:var(--accent);font-size:1.1rem}
+details.og[open]>summary::before{transform:rotate(90deg)}
+details.og>summary .gd{font-weight:400;color:var(--mute);font-size:.8rem}
+details.og>summary .cnt{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:.1rem .5rem}
+details.og>.chips{padding:0 .9rem .9rem}
+/* import */
+.imp{background:#fff;border:1px solid #CBD6E2;border-radius:10px;padding:1rem;margin-bottom:.9rem;color:#33475B}
+.imp textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;min-height:9rem;background:#F5F8FA;border:1px solid #CBD6E2;color:#33475B}
+.imp .err{color:#C93C37;font-size:.84rem;margin:.4rem 0 0}
+@media (max-width:900px){.tl2 li{grid-template-columns:5.5rem minmax(0,1fr)}.tl2 li .off{display:none}.tl2.ed li{grid-template-columns:1fr 1fr}}
+
+/* v8 */
+.oppq{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr auto;gap:.6rem;align-items:end;margin:.4rem 0 .4rem}
+.oppq label.f{margin-top:0}.oppq .qb{display:flex}
+.ostat{font-size:.8rem;color:var(--mute);margin:.4rem 0 .8rem;min-height:1.2rem}.ostat a{color:var(--accent)}
+.spin{display:inline-block;width:.8rem;height:.8rem;border:2px solid var(--pb);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:.3rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.oc.live h3 .cty{font-size:.78rem;font-weight:400;color:var(--mute)}
+.oc .evl{list-style:none;margin:.2rem 0;padding:0;font-size:.84rem}
+.oc .evl li{display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0;border-top:1px solid var(--line)}
+.oc .evl li:first-child{border-top:0}.oc .evl a{color:var(--ink);text-decoration:none;font-weight:500}.oc .evl a:hover{color:var(--accent)}
+.oc .evl span{color:var(--mute);white-space:nowrap;font-size:.78rem}
+.oc .ghs{font-size:.82rem;color:var(--ink)}
+/* tailored: red, right-aligned tab */
+#ctabs{display:flex;flex-wrap:wrap}
+#ctabs button.hot{margin-left:auto;background:#FDE3E1;color:#B42318;font-weight:600}
+#ctabs button.hot[aria-selected="true"]{background:#D92D20;color:#fff}
+#c-tail .intro2{background:#FEF3F2;border-color:#FECDCA;color:#912018}
+#c-tail .tc{border-color:#FECDCA;border-top:4px solid #D92D20}
+#c-tail .tc .addpb{border-color:#D92D20;color:#B42318}#c-tail .tc .addpb:hover{background:#D92D20;color:#fff}
+#c-tail .tform{grid-template-columns:2fr 2fr 1fr}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ctabs button.hot{background:#3B1311;color:#FDA29B}:root:not([data-theme="light"]) #c-tail .intro2{background:#2B0F0D;border-color:#7A271A;color:#FECDCA}:root:not([data-theme="light"]) #c-tail .tc{border-color:#7A271A}}
+/* matrix zones */
+.zleg{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .7rem}
+.zleg span{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.2rem .65rem}
+.zleg .zg,.mxg .cell.zg .ql{background:#D1FADF;color:#05603A}.zleg .zy,.mxg .cell.zy .ql{background:#FEF0C7;color:#93370D}.zleg .zo,.mxg .cell.zo .ql{background:#FFE6D5;color:#9C2A10}.zleg .zr,.mxg .cell.zr .ql{background:#FEE4E2;color:#912018}
+.mxg .cell{border:0!important;border-left:5px solid transparent!important;border-radius:12px}
+.mxg .cell .ql{align-self:flex-start;border-radius:999px;padding:.1rem .5rem}
+.mxg .cell.zg{background:#ECFDF3!important;border-left-color:#12B76A!important}
+.mxg .cell.zy{background:#FFFAEB!important;border-left-color:#F79009!important}
+.mxg .cell.zo{background:#FFF4ED!important;border-left-color:#EF6820!important}
+.mxg .cell.zr{background:#FEF3F2!important;border-left-color:#F04438!important}
+.mxg .cell.zg .dot{background:#12B76A}.mxg .cell.zy .dot{background:#F79009}.mxg .cell.zo .dot{background:#EF6820}.mxg .cell.zr .dot{background:#F04438}
+.mxg .cell.over{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mxg .cell.zg{background:#0B2A1C!important}:root:not([data-theme="light"]) .mxg .cell.zy{background:#2B2108!important}:root:not([data-theme="light"]) .mxg .cell.zo{background:#2E1A0E!important}:root:not([data-theme="light"]) .mxg .cell.zr{background:#2E1210!important}}
+/* workflow pill with x */
+.wtw{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:999px;overflow:hidden}
+.wtw.on{border-color:var(--accent);background:var(--soft)}
+.wtw .wt{border:0!important;background:none!important;padding-right:.35rem!important}
+.wtw .wx{border:0;background:none;color:var(--mute);cursor:pointer;font-size:1rem;line-height:1;padding:.25rem .6rem .3rem .2rem}
+.wtw .wx:hover{color:#D92D20}
+@media (max-width:900px){.oppq{grid-template-columns:1fr 1fr}.oppq .q1{grid-column:1/-1}}
+
+/* v9 */
+.entry .exg{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .3rem .25rem .6rem;border-left:1px solid var(--line)}
+.entry .exg .lbl{font-weight:600;color:var(--ink);font-size:.76rem}
+.steps .expb{margin-left:auto;background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;font-weight:600}
+.steps .expb[aria-selected="true"]{background:var(--hero)!important;border-color:var(--hero)!important}
+.reuse{background:var(--card);border-radius:20px;padding:1.1rem 1.2rem;margin-bottom:1.4rem}
+.ruh h2{margin:.35rem 0 .15rem}
+.rug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;margin-top:.9rem}
+.rug h3{margin:0 0 .5rem}
+.tk{list-style:none;margin:0;padding:0}.tk li{padding:.42rem 0;border-top:1px solid var(--line);font-size:.9rem}.tk li:first-child{border-top:0}
+.mhl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}
+.mhl label{display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:.5rem;align-items:start;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:.86rem}
+.mhl label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.mhl input{accent-color:#7F51FF;margin-top:.15rem}.mhl b{font-weight:600;display:block}.mhl span{color:var(--mute)}
+table.pmt{width:100%;border-collapse:collapse;font-size:.88rem}
+table.pmt th{text-align:left;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+table.pmt td{padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.pmt td:first-child{font-weight:600;white-space:nowrap}table.pmt td.bd{font-weight:600;text-align:right;color:var(--accent)}
+.pmh{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}.pmh .note{margin:0}
+table.ckt{width:100%;border-collapse:collapse;font-size:.88rem}
+table.ckt th{text-align:left;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+table.ckt td{padding:.5rem;border-bottom:1px solid var(--line)}table.ckt td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+table.ckt tr.past td{color:var(--mute)}
+.pst{font-size:1.4rem!important}.pst.ok{color:#12B76A}.pst.warn{color:#F79009}.pst.bad{color:#F04438}
+#m-chart svg{width:100%;height:auto;display:block}
+.bh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.bh .wk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.3rem;font-size:.86rem}
+.bh .wk time{font-weight:700;color:var(--accent);font-size:.78rem}.bh .wk b{font-weight:600}.bh .wk .addpb{margin-top:auto;align-self:flex-start}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.8rem}
+.diag div{background:var(--soft);border-radius:12px;padding:.7rem .85rem;font-size:.86rem}.diag b{display:block}
+@media (max-width:900px){.rug,.mhl,.bh,.diag{grid-template-columns:1fr}.steps .expb{margin-left:0}.entry .exg{border-left:0;padding-left:0}}
+.exrow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .2rem;border-top:1px solid var(--line);padding-top:.7rem;margin-top:.1rem}
+.exrow .exh{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:.4rem}
+.exrow .exg:first-of-type{border-left:0;padding-left:0}
+@media (max-width:900px){#p-meas .kpis{grid-template-columns:1fr 1fr!important}#p-meas .grid2{grid-template-columns:minmax(0,1fr)!important}}
+.wiz .wz1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.wiz .etc{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:.9rem 1rem;cursor:pointer;color:var(--ink);font:inherit}
+.wiz .etc b{font-size:1rem}.wiz .etc span{font-size:.8rem;color:var(--mute);line-height:1.35}
+.wiz .etc:hover,.wiz .etc:focus-visible{border-color:var(--accent)}
+.wiz .wz2{display:flex;flex-direction:column;gap:.8rem}
+.wiz .chips{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.wiz .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer}
+.wiz .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.wiz .chips input{width:12rem;max-width:100%}
+.wiz .wzrow{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
+.wiz .wzrow>div{min-width:14rem}
+.wiz .etp{display:inline-block;background:var(--soft);color:var(--accent);font-weight:600;font-size:.75rem;border-radius:999px;padding:.15rem .6rem;margin-right:.4rem}
+.cur{display:flex;gap:.35rem}.cur select{width:3.9rem;flex:0 0 auto;padding-left:.5rem;padding-right:.2rem}table.pmt .addpb{white-space:nowrap}.cur input{flex:1;min-width:0}
+.budg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.8rem}
+.budg>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.6rem .75rem}
+.budg b{display:block;font-size:1.15rem}.budg span{font-size:.75rem;color:var(--mute)}
+.verdict{margin:.6rem 0 0;font-size:.85rem;padding:.55rem .75rem;border-radius:10px;background:var(--soft)}
+.verdict.ok{border-left:3px solid var(--ok)}.verdict.bad{border-left:3px solid #E3295C}
+.agn{border-left:4px solid var(--accent);margin-bottom:1rem}.agn ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.9rem}.agn li{margin:.2rem 0}
+.pmh{flex-wrap:wrap}.pv{display:inline-flex;flex:0 0 auto}.pv button{border:0;background:none;padding:.42rem .9rem;font:inherit;font-size:.85rem;color:var(--mute);cursor:pointer}
+.pv button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:500}
+table.pmt td.bd small{display:block;font-weight:500;color:var(--mute);font-size:.78rem}
+.srct td.bud{text-align:right;color:var(--mute);font-size:.85rem;white-space:nowrap}
+@media (max-width:900px){.wiz .wz1{grid-template-columns:1fr 1fr}.budg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -289,74 +540,144 @@ select.tsel[data-v="Test"]{background:#FFF1E2;color:#7A3A00}
 </header>
 
 <div class="entry" role="group" aria-label="Start">
-  <button class="btn" id="b-blank" type="button">Start from your brief</button>
-  <span class="sep" aria-hidden="true"></span>
-  <span class="lbl">Load an example</span>
-  <button class="ex" type="button" data-sc="sf" aria-pressed="false">San Francisco · First edition<small>Room target, first time in the city</small></button>
-  <button class="ex" type="button" data-sc="ldn" aria-pressed="false">London · Established market<small>Paid-ticket target, returning buyers</small></button>
-  <button class="ex" type="button" data-sc="sg" aria-pressed="false">Singapore · Pilot<small>Small partner-led test</small></button>
+  <button class="btn" id="b-blank" type="button" aria-expanded="false" aria-controls="wiz">Start from scratch</button>
+  <button class="btn ghost" id="b-opps" type="button" aria-expanded="false" aria-controls="opps">Find opportunities</button>
   <div class="saved"><span id="savedl">Not saved yet</span><button class="linkbtn" id="b-reset" type="button">Reset draft</button></div>
+  <div class="exrow"><span class="exh">Examples</span><div class="exg"><span class="lbl">PlatformCon</span>
+  <button class="ex" type="button" data-sc="ldn" aria-pressed="false">London<small>Established market</small></button>
+  <button class="ex" type="button" data-sc="sg" aria-pressed="false">Singapore<small>Pilot</small></button></div>
+  <div class="exg"><span class="lbl">AgenticCon</span>
+  <button class="ex" type="button" data-sc="ag" aria-pressed="false">New York<small>Second brand, same city</small></button></div>
+  <div class="exg"><span class="lbl">Side events</span>
+  <button class="ex" type="button" data-sc="side" aria-pressed="false">Leaders roundtable<small>During KubeCon EU</small></button></div>
+  <div class="exg"><span class="lbl">House of Kube</span>
+  <button class="ex" type="button" data-sc="hok" aria-pressed="false">Party at re:Invent<small>Top of the funnel</small></button></div></div>
 </div>
 <div class="confirm" id="confirm" role="alertdialog" aria-live="polite" aria-labelledby="confirm-t">
   <span id="confirm-t"></span>
   <div class="row"><button class="btn" id="c-yes" type="button">Replace my draft</button><button class="btn ghost" id="c-no" type="button">Keep working</button></div>
 </div>
 
+<section class="opps wiz" id="wiz" hidden aria-labelledby="wiz-h">
+  <div class="opph">
+    <div><h2 id="wiz-h">Start from scratch</h2><p class="sub" id="wiz-sub">1 · Which event?</p></div>
+    <button class="rmb" id="wiz-x" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="wz1" id="wz1">
+    <button class="etc" type="button" data-et="pc"><b>PlatformCon</b><span>The flagship Live Day. Paid tickets and Team Packs.</span></button>
+    <button class="etc" type="button" data-et="ag"><b>AgenticCon</b><span>The AI-agents event. Paid, and must not cannibalise PlatformCon.</span></button>
+    <button class="etc" type="button" data-et="side"><b>Side event</b><span>Roundtable, VIP dinner or meetup. Free, invite-only, converts to the main event.</span></button>
+    <button class="etc" type="button" data-et="hok"><b>House of Kube</b><span>Party at a big conference. Free registration, top of the funnel.</span></button>
+  </div>
+  <div class="wz2" id="wz2" hidden>
+    <div class="chips" role="group" aria-label="City">
+      <button class="chip" type="button" data-wc="London" aria-pressed="false">London</button>
+      <button class="chip" type="button" data-wc="New York" aria-pressed="false">New York</button>
+      <button class="chip" type="button" data-wc="San Francisco" aria-pressed="false">San Francisco</button>
+      <button class="chip" type="button" data-wc="Singapore" aria-pressed="false">Singapore</button>
+      <input type="text" id="wz-city" placeholder="Or type any city" aria-label="Another city">
+      <button class="linkbtn" id="wz-opps" type="button">Not sure? Find opportunities</button>
+    </div>
+    <div class="wzrow">
+      <div><label class="f" for="wz-m">Market</label><select id="wz-m"><option value="first">First edition in this city</option><option value="est">Established market</option><option value="pilot">Pilot · small partner-led test</option></select></div>
+      <div class="row" style="min-width:0"><button class="linkbtn" id="wz-back" type="button">← Back</button><button class="btn" id="wz-go" type="button">Open the planner →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="opps" id="opps" hidden>
+  <div class="opph">
+    <div><h2>Find opportunities</h2><p class="sub" id="opps-sub">Searches live for upcoming developer conferences and developer density, so you can run it in the session.</p></div>
+    <button class="rmb" id="opps-x" type="button" aria-label="Close opportunities">×</button>
+  </div>
+  <div class="oppq" role="search">
+    <div class="q1"><label class="f" for="oq-k">Topics</label><input type="text" id="oq-k" value="kubernetes devops sre platform cloud ai"></div>
+    <div><label class="f" for="oq-r">Region</label><select id="oq-r"><option value="all">All regions</option><option value="eu">Europe</option><option value="na">North America</option><option value="apac">APAC</option><option value="latam">Latin America</option></select></div>
+    <div><label class="f" for="oq-w">When</label><select id="oq-w"><option value="6">Next 6 months</option><option value="12" selected>Next 12 months</option><option value="18">Next 18 months</option></select></div>
+    <div><label class="f" for="oq-c">Check a city <span class="opt">optional</span></label><input type="text" id="oq-c" placeholder="e.g. Lisbon"></div>
+    <div class="qb"><button class="btn" id="b-osearch" type="button">Search live</button></div>
+  </div>
+  <p class="ostat" id="ostat" role="status" aria-live="polite"></p>
+  <div class="oppg" id="oppg"></div>
+  <details class="more" id="opp-saved"><summary>Saved research · Dec 2026</summary><div class="inner"><div class="oppg" id="oppg2"></div></div></details>
+</section>
+
 <div class="steps" role="tablist" aria-label="Planner steps">
   <button role="tab" data-p="setup" aria-selected="true"><em>1</em>Event setup</button>
   <button role="tab" data-p="aud" aria-selected="false"><em>2</em>Audience</button>
   <button role="tab" data-p="camp" aria-selected="false"><em>3</em>Campaigns</button>
   <button role="tab" data-p="att" aria-selected="false"><em>4</em>Attendance</button>
-  <button role="tab" data-p="exp" aria-selected="false"><em>5</em>Export</button>
+  <button role="tab" data-p="meas" aria-selected="false"><em>5</em>Measure</button>
+  <button role="tab" data-p="exp" class="expb" aria-selected="false">Export playbook ↗</button>
 </div>
 
 <!-- 1 SETUP -->
 <section class="panel on" id="p-setup">
   <div class="grid2">
     <div class="card">
-      <h2>The brief <span class="fict" id="fict" hidden>Fictional example figures</span></h2>
-      <p class="sub">Fill in what you know. Everything else can stay blank.</p>
+      <h2>The brief <span class="fict" id="fict" hidden>Fictional figures</span></h2>
       <div class="fgrid">
-        <div class="full"><label class="f" for="f-event" style="margin-top:0">Event</label><input type="text" id="f-event" data-k="event" placeholder="e.g. PlatformCon San Francisco"></div>
+        <div class="full"><label class="f" for="f-event">Event</label><input type="text" id="f-event" data-k="event" placeholder="e.g. PlatformCon San Francisco"></div>
+        <div><label class="f" for="f-et">Event type</label><select id="f-et" data-k="etype"><option value="pc">PlatformCon</option><option value="ag">AgenticCon</option><option value="side">Side event</option><option value="hok">House of Kube</option></select></div>
         <div><label class="f" for="f-city">City</label><input type="text" id="f-city" data-k="city" placeholder="Any city"></div>
-        <div><label class="f" for="f-date">Event date</label><input type="date" id="f-date" data-k="date"><p class="hint">or <label for="f-weeks" style="cursor:pointer">weeks remaining</label> <input type="number" id="f-weeks" data-k="weeks" min="0" max="60" style="width:4.2rem;padding:.2rem .4rem;display:inline-block"></p></div>
-        <div class="full"><span class="f" style="display:block;font-size:.8rem;color:var(--mute);margin:.75rem 0 .3rem;font-weight:500" id="tt-l">Target type</span>
+        <div><label class="f" for="f-date">Event date</label><input type="date" id="f-date" data-k="date"></div>
+        <div><span class="f lab" id="tx-l">Tickets</span>
+          <div class="seg2" role="radiogroup" aria-labelledby="tx-l">
+            <label><input type="radio" name="tix" value="paid" data-k="tix">Paid</label>
+            <label><input type="radio" name="tix" value="free" data-k="tix">Free</label>
+          </div></div>
+        <div class="full" id="conv-w" hidden><label class="f" for="f-conv">Expected conversion to main-event tickets <b class="rv" id="conv-v">10%</b></label><input type="range" id="f-conv" data-k="conv" min="0" max="50" step="1"></div>
+        <div class="full"><label class="f" for="f-why">Why this city <span class="opt">notes</span></label><textarea id="f-why" data-k="whyCity" placeholder="Developer hub, a big dev event to piggyback on, partners already there…"></textarea></div>
+        <div class="full"><span class="f lab" id="tt-l">Target type</span>
           <div class="seg2" role="radiogroup" aria-labelledby="tt-l">
             <label><input type="radio" name="tt" value="room" data-k="ttype">People in the room</label>
-            <label><input type="radio" name="tt" value="paid" data-k="ttype">Paid tickets</label>
+            <label><input type="radio" name="tt" value="paid" data-k="ttype"><span data-lbl="U">Paid tickets</span></label>
           </div></div>
         <div><label class="f" for="f-target">Target</label><input type="number" id="f-target" data-k="target" min="0" placeholder="0"></div>
-        <div><label class="f" for="f-sold">Paid tickets sold</label><input type="number" id="f-sold" data-k="sold" min="0" placeholder="0"></div>
-        <div><label class="f" for="f-psu">Paid show-up rate</label><div class="unit"><input type="number" id="f-psu" data-k="psu" min="1" max="100"><span>%</span></div></div>
-        <div><label class="f" for="f-comp">Confirmed complimentary / sponsor seats</label><input type="number" id="f-comp" data-k="comp" min="0" placeholder="0"></div>
-        <div><label class="f" for="f-csu">Complimentary show-up rate</label><div class="unit"><input type="number" id="f-csu" data-k="csu" min="0" max="100"><span>%</span></div></div>
+        <div><label class="f" for="f-sold" data-lbl="sold">Paid tickets sold</label><input type="number" id="f-sold" data-k="sold" min="0" placeholder="0"></div>
+        <div class="full"><label class="f" for="f-psu"><span data-lbl="su">Paid show-up rate</span> <b class="rv" id="psu-v">85%</b></label><input type="range" id="f-psu" data-k="psu" min="40" max="100" step="1"></div>
+        <div><label class="f" for="f-comp">Complimentary / sponsor seats</label><input type="number" id="f-comp" data-k="comp" min="0" placeholder="0"></div>
+        <div><label class="f" for="f-csu">Their show-up rate <b class="rv" id="csu-v">60%</b></label><input type="range" id="f-csu" data-k="csu" min="0" max="100" step="1" style="margin-top:.55rem"></div>
+        <div class="full"><label class="f" for="f-type">Market</label>
+          <select id="f-type" data-k="mtype"><option value="first">First edition in this city · starts at T-16</option><option value="est">Established market · starts at T-14</option><option value="pilot">Pilot · small partner-led test</option></select></div>
+        <div><label class="f" for="f-budget">Budget</label><div class="cur"><select id="f-cur" data-k="cur" aria-label="Currency"><option>€</option><option>£</option><option>$</option><option>S$</option></select><input type="number" id="f-budget" data-k="budget" min="0" placeholder="0"></div></div>
+        <div><label class="f" for="f-price" data-lbl="price">Average ticket price</label><input type="number" id="f-price" data-k="price" min="0" placeholder="0"></div>
+        <div class="full"><label class="f" for="f-cac"><span data-lbl="cacl">Max acquisition cost, as a share of the ticket price</span> <b class="rv" id="cac-v">30%</b></label><input type="range" id="f-cac" data-k="cacPct" min="5" max="100" step="5"></div>
       </div>
-      <details class="adv">
-        <summary>Advanced settings</summary>
-        <div class="fgrid">
-          <div class="full"><label class="f" for="f-type">Market</label>
-            <select id="f-type" data-k="mtype"><option value="first">First edition in this city · starts at T-16</option><option value="est">Established market · starts at T-14</option><option value="pilot">Pilot · small partner-led test</option></select></div>
-          <div class="full"><span class="f" style="display:block;font-size:.8rem;color:var(--mute);margin:.75rem 0 .3rem;font-weight:500">Source mix for the remaining paid tickets (%)</span><div id="mix"></div><p class="hint" id="mixsum"></p></div>
-        </div>
-      </details>
     </div>
     <div>
       <div class="kpis">
-        <div class="kpi hl big"><b id="k-need">0</b><span>paid tickets still needed</span></div>
-        <div class="kpi"><b id="k-req">0</b><span>paid tickets required in total</span></div>
+        <div class="kpi hl big"><b id="k-need">0</b><span><span data-lbl="u">paid tickets</span> still needed</span></div>
+        <div class="kpi"><b id="k-req">0</b><span><span data-lbl="u">paid tickets</span> required</span></div>
         <div class="kpi"><b id="k-wk">–</b><span>weeks to go</span></div>
       </div>
-      <div class="kpis" style="grid-template-columns:1fr 1fr">
-        <div class="kpi"><b id="k-now">0</b><span>projected check-ins today<span class="est">Estimate</span></span></div>
-        <div class="kpi"><b id="k-at">0</b><span>projected check-ins at target<span class="est">Estimate</span></span></div>
+      <div class="kpis" id="kpi2" style="grid-template-columns:1fr 1fr">
+        <div class="kpi"><b id="k-now">0</b><span>check-ins today<span class="est">Estimate</span></span></div>
+        <div class="kpi"><b id="k-at">0</b><span>check-ins at target<span class="est">Estimate</span></span></div>
+        <div class="kpi" id="k-cvw" hidden><b id="k-cv">0</b><span>main-event tickets expected<span class="est">Estimate</span></span></div>
       </div>
       <div class="card">
-        <h3>Where the remaining paid tickets come from</h3>
-        <table id="src"></table>
+        <h3>Where the remaining <span data-lbl="u">paid tickets</span> come from</h3>
+        <table id="src" class="srct"></table>
+        <div class="pbbar" style="margin-top:.4rem"><button class="btn ghost sm" id="b-adds" type="button">+ Add source</button><span class="note" id="mixsum" style="margin:0"></span></div>
         <p class="calc" id="calc"></p>
+        <div id="budg"></div>
       </div>
-      <details class="more"><summary>Full timeline</summary><div class="inner"><ol class="tl" id="tl"></ol></div></details>
     </div>
+  </div>
+  <div class="card agn" id="ag-note" hidden>
+    <h3 style="margin:0">AgenticCon without cannibalising PlatformCon</h3>
+    <ul>
+      <li><b>Main KPI: net-new AI buyers</b>, people who aren't past PlatformCon buyers. Total tickets alone can hide a swap.</li>
+      <li><b>Cross-sell only to PlatformCon contacts with an AI signal</b> (AI sessions watched, AI platform titles), as a two-day bundle, never as a swap.</li>
+      <li><b>Separate audiences, speakers and partners.</b> No PlatformCon codes on AgenticCon, no blast to the whole PlatformCon list.</li>
+      <li><b>Decision rule:</b> if most buyers simply switch from PlatformCon, stop the cross-sell and move budget to AI-only audiences.</li>
+    </ul>
+  </div>
+  <div class="card tlc">
+    <div class="tlh"><h3 style="margin:0">Timeline</h3><span class="note" id="tl-hint" style="margin:0">T = event day</span><button class="btn ghost sm" id="b-tled" type="button" aria-pressed="false">Edit</button></div>
+    <ol class="tl2" id="tl"></ol>
+    <div class="pbbar" id="tl-tools" hidden><button class="btn ghost sm" id="b-tladd" type="button">+ Add task</button><button class="linkbtn" id="b-tlreset" type="button">Reset to default timeline</button><span class="note" style="margin:0">Number = days from event day (negative = before). Drag tasks to move them; the date follows.</span></div>
   </div>
   <div class="nextp"><button class="btn" data-go="aud">Next: audience →</button></div>
 </section>
@@ -365,10 +686,10 @@ select.tsel[data-v="Test"]{background:#FFF1E2;color:#7A3A00}
 <section class="panel" id="p-aud">
   <div class="card">
     <h2>Buyer first, distribution second</h2>
-    <p class="sub">Answer these before picking channels. They feed the playbook and the export.</p>
+    <p class="sub">Who attends, who pays, and what makes each of them act.</p>
     <div class="q3" id="q3"></div>
-    <div class="pbbar"><button class="btn ghost" id="b-addq" type="button">+ Add card</button></div>
-    </div>
+    <div class="pbbar"><button class="btn ghost sm" id="b-addq" type="button">+ Add card</button></div>
+  </div>
   <details class="more" id="res-d" open><summary id="res-s">Communities, hubs, hosts and partners</summary><div class="inner">
     <p class="sub" id="res-sub"></p>
     <div class="qs" id="qs"></div>
@@ -378,27 +699,29 @@ select.tsel[data-v="Test"]{background:#FFF1E2;color:#7A3A00}
       <select id="o-type" aria-label="Type"><option>Community / hub</option><option>Host / venue</option><option>Sponsor / partner</option><option>Target account</option></select>
       <input type="text" id="o-note" placeholder="Why it matters (optional)" aria-label="Note">
       <input type="text" id="o-link" placeholder="Link (optional)" aria-label="Link">
-      <button class="btn ghost" id="b-addo" type="button">+ Add</button>
+      <button class="btn ghost sm" id="b-addo" type="button">+ Add</button>
     </div>
   </div></details>
   <details class="more" id="pers-d"><summary>Personas and job titles</summary><div class="inner"><div id="pers"></div>
     <div class="addf" role="group" aria-label="Add a persona">
       <input type="text" id="p-name" placeholder="New persona, e.g. Head of Security Engineering" aria-label="Persona name">
       <input type="text" id="p-role" placeholder="Role in the purchase, e.g. approves budget" aria-label="Role in the purchase">
-      <button class="btn ghost" id="b-addp" type="button">+ Add persona</button>
+      <button class="btn ghost sm" id="b-addp" type="button">+ Add persona</button>
     </div></div></details>
-
   <div class="nextp"><button class="btn" data-go="camp">Next: campaigns →</button></div>
 </section>
 
 <!-- 3 CAMPAIGNS -->
 <section class="panel" id="p-camp">
-  <h2 style="margin:0 0 .2rem">Campaign playbook</h2>
-  <p class="sub">Edit in place. Every row is a decision: what we run, how we know it works, and what we change if it doesn't.</p>
-  <div class="pbw"><table class="pb" id="pb"><thead><tr>
-    <th style="width:8.6rem;min-width:8.6rem">Type</th><th style="width:11%">Campaign</th><th style="width:15%">Audience</th><th style="width:17%">Offer &amp; channel</th><th style="width:9%">Owner</th><th style="width:11%">Launch / review date</th><th style="width:13%">Success metric</th><th style="width:17%">What we'll change if it misses</th><th aria-label="Remove"></th>
+  <section class="reuse" aria-labelledby="ru-h">
+    <div class="ruh"><span class="ttag Acquisition">Re-use</span><h2 id="ru-h">The same toolkit</h2><p class="sub" style="margin:0">Every event starts from the same assets and the same must-have channels. Untick what doesn't apply to this one.</p></div>
+    <div class="rug"><div><h3>Toolkit</h3><ul class="tk" id="ru-tk"></ul></div><div><h3>Must-have channels for every event</h3><div id="ru-mh"></div></div></div>
+  </section>
+  <div class="sech"><h2>Campaign playbook</h2><p class="sub">One row per campaign: what we run, how we know it works, what we change if it doesn't.</p></div>
+  <div class="pbw"><table class="pb" id="pb"><colgroup><col style="width:7.8rem"><col span="7"><col style="width:2.2rem"></colgroup><thead><tr>
+    <th>Type</th><th>Campaign</th><th>Audience</th><th>Offer &amp; channel</th><th>Owner</th><th>Launch / review</th><th>Success metric</th><th>If it misses</th><th aria-label="Remove"></th>
   </tr></thead><tbody></tbody></table></div>
-  <div class="pbbar"><button class="btn ghost" id="b-add" type="button">+ Add campaign</button><span class="note" style="margin:0">Changes save as you type and go straight into the export.</span></div>
+  <div class="pbbar"><button class="btn ghost sm" id="b-add" type="button">+ Add campaign</button><span class="note" style="margin:0">Saves as you type and goes straight into the export.</span></div>
   <label class="chk" id="t2049-l" hidden><input type="checkbox" id="t2049" data-k="t2049"> Consider a TOKEN2049 side event (optional scenario)</label>
   <div class="t2049" id="t2049-box" hidden>
     <h3>Before choosing TOKEN2049: answer these</h3>
@@ -410,52 +733,52 @@ select.tsel[data-v="Test"]{background:#FFF1E2;color:#7A3A00}
       <div><label class="f" for="t-ev">Evidence that would justify a flagship</label><textarea id="t-ev" data-k="tEvidence"></textarea></div>
     </div>
   </div>
-  <details class="more" id="copy-d" open><summary>Examples &amp; copy</summary><div class="inner">
+
+
+  <section class="gcs" aria-labelledby="gc-h">
+    <h2 id="gc-h">Growth campaigns</h2>
     <div class="tabs" role="tablist" id="ctabs">
       <button data-c="tests" aria-selected="true">Growth tests</button>
       <button data-c="wf" aria-selected="false">Email workflows</button>
-      <button data-c="ads" aria-selected="false">LinkedIn ads</button>
-      <button data-c="soc" aria-selected="false">Social media</button>
+      <button data-c="ads" aria-selected="false">Paid media</button>
       <button data-c="hunter" aria-selected="false">Hunter.io</button>
-      <button data-c="tail" aria-selected="false">Tailored comms</button>
+      <button data-c="tail" class="hot" aria-selected="false">Tailored initiatives</button>
     </div>
+    <div id="c-tail" hidden></div>
     <div id="c-tests"></div>
     <div id="c-wf" hidden></div>
     <div id="c-ads" hidden></div>
-    <div id="c-soc" hidden></div>
     <div id="c-hunter" hidden><div id="hunter">
-    <div class="hgrid">
-      <div>
-        <h3>Discover filters</h3>
-        <dl class="hf">
-          <dt>Location</dt><dd id="h-loc"></dd>
-          <dt>Keywords</dt><dd>Kubernetes, platform engineering, DevOps, SRE</dd>
-          <dt>Departments</dt><dd>Engineering, IT</dd>
-          <dt>Seniority</dt><dd>Senior, Executive</dd>
-          <dt>Job titles</dt><dd id="h-titles"></dd>
-          <dt>Emails</dt><dd>Verified only</dd>
-        </dl>
-        <p class="note">Connector: the team's own API key, set up with ops. Not active in this draft.</p>
+      <div class="hgrid">
+        <div>
+          <h3>Discover filters</h3>
+          <dl class="hf">
+            <dt>Location</dt><dd id="h-loc"></dd>
+            <dt>Keywords</dt><dd>Kubernetes, platform engineering, DevOps, SRE</dd>
+            <dt>Departments</dt><dd>Engineering, IT</dd>
+            <dt>Seniority</dt><dd>Senior, Executive</dd>
+            <dt>Job titles</dt><dd id="h-titles"></dd>
+            <dt>Emails</dt><dd>Verified only</dd>
+          </dl>
+          <p class="note">Connector: the team's own API key, set up with ops. Not active in this draft.</p>
+        </div>
+        <div>
+          <h3>Upload a Hunter export</h3>
+          <label class="drop" for="h-file"><input type="file" id="h-file" accept=".csv,text/csv"><b>Drop a Hunter CSV here or browse</b><span>Read in your browser only. Nothing is uploaded.</span></label>
+          <div class="row" style="margin-top:.6rem"><button class="btn ghost sm" id="h-sample" type="button">Load sample (fictional)</button></div>
+          <div id="h-res"></div>
+        </div>
       </div>
-      <div>
-        <h3>Upload a Hunter export</h3>
-        <label class="drop" for="h-file"><input type="file" id="h-file" accept=".csv,text/csv"><b>Drop a Hunter CSV here or browse</b><span>Read in your browser only. Nothing is uploaded.</span></label>
-        <div class="row" style="margin-top:.6rem"><button class="btn ghost" id="h-sample" type="button">Load sample (fictional)</button></div>
-        <div id="h-res"></div>
-      </div>
-    </div>
-  </div></div>
-    <div id="c-tail" hidden></div>
-  </div></details>
+    </div></div>
+  </section>
   <div class="nextp"><button class="btn" data-go="att">Next: attendance →</button></div>
 </section>
 
 <!-- 4 ATTENDANCE -->
 <section class="panel" id="p-att">
-  <h2 style="margin:0 0 .2rem">From paid to in the room</h2>
-  <p class="sub">A paid seat isn't an attendee yet. Enter what you know; each gap has a next action.</p>
+  <div class="sech"><h2>From <span data-lbl="lo">paid</span> to in the room</h2><p class="sub">A paid seat isn't an attendee yet. Enter what you know; each gap has a next action.</p></div>
   <div class="funnel">
-    <div class="st"><span>Paid</span><b id="fu-paid">0</b><small>From the brief</small></div>
+    <div class="st"><span data-lbl="reg">Paid</span><b id="fu-paid">0</b><small>From the brief</small></div>
     <div class="st"><span>Assigned</span><b id="fu-as">–</b><label class="hint" for="f-as">Seats with a named attendee</label><input type="number" id="f-as" data-k="assigned" min="0"></div>
     <div class="st"><span>Reconfirmed</span><b id="fu-rc">–</b><label class="hint" for="f-rc">Confirmed in the last week</label><input type="number" id="f-rc" data-k="reconf" min="0"></div>
     <div class="st"><span>Checked in</span><b id="fu-ci">0</b><small id="fu-cis">Estimate from paid show-up rate</small></div>
@@ -467,38 +790,57 @@ select.tsel[data-v="Test"]{background:#FFF1E2;color:#7A3A00}
     <label class="chk"><input type="checkbox" id="f-ride" data-k="ride"> Transport is an identified barrier for this event</label>
   </div>
   <details class="more"><summary>Message examples</summary><div class="inner" id="attl"></div></details>
-  <div class="nextp"><button class="btn" data-go="exp">Next: export →</button></div>
+  <div class="nextp"><button class="btn" data-go="meas">Next: measure →</button></div>
 </section>
 
-<!-- 5 EXPORT -->
+<!-- 5 MEASURE -->
+<section class="panel" id="p-meas">
+  <div class="sech"><h2>Measure: are we on pace?</h2><p class="sub"><span data-lbl="U">Paid tickets</span> against the expected curve, checked every week. Replace the assumed curve with a past edition's when you have it.</p></div>
+  <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="kpi"><b id="m-status">–</b><span>pacing status</span></div>
+    <div class="kpi"><b id="m-exp">0</b><span>expected by today<span class="est">Estimate</span></span></div>
+    <div class="kpi"><b id="m-act">0</b><span data-lbl="usold">paid tickets sold</span></div>
+    <div class="kpi hl"><b id="m-week">0</b><span><span data-lbl="u">paid tickets</span> needed per week</span></div>
+  </div>
+  <div class="grid2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+    <div class="card"><h3>Pacing curve</h3><div id="m-chart"></div>
+      <label class="f" for="m-k">How back-loaded are sales? <b class="rv" id="m-kv"></b></label><input type="range" id="m-k" data-k="curve" min="10" max="35" step="1"></div>
+    <div class="card"><h3>Checkpoints</h3><table class="ckt" id="m-ck"></table></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>What we report, and when</h3><table class="ckt" id="m-kpi"></table></div>
+  <div class="card" style="margin-top:1rem"><h3>If we're behind</h3><div id="m-behind"></div></div>
+  <div class="nextp"><button class="btn" data-go="exp">Export playbook →</button></div>
+</section>
+
+<!-- EXPORT -->
 <section class="panel" id="p-exp">
   <div class="row" style="margin-bottom:1rem">
     <button class="btn" id="cpb">Copy playbook</button>
     <button class="btn ghost" id="dlb">Download playbook (.txt)</button>
-    <span class="sep" aria-hidden="true" style="width:1px;height:1.6rem;background:var(--line)"></span>
     <button class="btn ghost" id="csv2">CRM import template (CSV)</button>
   </div>
   <pre class="brief" id="brief"></pre>
-  <p class="note">The CRM file is a template for import; nothing is connected or sent. Your draft is stored only in this browser (localStorage) until you reset it.</p>
+  <p class="note">The CRM file is a template for import; nothing is connected or sent. Your draft is stored only in this browser until you reset it.</p>
 </section>
 
-<footer><span>Event Growth Planner · draft for Platform Engineering</span><span>Partner research from public sources, Dec 2026 · example figures are fictional · nothing leaves this browser</span></footer>
+<footer><span>Event Growth Planner · draft for Platform Engineering</span><span>Research from public sources, Dec 2026 · example figures are fictional · nothing leaves this browser</span></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[].slice.call(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='egp-draft-v5';
+const KEY='egp-draft-v10';
 const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmt=d=>d.getDate()+' '+MS[d.getMonth()];
 const fmtW=d=>WD[d.getDay()]+' '+fmt(d);
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const TODAY=(()=>{const t=new Date();t.setHours(12,0,0,0);return t})();
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function grow(el){if(!el||!el.offsetParent)return;el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'}
+function grow(el){if(!el||!el.offsetParent||el.closest('#pb'))return;el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'}
 function growAll(){$$('textarea').forEach(grow)}
 const num=(v,def)=>{const n=parseFloat(v);return isFinite(n)?n:def};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>'i'+Math.random().toString(36).slice(2,9);
 
 /* ---------------- research (public sources, Dec 2026) ---------------- */
 const U={pcLdn26:'https://2026.platformcon.com/live-day-london',pcNyc26:'https://2026.platformcon.com/live-day-nyc',pcLdn27:'https://platformcon.com/live-day-london/',pcSf27:'https://sanfrancisco.platformcon.com/',
@@ -531,6 +873,58 @@ const RES={
   t2049:{g:'TOKEN2049 scenario · Web3 infrastructure teams',d:'Hiring for platform roles; overlap with paid buyers unproven',p:1,items:[['Coinbase','Infra · Compute Platform roles',U.jobs,0],['Consensys','Platform roles',U.jobs,0],['Chainlink Labs','Infrastructure, SRE DevEx roles',U.jobs,0]]}}
 };
 
+
+
+/* ---------------- opportunities (public sources, Dec 2026) ---------------- */
+const OPP=[
+ {city:'Barcelona',tags:['event'],head:'KubeCon + CloudNativeCon Europe 2027',why:'15–18 March 2027. The biggest cloud native crowd in Europe in one week, and Platform Engineering already lists House of Kube there.',fmt:'Side event or leaders roundtable during KubeCon week',date:'2027-03-16',src:[['KubeCon EU 2027','https://www.opencurious.com/tech-events/kubecon-cloudnativecon-europe-2027'],['PE events 2027','https://platformengineering.org/blog/platform-engineering-events-2027']]},
+ {city:'Berlin',tags:['event','pe'],head:'WeAreDevelopers World Congress',why:'14–16 July 2027 at Messe Berlin, 15,000+ attendees. AgenticCon Berlin is also announced for June.',fmt:'Platform engineering meetup during the congress week',date:'2027-07-14',src:[['visitBerlin','https://www.visitberlin.de/en/node/2255344'],['PE events 2027','https://platformengineering.org/blog/platform-engineering-events-2027']]},
+ {city:'Bengaluru',tags:['event','hub'],head:'1M+ tech workforce and KubeCon India',why:'Tech workforce above 1 million (CBRE). Open Nexus India, with KubeCon + CloudNativeCon, lists 9–10 September.',fmt:'Partner-led pilot meetup next to KubeCon India',date:'2027-09-09',src:[['Business Standard','https://www.business-standard.com/industry/news/bengaluru-tech-workforce-crosses-1-mn-ranks-among-top-12-global-hubs-cbre-125052700463_1.html'],['Linux Foundation','https://events.linuxfoundation.org/kubecon-cloudnativecon-india/']]},
+ {city:'Tokyo',tags:['event','hub'],head:'KubeCon Japan + top engineering talent',why:'KubeCon Japan in Yokohama on 25–26 August. Tokyo is in Karat\'s 2026 top four for engineering talent (33.2% in the top quartile).',fmt:'Meetup in Tokyo the week of KubeCon Japan',date:'2027-08-25',src:[['Linux Foundation','https://events.linuxfoundation.org/kubecon-cloudnativecon-japan'],['Karat via CFOtech','https://cfotech.co.uk/story/seattle-tops-karat-s-2026-engineering-talent-rankings']]},
+ {city:'Seattle',tags:['hub'],head:'#1 in Karat\'s 2026 engineering talent ranking',why:'38.2% of engineers in the top quartile, up from 7th place. Home to large cloud platform teams.',fmt:'Partner meetup with a local cloud native group',date:'',src:[['Karat via CFOtech','https://cfotech.co.uk/story/seattle-tops-karat-s-2026-engineering-talent-rankings']]},
+ {city:'Amsterdam',tags:['hub','pe'],head:'#2 for engineering talent, existing ties',why:'37.6% of engineers in the top quartile (Karat 2026). Platform Engineering ran an executive roundtable there during KubeCon EU 2026.',fmt:'Leaders roundtable or meetup',date:'',src:[['Karat via CFOtech','https://cfotech.co.uk/story/seattle-tops-karat-s-2026-engineering-talent-rankings'],['Roundtable','https://luma.com/zin5ix88']]},
+ {city:'New York',tags:['hub','pe'],head:'More tech workers than the Bay Area',why:'394,300 tech jobs in the New York metro vs 375,730 in the Bay Area (CBRE, 2025). PlatformCon New York returns on 24 June 2027.',fmt:'Meetups between Live Days to keep the city warm',date:'2027-06-24',src:[['TNW / CBRE','https://thenextweb.com/news/cbre-tech-talent-2026-new-york-san-francisco-ai-jobs']]},
+ {city:'Las Vegas',tags:['event','pe'],head:'AWS re:Invent',why:'29 Nov – 3 Dec 2027, with House of Kube listed. Platform Engineering has run an executive roundtable during re:Invent before.',fmt:'Executive roundtable with a co-host',date:'2027-11-30',src:[['PE events 2027','https://platformengineering.org/blog/platform-engineering-events-2027'],['Roundtable','https://luma.com/3xtvtle5']]},
+ {city:'São Paulo',tags:['pe','hub'],head:'Existing Live Day page',why:'A PlatformCon São Paulo Live Day page exists. Largest tech market in Latin America for a community meetup series.',fmt:'Recurring meetup to build the city before a Live Day',date:'',src:[['PlatformCon São Paulo','https://saopaulo.platformcon.com/become-sponsor']]}
+];
+function renderOpps(){$('#oppg2').innerHTML=OPP.map(o=>`<article class="oc"><div class="tags">${o.tags.map(t=>`<span class="tg ${t==='event'?'ev':t}">${({event:'Dev event',hub:'Dev hub',pe:'Existing presence'})[t]}</span>`).join('')}</div><h3>${esc(o.city)}</h3><p><b>${esc(o.head)}</b></p><p>${esc(o.why)}</p><p class="fmt">Format: ${esc(o.fmt)}</p><p class="src">Sources: ${o.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join(' · ')}</p><div class="row"><button class="btn sm" type="button" data-opp="${OPP.indexOf(o)}">Use this city</button></div></article>`).join('')}
+/* ---- live search: open conference data (confs.tech) + GitHub developer signal ---- */
+const CONF_SRC='https://raw.githubusercontent.com/tech-conferences/conference-data/main/conferences';
+const TOPICS=['devops','sre','general','leadership','opensource','data','security','golang','api'];
+const REG={eu:['Germany','France','Spain','Portugal','Netherlands','Belgium','United Kingdom','U.K.','UK','Ireland','Italy','Poland','Sweden','Norway','Denmark','Finland','Switzerland','Austria','Czech Republic','Czechia','Romania','Hungary','Greece','Croatia','Serbia','Ukraine','Lithuania','Latvia','Estonia','Slovenia','Slovakia','Bulgaria','Luxembourg','Iceland','Turkey'],
+ na:['U.S.A.','USA','United States','Canada'],apac:['India','Japan','Singapore','Australia','New Zealand','China','Hong Kong','Taiwan','South Korea','Korea','Indonesia','Vietnam','Philippines','Malaysia','Thailand','Pakistan','Bangladesh','Sri Lanka'],
+ latam:['Brazil','Argentina','Chile','Colombia','Mexico','Peru','Uruguay','Ecuador','Costa Rica']};
+const regionOf=c=>Object.keys(REG).find(k=>REG[k].some(x=>x.toLowerCase()===String(c||'').toLowerCase()))||'other';
+const RNAME={eu:'Europe',na:'North America',apac:'APAC',latam:'Latin America',other:'Other'};
+let CONF=null,GH={},liveRes=[];
+async function loadConfs(){if(CONF)return CONF;const ys=[TODAY.getFullYear(),TODAY.getFullYear()+1];
+ const reqs=[];ys.forEach(y=>TOPICS.forEach(t=>reqs.push(fetch(`${CONF_SRC}/${y}/${t}.json`).then(r=>r.ok?r.json():[]).then(a=>a.map(c=>Object.assign({},c,{topic:t}))).catch(()=>null))));
+ const res=await Promise.all(reqs);if(res.every(x=>x===null))throw new Error('offline');
+ const seen=new Set();CONF=res.filter(Boolean).flat().filter(c=>{const k=c.name+'|'+c.startDate;if(seen.has(k))return false;seen.add(k);return true});return CONF}
+const cityKey=c=>String(c||'').split(',')[0].trim();
+async function ghCount(city){if(city in GH)return GH[city];const q=encodeURIComponent(`kubernetes in:bio location:"${city}"`);
+ try{const r=await fetch(`https://api.github.com/search/users?q=${q}&per_page=1`);if(r.status===403||r.status===429){return GH[city]={limited:true}}if(!r.ok)return null;const j=await r.json();return GH[city]={n:j.total_count}}catch(e){return null}}
+async function liveSearch(){const btn=$('#b-osearch');btn.disabled=true;const kw=$('#oq-k').value.toLowerCase().split(/[\s,]+/).filter(Boolean);const reg=$('#oq-r').value;const months=+$('#oq-w').value;const only=$('#oq-c').value.trim();
+ $('#ostat').innerHTML='<span class="spin" aria-hidden="true"></span> Searching upcoming developer conferences…';$('#oppg').innerHTML='';
+ let all;try{all=await loadConfs()}catch(e){$('#ostat').textContent='Couldn\'t reach the live sources from this browser. Showing the saved research instead.';$('#opp-saved').open=true;btn.disabled=false;return}
+ const end=add(TODAY,months*30.4);
+ const ev=all.filter(c=>{const d=new Date((c.startDate||'')+'T12:00:00');if(!(d>=TODAY&&d<=end))return false;if(!c.city||/online/i.test(c.city))return false;if(reg!=='all'&&regionOf(c.country)!==reg)return false;if(only&&!cityKey(c.city).toLowerCase().includes(only.toLowerCase()))return false;return true})
+  .map(c=>{const txt=(c.name+' '+c.topic).toLowerCase();const hits=kw.filter(k=>txt.includes(k)).length;return Object.assign(c,{score:1+hits*2+(['devops','sre'].includes(c.topic)?1:0)})})
+  .filter(c=>!kw.length||only||c.score>1);
+ const by={};ev.forEach(c=>{const k=cityKey(c.city)+'|'+c.country;(by[k]=by[k]||{city:cityKey(c.city),country:c.country,events:[],score:0}).events.push(c);by[k].score+=c.score});
+ let list=Object.values(by).sort((a,b)=>b.score-a.score);
+ if(only&&!list.length)list=[{city:only,country:'',events:[],score:0}];
+ liveRes=list.slice(0,9);liveRes.forEach(x=>x.events.sort((a,b)=>b.score-a.score||a.startDate.localeCompare(b.startDate)));
+ $('#ostat').innerHTML=`Live · ${ev.length} matching conferences from ${all.length} upcoming in the open <a href="https://github.com/tech-conferences/conference-data" target="_blank" rel="noopener">conference dataset ↗</a> · developer signal from GitHub search · searched at ${new Date().toTimeString().slice(0,5)}`;
+ renderLive();for(const x of liveRes){x.gh=await ghCount(x.city);renderLive()}btn.disabled=false}
+function renderLive(){$('#oppg').innerHTML=liveRes.map((x,i)=>{const q=s=>encodeURIComponent(s);const gh=x.gh===undefined?'<span class="spin" aria-hidden="true"></span> checking developer signal…':x.gh===null?'Developer signal unavailable':x.gh.limited?'GitHub search limit reached; try again in a minute':`<b>${x.gh.n.toLocaleString('en-GB')}</b> GitHub profiles mention Kubernetes`;
+ return `<article class="oc live"><div class="tags"><span class="tg ev">${x.events.length} dev event${x.events.length===1?'':'s'}</span><span class="tg hub">${RNAME[regionOf(x.country)]}</span></div><h3>${esc(x.city)}${x.country?` <span class="cty">${esc(x.country)}</span>`:''}</h3>
+ <ul class="evl">${x.events.slice(0,3).map(c=>`<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a><span>${fmt(new Date(c.startDate+'T12:00:00'))}${c.endDate&&c.endDate!==c.startDate?' – '+fmt(new Date(c.endDate+'T12:00:00')):''}</span></li>`).join('')||'<li><span>No listed conferences in this window</span></li>'}</ul>
+ <p class="ghs">${gh}</p>
+ <p class="src">Check: <a href="https://www.google.com/search?q=site:luma.com+${q('"platform engineering" OR kubernetes '+x.city)}" target="_blank" rel="noopener">Luma ↗</a> · <a href="https://www.google.com/search?q=site:meetup.com+${q('kubernetes OR "platform engineering" '+x.city)}" target="_blank" rel="noopener">Meetups ↗</a> · <a href="https://www.google.com/search?q=${q('developer conference '+x.city+' '+(TODAY.getFullYear()+1))}" target="_blank" rel="noopener">More events ↗</a></p>
+ <div class="row"><button class="btn sm" type="button" data-live="${i}">Use this city</button></div></article>`}).join('')}
+
+
 /* ---------------- defaults ---------------- */
 const MIX={
  first:[['Partners & communities',30],['Personal outreach & ABM',25],['Database & regional alumni',15],['Sponsor invite codes',15],['Speakers, referrals & Team Packs',15]],
@@ -541,12 +935,36 @@ const PERS=[
  {id:'cxo',name:'VP Engineering / CTO',role:'budget owner',titles:['VP Engineering','VP Infrastructure','CTO','Chief Architect']},
  {id:'ai',name:'AI / ML platform lead',role:'AgenticCon',titles:['Head of AI Platform','Head of ML Platform','ML Platform Engineer']},
  {id:'prac',name:'Senior platform engineer / SRE',role:'attends; often asks for approval',titles:['Senior Platform Engineer','Staff Platform Engineer','Site Reliability Engineer','DevOps Engineer','Cloud Engineer','Developer Experience Engineer']}];
+
 const TYPES=['Acquisition','Push attendance','Follow-up','Re-engagement','Partner','Test'];
 const ROW=(c,a,o,w,d,m,x,t)=>({t:t||'Acquisition',c,a,o,w,d,m,x});
 const QDEF=()=>[{t:'Who attends?',v:'',p:'Roles, seniority, companies'},{t:'Who approves the purchase?',v:'',p:'Who signs off the ticket or the Team Pack'},{t:'What gives each of them a reason to act?',v:'',p:'Attendee: … / Approver: …'}];
-function blankState(){return{sc:'blank',event:'',city:'',date:'',weeks:'',ttype:'room',target:'',sold:'',psu:85,comp:'',csu:60,mtype:'first',mix:MIX.first.map(r=>r.slice()),
- qCards:QDEF(),customOrgs:[],persList:JSON.parse(JSON.stringify(PERS)),rows:[ROW('','','','','','','')],t2049:false,tOverlap:'',tPartners:'',tWhy:'',tEvidence:'',assigned:'',reconf:'',ride:false,
- orgs:[],pers:['lead','prac'],titles:[...PERS[0].titles,...PERS[3].titles],dirty:false,saved:''}}
+function defTL(t){if(t==='pilot')return[[-56,'b','Partner agreed','What the partner distributes, and what they get back.'],[-42,'b','Pilot launched','Event page with qualifying questions; partner announces it.'],[-14,'a','Reminders','Who\'s coming, agenda, how to get there.'],[-1,'a','Calls','Call confirmed attendees who haven\'t replied.'],[0,'a','Pilot event','Record who attends: role, company, interest.'],[2,'z','Pre-sale or commitment ask','Paid pre-sale or team commitment for a future flagship.'],[7,'z','Review','Go, change or stop, based on the evidence.']].map(r=>({id:uid(),off:r[0],ph:r[1],h:r[2],t:r[3]}));
+ const w=t==='est'?14:16;return[[-w*7,'b','Brief & audience','Targets, lists, partner and speaker map.'],[-(w-2)*7,'b','Launch','Event page, announcement, pre-register workflow on.'],[-70,'b','Partner meetup','Free technical meetup with a local community.'],[-56,'b','Personal outreach','Speakers and teammates message target accounts.'],[-28,'b','Leaders & VIP invites','1:1 invites to the leaders track and dinner.'],[-14,'a','Seat assignment','Remind group buyers to name every attendee.'],[-7,'a','Reconfirm','Confirm or transfer each seat.'],[-1,'a','Calls','Call unresolved group bookings first.'],[0,'a','Event day','Check-in synced to the CRM.'],[2,'z','Follow-ups','Attendees and no-shows on separate tracks.'],[14,'z','Retro','Scorecard by campaign; update the playbook.']].map(r=>({id:uid(),off:r[0],ph:r[1],h:r[2],t:r[3]}))}
+const TESTS0=[
+ ['Team Pack + manager-forwardable note',0,1,'Acquisition','A Team Pack plus a ready-made note the attendee forwards to whoever approves budget.','Team purchases per note sent',''],
+ ['Alumni early access',0,1,'Re-engagement','Past attendees get the agenda and tickets first, leaders first.','Returning buyers',''],
+ ['Sponsor invite codes',0,1,'Partner','Every sponsor gets a code and a copy kit to invite customers and prospects.','Paid seats per sponsor code',''],
+ ['"I\'m going" share cards',0,0,'Acquisition','Share card after purchase for buyers and their teams.','Referral purchases',''],
+ ['Personal LinkedIn outreach from speakers & team',1,2,'Acquisition','1:1 messages from personal profiles with a session relevant to the team.','Paid seats per company contacted',''],
+ ['"New to PlatformCon" ABM',1,2,'Acquisition','Accounts that match the profile but aren\'t in the CRM: 1:1 for top accounts, LinkedIn for the rest.','Net-new paying accounts',''],
+ ['Partner meetup → flagship',1,1,'Partner','Free co-hosted meetup, then a tracked follow-up to non-buyers.','Purchases from meetup attendees',''],
+ ['KubeCon sponsors charm campaign',1,2,'Partner','Invite leaders at KubeCon sponsor companies, and their customer lists, with invite codes.','Leaders registered · accounts to sales',''],
+ ['Platform Investment Planner',1,1,'Acquisition','Interactive planner for platform leaders that captures role and company and invites qualified users.','Qualified leads → purchases','https://ricardojcastro.pt/investmentplanner'],
+ ['Ambassador tasks (BrandChamp)',1,1,'Acquisition','Ambassadors and city hosts get tasks and rewards: share, invite their team, post "I\'m going".','Purchases per ambassador','https://brandchamp.io/'],
+ ['Side events at major dev events',2,1,'Partner','Invite-only roundtables next to KubeCon or re:Invent that convert to the main event.','Decision makers met · purchases after',''],
+ ['Leaders track & VIP dinner',2,2,'Acquisition','Invite-only leaders sessions and dinners, curated with sponsors.','Decision makers paid and present',''],
+ ['Cold paid social to broad audiences',2,0,'Acquisition','Broad LinkedIn targeting without a list or an offer. Shown as the trap to avoid.','Cost per paid ticket','']].map(t=>({id:uid(),n:t[0],e:t[1],r:t[2],type:t[3],what:t[4],kpi:t[5],url:t[6]}));
+const WF0=()=>[
+ {id:'pre',name:'Pre-register',kind:'Acquisition',trigger:'Contact is a member of list "[City] · ICP" AND "Event status" is unknown',goal:'"Ticket purchased" is true (Luma → HubSpot sync)',
+  handoff:'Unenroll from Pre-register → enroll in Post-register and set "Event status" = Registered',
+  steps:[{k:'email',x:'Send email: Launch · agenda by role'},{k:'delay',x:'Delay: 4 weeks (until T-10)'},{k:'email',x:'Send email: One session for your team (by persona)'},{k:'delay',x:'Delay: 2 weeks'},{k:'branch',x:'If/then: Job title is Head of Platform / Director+',y:'Create task for account owner: 1:1 invite to leaders session',n:'Send email: Team Pack + note to forward to your approver'},{k:'delay',x:'Delay: until T-4 wks'},{k:'email',x:'Send email: Who\'s coming (real companies, with permission)'},{k:'email',x:'Send email: Deadline (only if a real price change)'}]},
+ {id:'post',name:'Post-register',kind:'Push attendance',trigger:'"Event status" is Registered (set by the Pre-register goal or the Luma sync)',goal:'"Checked in" is true',
+  handoff:'Unenroll → enroll in Follow-up: Attendees · no-shows go to Follow-up: No-shows',
+  steps:[{k:'email',x:'Send email: Confirmation + calendar invite + agenda by role'},{k:'branch',x:'If/then: Group booking AND seats unassigned > 0',y:'Send email to buyer: assign your team\'s seats',n:'Continue'},{k:'delay',x:'Delay: until T-7'},{k:'email',x:'Send email: Still coming? Confirm or transfer your seat'},{k:'branch',x:'If/then: Reconfirmed is false by T-2',y:'Create task: personal call (group bookings first)',n:'Send email: Logistics, check-in and transport'},{k:'prop',x:'Set property: Attendance stage = Reconfirmed'},{k:'delay',x:'Delay: until T (morning)'},{k:'email',x:'Send SMS: check-in link and first session'}]}];
+function blankState(){return{v:6,sc:'blank',event:'',city:'',date:'',whyCity:'',ttype:'room',target:'',sold:'',psu:85,comp:'',csu:60,mtype:'first',mix:MIX.first.map(r=>r.slice()),
+ qCards:QDEF(),customOrgs:[],persList:clone(PERS),rows:[ROW('','','','','','','')],t2049:false,tOverlap:'',tPartners:'',tWhy:'',tEvidence:'',assigned:'',reconf:'',ride:false,
+ orgs:[],pers:['lead','prac'],titles:[...PERS[0].titles,...PERS[3].titles],tl:null,tests:clone(TESTS0),wfs:WF0(),tail:null,must:null,curve:18,etype:'pc',tix:'paid',conv:10,budget:'',cur:'€',price:'',cacPct:30,paidView:null,dirty:false,saved:''}}
 const SC={
  sf:{label:'San Francisco · First edition',s:{event:'PlatformCon San Francisco',city:'San Francisco',date:'2027-02-24',ttype:'room',target:250,sold:60,psu:85,comp:30,csu:60,mtype:'first',
   qAtt:'Platform engineers, SREs and Heads of Platform at Bay Area software, fintech and AI companies. First time in the city, so most have never been to a Live Day.',
@@ -567,15 +985,47 @@ const SC={
   rows:[ROW('Partner-led pilot','Platform engineers and SREs in the partner\'s community','Small co-hosted evening event, distributed by the partner; at the end, offer a paid pre-sale or ask for a team commitment for a future flagship','Events growth + partner','Event in ~10 wks · review the week after','Who actually attends (roles, companies), what the partner delivered, and evidence of willingness to pay (paid pre-sales or team commitments)','If attendance is fine but there\'s no willingness-to-pay evidence: don\'t scale. Test a paid workshop format or a different partner before planning a flagship.')]}}
 };
 
+
 SC.sf.s.rows[0].t='Acquisition';SC.sf.s.rows[1].t='Partner';SC.ldn.s.rows[0].t='Acquisition';SC.ldn.s.rows[1].t='Re-engagement';SC.sg.s.rows[0].t='Test';
+SC.sf.s.whyCity='First Live Day in the city. Large concentration of platform and AI infrastructure teams; local community group in the Platform Engineering network.';
+SC.ldn.s.whyCity='Established market with returning buyers and many companies already represented.';
+SC.sg.s.whyCity='Exploratory market. Test demand with a small partner-led event before any flagship.';
+SC.side={label:'Side event · Leaders roundtable at KubeCon EU',s:{event:'Platform engineering leaders roundtable · KubeCon EU',city:'Barcelona',date:'2027-03-16',ttype:'room',target:40,sold:0,psu:70,comp:0,csu:60,mtype:'pilot',
+ whyCity:'KubeCon + CloudNativeCon Europe, 15–18 March 2027: platform and AI leaders are already in town. Small, invite-only, co-hosted, converting to the main event.',
+ qAtt:'Heads of Platform, VPs of Engineering and AI platform leads who are in Barcelona for KubeCon.',
+ qApp:'Free and invite-only, so the real purchase comes later: their team\'s ticket to the next PlatformCon, which they approve themselves.',
+ qWhy:'Attendee: a curated room of peers, no sales pitch, one honest conversation about what works.\nCo-host: access to decision makers it can\'t reach alone.',
+ rows:[ROW('Co-hosted invite-only roundtable','Platform and AI leaders in town for KubeCon','Co-host with a partner who owns the audience; one Luma page with qualifying questions; 1:1 invites from the host and the co-host','Events growth + co-host','Invites T-6 wks · review weekly','Decision makers confirmed and present','If RSVPs come from the wrong seniority, tighten approval on Luma and move invites to 1:1 from the co-host.','Partner'),
+  ROW('48h follow-up → main event','Roundtable attendees','Within 48h: a time-limited code for the next PlatformCon and a VIP dinner invite for leaders, tracked per co-host','Events growth','T+2 · review T+14','Main-event tickets from roundtable attendees','If they engaged but don\'t buy, offer the Team Pack and the note for their team instead of an individual ticket.','Follow-up')]}};
+SC.hok={label:'House of Kube · party at AWS re:Invent',s:{event:'House of Kube · AWS re:Invent',city:'Las Vegas',date:'2027-11-30',ttype:'room',target:300,sold:0,psu:55,comp:60,csu:70,mtype:'pilot',
+ whyCity:'AWS re:Invent, 29 Nov – 3 Dec 2027, with House of Kube already listed. Top of the funnel: brand, data capture and the next event\'s pipeline.',
+ qAtt:'Platform engineers, SREs and engineering leaders at re:Invent, plus sponsor guests.',
+ qApp:'Free registration, so the purchase to win is the next PlatformCon ticket; sponsors decide on co-hosting.',
+ qWhy:'Attendee: the party everyone at the conference talks about, with peers, not pitches.\nSponsor: qualified contacts and a room it can host its customers in.',
+ rows:[ROW('Registration with qualifying questions','Conference attendees, community and sponsor guests','Luma page with qualifying questions, sponsor co-hosts and community codes; check-in synced to HubSpot','Events growth + sponsors','Open T-4 wks · review weekly','Qualified registrations by code; show-up rate','If registrations are high but unqualified, add approval for non-ICP roles and push sponsor codes harder.','Acquisition'),
+  ROW('After the party → next event','Checked-in attendees','Follow-up within 48h with a code for the next PlatformCon; leaders invited to the next VIP dinner','Events growth','T+2 · review T+14','Main-event tickets from party attendees, not party attendance','If the code isn\'t used, test a Team Pack offer and a personal note from a speaker.','Follow-up')]}};
+Object.assign(SC.ldn.s,{etype:'pc',tix:'paid',cur:'£',budget:20000,price:399,cacPct:30});
+Object.assign(SC.sg.s,{etype:'pc',tix:'paid',cur:'S$',budget:4000,price:150,cacPct:40});
+Object.assign(SC.side.s,{etype:'side',tix:'free',conv:15,cur:'€',budget:6000,price:499,cacPct:50});
+Object.assign(SC.hok.s,{etype:'hok',tix:'free',conv:5,cur:'$',budget:30000,price:499,cacPct:60});
+const agRows=()=>[ROW('Net-new AI buyers first','AI/ML platform leads, MLOps and AI infrastructure engineers who aren\'t in the PlatformCon database','AgenticCon-specific agenda and speakers; LinkedIn by AI titles; AI community partners. No PlatformCon discount codes','Events growth','Launch T-12 wks · review weekly','Net-new buyers (not past PlatformCon buyers)','If most buyers come from the PlatformCon base, move budget to AI-only audiences and partners.','Acquisition'),
+ ROW('Cross-sell without cannibalising PlatformCon','PlatformCon contacts with an AI signal only (AI sessions watched, AI platform titles)','Two-day bundle (PlatformCon + AgenticCon) instead of a swap; never a blast to the whole PlatformCon list','Lifecycle','Launch T-10 wks · review every 2 wks','Bundle uptake, and PlatformCon sales in the same city not down vs plan','If PlatformCon buyers switch instead of adding a day, stop the cross-sell to that base and keep the bundle on checkout only.','Re-engagement')];
+SC.ag={label:'AgenticCon New York · Second brand',s:{event:'AgenticCon New York',city:'New York',date:'2027-05-20',ttype:'room',target:300,sold:45,psu:80,comp:25,csu:60,mtype:'first',etype:'ag',tix:'paid',cur:'$',budget:25000,price:499,cacPct:30,
+ whyCity:'Second brand in a city where PlatformCon already runs. Fictional figures. Goal: net-new AI buyers, not PlatformCon buyers switching.',
+ qAtt:'AI platform leads, MLOps and AI infrastructure engineers building agents in production.',
+ qApp:'Heads of AI platform or engineering directors with an AI budget, often not the same person who buys PlatformCon.',
+ qWhy:'Attendee: agents in production, from the teams that run them.\nApprover: a team ramped up on agents in one day, without a second trip.',
+ rows:agRows()}};
+MIX.side=[['Co-host invites',40],['Personal invites',40],['Database',20]];MIX.hok=[['Sponsor co-host invites',35],['Community codes',30],['Database',20],['Social',15]];
+
 /* ---------------- state ---------------- */
-let st=blankState();let pendingSc=null;
+const openGroups=new Set();let st=blankState();let pendingSc=null;let tlEdit=false;let selTest=null;let wfSel='pre';let wfEdit=false;
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);st=Object.assign(blankState(),o);return true}}catch(e){}return false}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{st.saved=new Date().toTimeString().slice(0,5);localStorage.setItem(KEY,JSON.stringify(st));$('#savedl').textContent=`Draft saved in this browser at ${st.saved}`}catch(e){$('#savedl').textContent='Draft not saved (browser storage unavailable)'}},250)}
 function touch(){st.dirty=true;save()}
 
 /* ---------------- maths ---------------- */
-function eventDate(){if(st.date)return new Date(st.date+'T12:00:00');const w=num(st.weeks,NaN);if(isFinite(w))return add(TODAY,Math.round(w*7));return null}
+function eventDate(){return st.date?new Date(st.date+'T12:00:00'):null}
 function maths(){const psu=Math.min(100,Math.max(1,num(st.psu,85)))/100,csu=Math.min(100,Math.max(0,num(st.csu,60)))/100;
  const target=Math.max(0,Math.round(num(st.target,0))),sold=Math.max(0,Math.round(num(st.sold,0))),comp=Math.max(0,Math.round(num(st.comp,0)));
  let req,compIn=comp*csu,paidAtt=0;
@@ -586,97 +1036,218 @@ function allocate(total,mix){const ps=mix.map(r=>Math.max(0,num(r[1],0)));const 
  const raw=ps.map(p=>total*p/sum),fl=raw.map(Math.floor);let rem=total-fl.reduce((a,b)=>a+b,0);
  raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([_,i])=>{if(rem>0){fl[i]++;rem--}});return{alloc:fl,sum}}
 
-/* ---------------- render: setup ---------------- */
+const ETN={pc:'PlatformCon',ag:'AgenticCon',side:'Side event',hok:'House of Kube'};
+function LBL(){return st.tix==='free'?{u:'registrations',U:'Registrations',one:'registration',sold:'Registrations so far',su:'Show-up rate',reg:'Registered',lo:'registered',usold:'registrations so far',price:'Main-event ticket price',cacl:'Max acquisition cost, as a share of what a registration is worth'}:{u:'paid tickets',U:'Paid tickets',one:'paid ticket',sold:'Paid tickets sold',su:'Paid show-up rate',reg:'Paid',lo:'paid',usold:'paid tickets sold',price:'Average ticket price',cacl:'Max acquisition cost, as a share of the ticket price'}}
+function relabel(){const w=LBL();$$('[data-lbl]').forEach(e=>{const v=w[e.dataset.lbl];if(v!=null&&e.textContent!==v)e.textContent=v})}
+const money=v=>(st.cur||'€')+Math.round(v).toLocaleString('en-GB');
+function budg(){const m=maths(),f=st.tix==='free';const B=Math.max(0,num(st.budget,0)),pr=Math.max(0,num(st.price,0)),cp=Math.min(100,Math.max(0,num(st.cacPct,30)))/100,cv=Math.min(100,Math.max(0,num(st.conv,10)))/100;
+ const val=f?pr*m.psu*cv:pr,max=val*cp,per=m.need?B/m.need:null,cap=max*m.need;return{B,pr,cp,cv,val,max,per,cap,f,m}}
+function srcBudget(){const b=budg();const ps=st.mix.map(r=>Math.max(0,num(r[1],0)));const sum=ps.reduce((a,c)=>a+c,0)||1;return ps.map(x=>b.B*x/sum)}
+const PAIDRX=/paid|abm|ads|linkedin|media/i;
+function paidPool(){const sb=srcBudget();return{amt:st.mix.reduce((a,r,i)=>a+(PAIDRX.test(r[0])?sb[i]:0),0),names:st.mix.filter(r=>PAIDRX.test(r[0])).map(r=>r[0])}}
+function verdict(){const b=budg(),w=LBL();if(!b.B)return{c:'',t:'Add a budget to see the cost per '+w.one+'.'};if(!b.m.need)return{c:'ok',t:'Target covered: no acquisition spend needed for more '+w.u+'.'};
+ if(!b.pr)return{c:'',t:`${money(b.per)} per remaining ${w.one}. Add ${st.tix==='free'?'the main-event ticket price':'the ticket price'} to see the ceiling.`};
+ if(b.per<=b.max)return{c:'ok',t:`Fits: ${money(b.per)} per remaining ${w.one}, under the ${money(b.max)} ceiling.`};
+ return{c:'bad',t:`${money(b.per)} per remaining ${w.one} is above the ${money(b.max)} ceiling. Spend at most ${money(b.cap)} on acquisition (${money(b.max)} × ${b.m.need}); the rest must come from free channels, or move the budget to another event.`}}
+function renderBudg(){const b=budg(),w=LBL(),v=verdict();
+ $('#budg').innerHTML=`<div class="budg"><div><b>${b.B?money(b.B):'–'}</b><span>budget</span></div><div><b>${b.B&&b.per!=null?money(b.per):'–'}</b><span>per remaining ${w.one}</span></div><div><b>${b.pr?money(b.max):'–'}</b><span>max sensible cost per ${w.one}</span></div></div><p class="verdict ${v.c}">${esc(v.t)}${b.f&&b.pr?` A registration is worth ~${money(b.val)}: ${money(b.pr)} × ${Math.round(b.m.psu*100)}% show-up × ${Math.round(b.cv*100)}% conversion.`:''}</p>`}
+/* ---------------- setup ---------------- */
 function syncInputs(){$$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='radio')el.checked=st[k]===el.value;else if(el.type==='checkbox')el.checked=!!st[k];else el.value=st[k]==null?'':st[k]});
- $$('.entry .ex').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===st.sc));$('#fict').hidden=st.sc==='blank';}
-function renderMix(){$('#mix').innerHTML=st.mix.map((r,i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:.5rem;align-items:center;margin-bottom:.35rem"><input type="text" data-mix="${i}" data-f="0" value="${esc(r[0])}" aria-label="Source ${i+1} name"><div class="unit"><input type="number" data-mix="${i}" data-f="1" value="${esc(r[1])}" min="0" max="100" aria-label="Source ${i+1} share"><span>%</span></div></div>`).join('');mixHint()}
-function mixHint(){const s=st.mix.reduce((a,r)=>a+Math.max(0,num(r[1],0)),0);$('#mixsum').textContent=s===100?'Adds up to 100%.':`Adds up to ${s}%. Shares are scaled to 100% in the table.`}
-function renderSetup(){const m=maths(),d=eventDate();
+ $$('.entry .ex').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===st.sc));$('#fict').hidden=st.sc==='blank'||!SC[st.sc];sliders()}
+function sliders(){$('#cac-v').textContent=Math.round(num(st.cacPct,30))+'%';$('#conv-v').textContent=Math.round(num(st.conv,10))+'%';$('#psu-v').textContent=Math.round(num(st.psu,85))+'%';$('#csu-v').textContent=Math.round(num(st.csu,60))+'%'}
+function renderSrc(){const m=maths();const {alloc}=allocate(m.need,st.mix);const mx=Math.max(...st.mix.map(x=>num(x[1],0)),1);
+ $('#src').innerHTML=`<tr><th>Source</th><th style="text-align:right">Share</th><th style="text-align:right" data-lbl="U">${LBL().U}</th><th style="text-align:right">Budget</th><th></th></tr>`+st.mix.map((r,i)=>`<tr><td><input type="text" data-mix="${i}" data-f="0" value="${esc(r[0])}" aria-label="Source name"><div class="bar"><i style="width:${Math.min(100,num(r[1],0)*100/mx)}%"></i></div></td><td class="pct"><div class="unit"><input type="number" data-mix="${i}" data-f="1" value="${esc(r[1])}" min="0" max="100" aria-label="Share of ${esc(r[0])}"><span>%</span></div></td><td class="n" data-alloc="${i}">${alloc[i]}</td><td class="bud" data-bud="${i}"></td><td><button class="rmb" type="button" data-rms="${i}" aria-label="Remove ${esc(r[0])}">×</button></td></tr>`).join('')+`<tr class="tot"><td>Total still needed</td><td></td><td class="n" id="src-tot">${alloc.reduce((a,b)=>a+b,0)}</td><td class="bud" id="bud-tot"></td><td></td></tr>`;updSrcNums()}
+function updSrcNums(){const m=maths();const {alloc}=allocate(m.need,st.mix);alloc.forEach((a,i)=>{const c=$(`[data-alloc="${i}"]`);if(c)c.textContent=a});const t=$('#src-tot');if(t)t.textContent=alloc.reduce((a,b)=>a+b,0);const sb=srcBudget(),hasB=num(st.budget,0)>0;sb.forEach((v,i)=>{const c=$(`[data-bud="${i}"]`);if(c)c.textContent=hasB?money(v):'–'});const bt=$('#bud-tot');if(bt)bt.textContent=hasB?money(num(st.budget,0)):'–';const mx=Math.max(...st.mix.map(x=>num(x[1],0)),1);$$('#src .bar i').forEach((b,i)=>b.style.width=Math.min(100,num(st.mix[i][1],0)*100/mx)+'%');mixHint()}
+function mixHint(){const s=st.mix.reduce((a,r)=>a+Math.max(0,num(r[1],0)),0);$('#mixsum').textContent=s===100?'Shares add up to 100%.':`Shares add up to ${s}%; tickets are scaled to 100%.`}
+function renderSetup(){const m=maths(),d=eventDate();relabel();const fr=st.tix==='free';$('#conv-w').hidden=!fr;$('#k-cvw').hidden=!fr;$('#kpi2').style.gridTemplateColumns=fr?'repeat(3,minmax(0,1fr))':'1fr 1fr';$('#k-cv').textContent=Math.round(m.atIn*Math.min(100,Math.max(0,num(st.conv,10)))/100);$('#ag-note').hidden=st.etype!=='ag';
  $('#k-need').textContent=m.need;$('#k-req').textContent=m.req;$('#k-now').textContent=Math.round(m.nowIn);$('#k-at').textContent=Math.round(m.atIn);
- $('#k-wk').textContent=d?Math.max(0,Math.ceil((d-TODAY)/(7*864e5))):'–';
- const {alloc}=allocate(m.need,st.mix);
- $('#src').innerHTML='<tr><th>Source</th><th style="text-align:right">Share</th><th style="text-align:right">Paid tickets</th></tr>'+st.mix.map((r,i)=>`<tr><td>${esc(r[0])}<div class="bar"><i style="width:${Math.min(100,num(r[1],0)*100/Math.max(...st.mix.map(x=>num(x[1],0)),1))}%"></i></div></td><td class="n">${num(r[1],0)}%</td><td class="n">${alloc[i]}</td></tr>`).join('')+`<tr class="tot"><td>Total still needed</td><td></td><td class="n">${alloc.reduce((a,b)=>a+b,0)}</td></tr>`;
- const pct=x=>Math.round(x*100)+'%';
- let c;if(!m.target)c='Add a target to see the maths.';
- else if(st.ttype==='room')c=`<b>${m.target}</b> in the room − ${m.comp} complimentary seats × ${pct(m.csu)} show-up (<b>${Math.round(m.compIn)}</b> expected) = <b>${Math.round(m.paidAtt)}</b> paid attendees ÷ ${pct(m.psu)} paid show-up = <b>${m.req}</b> paid tickets. ${m.sold} sold → <b>${m.need}</b> still needed.`;
- else c=`Target: <b>${m.target}</b> paid tickets. ${m.sold} sold → <b>${m.need}</b> still needed. Complimentary and sponsor seats never count towards sales; they only add to expected check-ins.`;
- $('#calc').innerHTML=c+' Check-ins are estimates.';
- renderTimeline()}
-function milestones(){const t=st.mtype;
- if(t==='pilot')return[[-56,'b','Partner agreed','What the partner distributes, and what they get back.'],[-42,'b','Pilot launched','Event page with qualifying questions; partner announces it.'],[-14,'a','Reminders','Who\'s coming, agenda, how to get there.'],[-1,'a','Calls','Call confirmed attendees who haven\'t replied.'],[0,'a','Pilot event','Record who attends: role, company, interest.'],[2,'z','Pre-sale or commitment ask','Paid pre-sale or team commitment for a future flagship.'],[7,'z','Review','Go, change or stop, based on the evidence.']];
- const w=t==='est'?14:16;return[[-w*7,'b','Brief & audience','Targets, lists, partner and speaker map.'],[-(w-2)*7,'b','Launch','Event page, announcement, first campaigns.'],[-70,'b','Partner meetup','Free technical meetup with a local community.'],[-56,'b','Personal outreach','Speakers and teammates message target accounts.'],[-28,'b','Leaders & VIP invites','1:1 invites to the leaders track and dinner.'],[-14,'a','Seat assignment','Remind group buyers to name every attendee.'],[-7,'a','Reconfirm','Confirm or transfer each seat.'],[-1,'a','Calls','Call unresolved group bookings first.'],[0,'a',st.event||'Event day','Check-in synced to the CRM.'],[2,'z','Follow-ups','Attendees and no-shows on separate tracks.'],[14,'z','Retro','Scorecard by campaign; update the playbook.']]}
+ $('#k-wk').textContent=d?Math.max(0,Math.ceil((d-TODAY)/(7*864e5))):'–';updSrcNums();
+ const pct=x=>Math.round(x*100)+'%';let c;
+ if(!m.target)c='Add a target to see the maths.';
+ else if(st.ttype==='room')c=`<b>${m.target}</b> in the room − ${m.comp} complimentary × ${pct(m.csu)} (<b>${Math.round(m.compIn)}</b> expected) = <b>${Math.round(m.paidAtt)}</b> ${st.tix==='free'?'registered':'paid'} attendees ÷ ${pct(m.psu)} show-up = <b>${m.req}</b> ${LBL().u}. ${m.sold} sold → <b>${m.need}</b> to go.`;
+ else c=`Target: <b>${m.target}</b> ${LBL().u}. ${m.sold} ${st.tix==='free'?'registered':'sold'} → <b>${m.need}</b> to go. Complimentary seats never count${st.tix==='free'?'':' as sales'}.`;
+ $('#calc').innerHTML=c+' Check-ins are estimates.'+(st.tix==='free'?` At ${Math.round(num(st.conv,10))}% conversion, ~${Math.round(m.atIn*num(st.conv,10)/100)} main-event tickets from this event.`:'');renderBudg();renderTL()}
+function tl(){if(!st.tl)st.tl=defTL(st.mtype);return st.tl}
 const offL=o=>o===0?'T':(Math.abs(o)%7===0&&Math.abs(o)>=14?('T'+(o<0?'-':'+')+Math.abs(o)/7+' wks'):('T'+(o<0?'-':'+')+Math.abs(o)+'d'));
 const PH={b:'Before',a:'Attendance',z:'After'};
-function renderTimeline(){const d=eventDate();
- $('#tl').innerHTML=milestones().map(r=>{const dt=d?add(d,r[0]):null;return `<li class="${dt&&dt<TODAY?'past':''}"><time>${dt?fmtW(dt):'—'}</time><span class="t">${offL(r[0])}</span><div><span class="ph ${r[1]}">${PH[r[1]]}</span><b>${esc(r[2])}</b><span class="d">${esc(r[3])}</span></div></li>`}).join('')+(d?'':'<li><span></span><span></span><div class="d">Add a date or weeks remaining to see dates.</div></li>')}
+function renderTL(){const d=eventDate();const L=tl().slice().sort((a,b)=>a.off-b.off);st.tl=L;
+ $('#tl').classList.toggle('ed',tlEdit);$('#tl-tools').hidden=!tlEdit;$('#b-tled').textContent=tlEdit?'Done':'Edit';$('#b-tled').setAttribute('aria-pressed',tlEdit);
+ $('#tl-hint').textContent=d?'T = '+fmtW(d):'Add an event date to see real dates';
+ $('#tl').innerHTML=L.map(r=>{const dt=d?add(d,r.off):null;const nm=r.h==='Event day'&&st.event?st.event:r.h;
+  if(!tlEdit)return `<li class="${r.ph} ${dt&&dt<TODAY?'past':''}"><span class="bar2"></span><time>${dt?fmtW(dt):offL(r.off)}</time><span class="off">${dt?offL(r.off):''}</span><div class="c"><span class="ph ${r.ph}">${PH[r.ph]}</span> <b style="display:inline">${esc(nm)}</b><span class="d" style="display:block">${esc(r.t)}</span></div></li>`;
+  return `<li class="${r.ph}" draggable="true" data-tl="${r.id}"><span class="hdl" aria-hidden="true">⋮⋮</span><input type="number" data-tlf="off" data-id="${r.id}" value="${r.off}" aria-label="Days from event day"><select data-tlf="ph" data-id="${r.id}" aria-label="Phase">${Object.entries(PH).map(([k,v])=>`<option value="${k}"${r.ph===k?' selected':''}>${v}</option>`).join('')}</select><input type="text" data-tlf="h" data-id="${r.id}" value="${esc(r.h)}" aria-label="Task"><input type="text" data-tlf="t" data-id="${r.id}" value="${esc(r.t)}" aria-label="Detail"><button class="rmb x" type="button" data-rmtl="${r.id}" aria-label="Remove task">×</button></li>`}).join('')}
+// timeline drag
+let dragId=null;
+$('#tl').addEventListener('dragstart',e=>{const li=e.target.closest('li[data-tl]');if(!li)return;dragId=li.dataset.tl;li.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+$('#tl').addEventListener('dragend',e=>{$$('#tl li').forEach(l=>l.classList.remove('drag','over'))});
+$('#tl').addEventListener('dragover',e=>{if(!dragId)return;e.preventDefault();const li=e.target.closest('li[data-tl]');$$('#tl li').forEach(l=>l.classList.toggle('over',l===li))});
+$('#tl').addEventListener('drop',e=>{e.preventDefault();const li=e.target.closest('li[data-tl]');if(!li||!dragId||li.dataset.tl===dragId){dragId=null;return}
+ const L=st.tl;const from=L.findIndex(r=>r.id===dragId),to=L.findIndex(r=>r.id===li.dataset.tl);const it=L.splice(from,1)[0];
+ const tIdx=L.findIndex(r=>r.id===li.dataset.tl);const ins=from<to?tIdx+1:tIdx;L.splice(ins,0,it);
+ const prev=L[ins-1],next=L[ins+1];if(prev&&next)it.off=Math.round((prev.off+next.off)/2);else if(prev)it.off=prev.off+7;else if(next)it.off=next.off-7;
+ dragId=null;touch();renderTL();renderExp();toast(`Moved: ${it.h} → ${offL(it.off)}`)});
 
-/* ---------------- render: audience ---------------- */
+/* ---------------- audience ---------------- */
 function resKey(){const k=st.sc;if(RES[k]&&st.city.trim().toLowerCase()===RES[k].city.toLowerCase())return k;return null}
 function renderQ(){$('#q3').innerHTML=st.qCards.map((q,i)=>`<div class="qc"><textarea class="qt" rows="1" data-q="${i}" data-qf="t" aria-label="Card ${i+1} question">${esc(q.t)}</textarea>${i>2?`<button class="rmb" type="button" data-rmq="${i}" aria-label="Remove card">×</button>`:''}<textarea data-q="${i}" data-qf="v" placeholder="${esc(q.p||'')}" aria-label="${esc(q.t)}">${esc(q.v)}</textarea></div>`).join('');requestAnimationFrame(()=>$$('#q3 textarea').forEach(grow))}
 function renderAud(){const k=resKey(),city=st.city.trim();
  const q=s=>encodeURIComponent(`"platform engineering" ${s} ${city}`.trim());
  $('#res-s').textContent=city?`Communities, hubs, hosts and partners in ${city}`:'Communities, hubs, hosts and partners';
  $('#qs').innerHTML=city?`<span class="qsl">Search live:</span>`+[['Luma events',`https://www.google.com/search?q=site:luma.com+${q('')}`],['Meetup groups',`https://www.google.com/search?q=site:meetup.com+${q('')}`],['CNCF chapters',`https://www.google.com/search?q=site:community.cncf.io+${q('OR kubernetes')}`],['LinkedIn events',`https://www.linkedin.com/search/results/events/?keywords=${encodeURIComponent('platform engineering '+city)}`]].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join(''):'<span class="qsl">Add a city in step 1 to search.</span>';
- if(!k){$('#res-sub').textContent=city?`No pre-researched list for ${city}. Use the live searches.`:'';$('#orgs').innerHTML='';}
+ let html='';const grpOpen=g=>openGroups.has(g)?' open':'';const cnt=items=>{const n=items.filter(x=>st.orgs.includes(x)).length;return n?`<span class="cnt">${n} selected</span>`:`<span class="cnt" style="background:none;color:var(--mute)">${items.length}</span>`};
+ if(st.customOrgs.length)html+=`<details class="og" data-g="Added by you"${openGroups.has('Added by you')||!openGroups.size?' open':''}><summary>Added by you <span class="gd">· for this event</span>${cnt(st.customOrgs.map(o=>o.n))}</summary><div class="chips">${st.customOrgs.map((o,i)=>`<label class="chip"><input type="checkbox" data-org="${esc(o.n)}" ${st.orgs.includes(o.n)?'checked':''}>${esc(o.n)} <small>${esc(o.type)}${o.note?' · '+esc(o.note):''}</small>${o.link?` <a class="src" href="${esc(o.link)}" target="_blank" rel="noopener" aria-label="Link for ${esc(o.n)}">↗</a>`:''}<button class="x" type="button" data-rmo="${i}" aria-label="Remove ${esc(o.n)}">×</button></label>`).join('')}</div></details>`;
+ if(!k){$('#res-sub').textContent=city?`No pre-researched list for ${city}. Add your own below or use the live searches.`:''}
  else{const R=RES[k];const groups=[...R.orgs];if(k==='sg'&&st.t2049)groups.push(R.t2049);
-  $('#res-sub').innerHTML=`Researched Dec 2026 from public pages. ${esc(R.status)}${R.src?` · <a href="${R.src}" target="_blank" rel="noopener">source ↗</a>`:''}. Partners are <b>prospective</b>: none is confirmed for this event.`;
-  $('#orgs').innerHTML=groups.map(g=>`<div class="grp"><h4>${esc(g.g)} <span class="gd">· ${esc(g.d)}</span>${g.p?' <span class="prosp">Prospective</span>':''}</h4><div class="chips">${g.items.map(i=>`<label class="chip"><input type="checkbox" data-org="${esc(i[0])}" ${st.orgs.includes(i[0])?'checked':''}>${esc(i[0])}${i[1]?` <small>${esc(i[1])}</small>`:''}${i[2]?` <a class="src" href="${i[2]}" target="_blank" rel="noopener" aria-label="Source for ${esc(i[0])}">↗</a>`:''}</label>`).join('')}</div></div>`).join('')}
- const custom=st.customOrgs.length?`<div class="grp"><h4>Added by you <span class="gd">· for this event</span></h4><div class="chips">${st.customOrgs.map((o,i)=>`<label class="chip"><input type="checkbox" data-org="${esc(o.n)}" ${st.orgs.includes(o.n)?'checked':''}>${esc(o.n)} <small>${esc(o.type)}${o.note?' · '+esc(o.note):''}</small>${o.link?` <a class="src" href="${esc(o.link)}" target="_blank" rel="noopener" aria-label="Link for ${esc(o.n)}">↗</a>`:''}<button class="x" type="button" data-rmo="${i}" aria-label="Remove ${esc(o.n)}">×</button></label>`).join('')}</div></div>`:'';
- $('#orgs').insertAdjacentHTML('afterbegin',custom);
- $('#pers').innerHTML=st.persList.map(p=>`<div class="grp"><h4><label style="cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)"><input type="checkbox" data-pers="${p.id}" ${st.pers.includes(p.id)?'checked':''} style="accent-color:#7F51FF"> ${esc(p.name)} <small style="color:var(--mute);font-weight:400">· ${esc(p.role||'')}</small></label>${p.custom?` <button class="x linkbtn" type="button" data-rmp="${p.id}" style="margin-left:.4rem">Remove</button>`:''}</h4><div class="chips">${p.titles.map(t=>`<label class="chip"><input type="checkbox" data-title="${esc(t)}" ${st.titles.includes(t)?'checked':''}>${esc(t)}</label>`).join('')}<span class="tadd"><input type="text" data-tin="${p.id}" placeholder="Add a job title" aria-label="Add a job title to ${esc(p.name)}"><button type="button" data-tadd="${p.id}">+ Title</button></span></div></div>`).join('');
+  $('#res-sub').innerHTML=`Researched Dec 2026 from public pages. ${esc(R.status)}${R.src?` · <a href="${R.src}" target="_blank" rel="noopener">source ↗</a>`:''}. Partners are <b>prospective</b>.`;
+  html+=groups.map(g=>`<details class="og" data-g="${esc(g.g)}"${grpOpen(g.g)}><summary>${esc(g.g)} <span class="gd">· ${esc(g.d)}</span>${g.p?' <span class="prosp">Prospective</span>':''}${cnt(g.items.map(i=>i[0]))}</summary><div class="chips">${g.items.map(i=>`<label class="chip"><input type="checkbox" data-org="${esc(i[0])}" ${st.orgs.includes(i[0])?'checked':''}>${esc(i[0])}${i[1]?` <small>${esc(i[1])}</small>`:''}${i[2]?` <a class="src" href="${i[2]}" target="_blank" rel="noopener" aria-label="Source for ${esc(i[0])}">↗</a>`:''}</label>`).join('')}</div></details>`).join('')}
+ $('#orgs').innerHTML=html;
+ $('#pers').innerHTML=st.persList.map(p=>`<div class="grp"><h4><label style="cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)"><input type="checkbox" data-pers="${p.id}" ${st.pers.includes(p.id)?'checked':''} style="accent-color:#7F51FF"> ${esc(p.name)} <small style="color:var(--mute);font-weight:400">· ${esc(p.role||'')}</small></label>${p.custom?` <button class="linkbtn" type="button" data-rmp="${p.id}" style="margin-left:.4rem">Remove</button>`:''}</h4><div class="chips">${p.titles.map(t=>`<label class="chip"><input type="checkbox" data-title="${esc(t)}" ${st.titles.includes(t)?'checked':''}>${esc(t)}</label>`).join('')}<span class="tadd"><input type="text" data-tin="${p.id}" placeholder="Add a job title" aria-label="Add a job title to ${esc(p.name)}"><button type="button" data-tadd="${p.id}">+ Title</button></span></div></div>`).join('');
  $('#h-loc').textContent=city||'—';$('#h-titles').textContent=st.titles.slice(0,6).join(', ')+(st.titles.length>6?` +${st.titles.length-6} more`:'')}
 
-/* ---------------- render: campaigns ---------------- */
+/* ---------------- playbook ---------------- */
 const F=['c','a','o','w','d','m','x'];
 const PH_ROW=['e.g. Personal outreach','Who exactly','What we offer, through which channel','Name','Launch · review','How we know it worked','If it misses, we will…'];
-function renderPB(){$('#pb tbody').innerHTML=st.rows.map((r,i)=>`<tr><td><select class="tsel" data-r="${i}" data-f="t" data-v="${esc(r.t||'Acquisition')}" aria-label="Row ${i+1} type">${TYPES.map(t=>`<option${(r.t||'Acquisition')===t?' selected':''}>${t}</option>`).join('')}</select></td>${F.map((f,j)=>`<td><textarea data-r="${i}" data-f="${f}" rows="3" placeholder="${i===0?PH_ROW[j]:''}" aria-label="Row ${i+1} ${$$('#pb th')[j+1].textContent}">${esc(r[f])}</textarea></td>`).join('')}<td class="rm"><button class="rmb" type="button" data-rm="${i}" aria-label="Remove row ${i+1}" title="Remove">×</button></td></tr>`).join('');
- requestAnimationFrame(()=>$$('#pb textarea').forEach(grow));const isSg=st.sc==='sg'&&resKey()==='sg';$('#t2049-l').hidden=!isSg;$('#t2049-box').hidden=!(isSg&&st.t2049)}
-function ctx(){const d=eventDate();return{ev:st.event||'[Event name]',city:st.city||'[City]',date:d?fmtW(d):'[date]',paid:true}}
-function renderCopy(){const c=ctx();renderTests();renderWF(c);renderTail();
- const A=[{k:'Practitioners · Team Pack',aud:'Senior platform engineers and SREs at target accounts',tx:`Your team, one day, ${c.ev}. Sessions on [topics] and a Team Pack for 3+.`,vis:'Bring your platform team',cta:'Buy tickets'},
-  {k:'Leaders · invite-only session',aud:'Heads of Platform, VPs and CTOs at target accounts',tx:`An invite-only leaders session at ${c.ev}, ${c.date}. Places are reviewed.`,vis:'Leaders session',cta:'Request a seat'}];
- $('#c-ads').innerHTML='<div class="ads" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+A.map(a=>`<div class="ad" data-copy="${esc(`${a.k}\nAudience: ${a.aud}\n\nIntro: ${a.tx}\nHeadline: ${a.vis}\nCTA: ${a.cta}`)}"><button class="copy">Copy</button><div class="hd"><span class="lg">PE</span><div><b>${a.k}</b><small>Sponsored</small></div></div><div class="tx">${esc(a.tx)}</div><div class="vis"><small>${esc(c.ev)}</small><b>${esc(a.vis)}</b></div><div class="ft"><span>${esc(a.aud)}</span><em>${a.cta}</em></div></div>`).join('')+'</div><p class="note">Paid tickets use a purchase CTA; "Request a seat" is only for invite or application formats.</p>';
- const P=[`${c.ev} · ${c.date}, ${c.city}.\n\nA day of platform engineering with the teams running it in production. Tickets and Team Packs are open.\n\n→ [link]`,`Speaker: [Name], [Title] at [Company] (add once confirmed).\n\n"[One line on the problem they solved]"\n\nFull session at ${c.ev}. → [link]`,`[n] platform teams from [n] companies are already coming to ${c.ev}, including [company], [company] and [company] (with permission).\n\nYour peers will be there. → [link]`,`We're going to ${c.ev} 🎟️\n\n[n] of us from [company], ${c.date}. Who else is coming?\n\n(Share card for buyers and their teams after purchase.)`];
- $('#c-soc').innerHTML=P.map((t,i)=>`<div class="asset" data-copy="${esc(t)}"><button class="copy">Copy</button><div class="meta"><b>${['Announcement','Speaker drop','Who\'s in the room (real numbers only)','Team photo / "I\'m going" card'][i]||'LinkedIn'}</b></div><p style="white-space:pre-line">${esc(t)}</p></div>`).join('');bindCopy()}
-
-
-/* ---------------- examples: tests, workflows, tailored ---------------- */
-const LV=['Low','Medium','High'];
-const TESTS=[
- ['Team Pack + manager-forwardable note',0,1,'Acquisition','A Team Pack plus a ready-made note the attendee forwards to whoever approves budget.','Team purchases per note sent'],
- ['Alumni early access',0,1,'Re-engagement','Past attendees get the agenda and tickets first, leaders first.','Returning buyers'],
- ['Sponsor invite codes',0,1,'Partner','Every sponsor gets a code and a copy kit to invite customers and prospects.','Paid seats per sponsor code'],
- ['"I\'m going" share cards',0,0,'Acquisition','Share card after purchase for buyers and their teams.','Referral purchases'],
- ['Personal LinkedIn outreach from speakers & team',1,2,'Acquisition','1:1 messages from personal profiles with a session relevant to the team.','Paid seats per company contacted'],
- ['"New to PlatformCon" ABM',1,2,'Acquisition','Accounts that match the profile but aren\'t in the CRM: 1:1 for top accounts, LinkedIn for the rest.','Net-new paying accounts'],
- ['Partner meetup → flagship',1,1,'Partner','Free co-hosted meetup, then a tracked follow-up to non-buyers.','Purchases from meetup attendees'],
- ['KubeCon sponsors charm campaign',1,2,'Partner','Invite leaders at KubeCon sponsor companies, and their customer lists, with invite codes.','Leaders registered · accounts to sales'],
- ['Platform Investment Planner (lead magnet)',1,1,'Acquisition','Interactive planner for platform leaders that captures role and company and invites qualified users.','Qualified leads → purchases'],
- ['Ambassador tasks (BrandChamp)',1,1,'Acquisition','Ambassadors and city hosts get tasks and rewards: share, invite their team, post "I\'m going".','Purchases per ambassador'],
- ['Side events at major dev events',2,1,'Partner','Invite-only roundtables next to KubeCon or re:Invent that convert to the main event.','Decision makers met · purchases after'],
- ['Leaders track & VIP dinner',2,2,'Acquisition','Invite-only leaders sessions and dinners, curated with sponsors.','Decision makers paid and present'],
- ['Cold paid social to broad audiences',2,0,'Acquisition','Broad LinkedIn targeting without a list or an offer. Shown as the trap to avoid.','Cost per paid ticket']];
-let selTest=0;
+const HDR=['Campaign','Audience','Offer & channel','Owner','Launch / review','Success metric','If it misses'];
+function renderPB(){$('#pb tbody').innerHTML=st.rows.map((r,i)=>`<tr><td><select class="tsel" data-r="${i}" data-f="t" data-v="${esc(r.t||'Acquisition')}" aria-label="Row ${i+1} type">${TYPES.map(t=>`<option${(r.t||'Acquisition')===t?' selected':''}>${t}</option>`).join('')}</select></td>${F.map((f,j)=>`<td><textarea data-r="${i}" data-f="${f}" placeholder="${i===0?PH_ROW[j]:''}" aria-label="Row ${i+1} ${HDR[j]}">${esc(r[f])}</textarea></td>`).join('')}<td class="rm"><button class="rmb" type="button" data-rm="${i}" aria-label="Remove row ${i+1}" title="Remove">×</button></td></tr>`).join('');
+ requestAnimationFrame(()=>$$('#pb tbody tr').forEach(eqRow));
+ const isSg=st.sc==='sg'&&resKey()==='sg';$('#t2049-l').hidden=!isSg;$('#t2049-box').hidden=!(isSg&&st.t2049)}
+function eqRow(tr){if(!tr||!tr.offsetParent)return;const tas=[...tr.querySelectorAll('textarea')];tas.forEach(t=>t.style.height='7.2rem');const h=Math.max(...tas.map(t=>t.scrollHeight+2),115);tas.forEach(t=>t.style.height=h+'px')}
+function ctx(){const d=eventDate();return{ev:st.event||'[Event name]',city:st.city||'[City]',date:d?fmtW(d):'[date]'}}
 function rowAttr(o){return esc(JSON.stringify(o))}
-function renderTests(){const cell=(e,r)=>TESTS.map((t,i)=>[t,i]).filter(([t])=>t[1]===e&&t[2]===r);
- const cls=(e,r)=>e===0&&r>=1?'qw':(r===2&&e>=1?'bb':(r===0&&e>=1?'av':''));
- const lab=(e,r)=>e===0&&r>=1?'Quick wins':(r===2&&e>=1?'Big bets':(r===0&&e>=1?'Avoid':(e===0&&r===0?'Fill-ins':'')));
- let h='<div class="mxg"><div class="ax">Reward ↓ / Effort →</div>'+LV.map(l=>`<div class="ax">${l} effort</div>`).join('');
- [2,1,0].forEach(r=>{h+=`<div class="ax">${LV[r]} reward</div>`+[0,1,2].map(e=>`<div class="cell ${cls(e,r)}">${lab(e,r)?`<span class="ql">${lab(e,r)}</span>`:''}${cell(e,r).map(([t,i])=>`<button class="tbtn" type="button" data-test="${i}" aria-pressed="${i===selTest}">${esc(t[0])}</button>`).join('')}</div>`).join('')});
- const t=TESTS[selTest];
- h+=`</div><div class="tdet"><span class="ttag ${t[3].split(' ')[0]}">${t[3]}</span><h3 style="margin:.4rem 0 .2rem">${esc(t[0])}</h3><dl><dt>What</dt><dd>${esc(t[4])}</dd><dt>Effort</dt><dd>${LV[t[1]]}</dd><dt>Reward</dt><dd>${LV[t[2]]}</dd><dt>KPI</dt><dd>${esc(t[5])}</dd></dl><button class="addpb" type="button" data-addrow="${rowAttr({t:t[3]==='Re-engagement'?'Re-engagement':t[3],c:t[0],a:'',o:t[4],w:'',d:'',m:t[5],x:'If it misses the KPI after two review cycles, stop and move the effort to the next test in the matrix.'})}">+ Add to playbook</button></div>`;
+
+/* ---------------- tailored ---------------- */
+const TAIL0=()=>[
+ ['','VIP dinner / leaders breakfast · invite-only ticket',['A limited invite-only ticket for decision makers: dinner or breakfast with speakers and sponsors','Raffle a few seats among registered practitioners to drive early registrations','Personal RSVP and a reminder from the host the day before'],'Use when leaders are the audience sponsors pay for; raffle seats only if capacity is real.','Decision makers confirmed and present · registrations during the raffle window'],
+ ['','Get them there',['Ride credit (e.g. Uber vouchers) for confirmed attendees when the venue is hard to reach','Or a shuttle bus from the main office clusters, transit hubs or partner hotels','Pickup details at T-2, with the check-in link'],'Use it where transport is the barrier; compare check-in rates with and without it.','Check-in rate of attendees offered transport'],
+ ['','Personal confirmation calls',['T-2 / T-1 calls from the events team, group bookings and leaders first','Script: still coming? colleagues? anything stopping you?','Can\'t make it? Transfer the seat on the call'],'Calls go where a seat might be lost.','Seats reconfirmed or transferred per call'],
+ ['','FOMO that\'s true',['"Who\'s in the room": real counts of companies and roles','"[n] people from your company are going" to colleagues of buyers','Limited formats only when capacity is real'],'Only real numbers, and names shared with permission.','Purchases and reconfirmations after each send'],
+ ['','Team logistics',['Calendar holds for the whole team, sent to each attendee','Group check-in and seats together','A one-page agenda per role for the team lead'],'Removes the "I forgot" and "my team isn\'t going" no-shows.','Group check-in rate'],
+ ['','Leaders: personal touch',['Personal invite or note from a speaker','Reserved seating and an introduction on the day','A reminder from the account owner the day before'],'For decision makers, being in the room is what sponsors pay for.','Decision makers checked in']].map(t=>({id:uid(),ico:t[0],n:t[1],acts:t[2],rule:t[3],kpi:t[4]}));
+function renderTail(){if(!st.tail)st.tail=TAIL0();const T=st.tail;T.forEach(t=>t.ico='');
+ $('#c-tail').innerHTML=`<div class="intro2"><b>Tailored initiatives · push attendance.</b> Everything that removes a reason not to show up. Pick what fits this event and add it to the playbook.</div><div class="tail">`+T.map(t=>`<div class="tc"><h3>${esc(t.n)}</h3><ul>${t.acts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t.rule?`<p class="rule">${esc(t.rule)}</p>`:''}<div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Push attendance',c:t.n,a:'Paid seats and named attendees',o:t.acts.join('; '),w:'Events team',d:'T-7 → T',m:t.kpi||'Check-in rate',x:'If check-ins still lag, start earlier and prioritise group bookings.'})}">+ Add to playbook</button>${t.custom?`<button class="linkbtn" type="button" data-rmtail="${t.id}">Delete</button>`:''}</div></div>`).join('')+`</div>
+ <details class="adv" style="margin-top:1rem"><summary>New tailored initiative</summary><div class="tform"><input type="text" id="ni-n" placeholder="Name, e.g. Childcare on site" aria-label="Initiative name"><input type="text" id="ni-a" placeholder="Actions, separated by ;" aria-label="Actions"><input type="text" id="ni-k" placeholder="KPI" aria-label="KPI"><input type="text" id="ni-r" placeholder="When to use it (optional)" aria-label="When to use it" class="w2"><button class="btn sm" id="b-ni" type="button" style="background:#D92D20;border-color:#D92D20">Add initiative</button></div></details>`}
+
+/* ---------------- growth tests ---------------- */
+const LV=['Low','Medium','High'];
+function renderTests(){const T=st.tests;const Z=(e,r)=>r===0&&e===2?'zr':(r-e>=1||(e===0&&r===2)?'zg':(r-e===0?'zy':'zo'));const cls=Z;
+ const lab=(e,r)=>({zg:'Do first',zy:'Plan it',zo:'Think twice',zr:'Avoid'})[Z(e,r)];
+ let h='<div class="zleg"><span class="zg">Do first</span><span class="zy">Plan it</span><span class="zo">Think twice</span><span class="zr">Avoid</span></div><div class="mxg"><div class="ax">Reward ↓ / Effort →</div>'+LV.map(l=>`<div class="ax">${l} effort</div>`).join('');
+ [2,1,0].forEach(r=>{h+=`<div class="ax">${LV[r]} reward</div>`+[0,1,2].map(e=>`<div class="cell ${cls(e,r)}" data-cell="${e},${r}">${lab(e,r)?`<span class="ql">${lab(e,r)}</span>`:''}${T.filter(t=>t.e===e&&t.r===r).map(t=>`<button class="tbtn" type="button" draggable="true" data-test="${t.id}" aria-pressed="${t.id===selTest}"><span class="dot" aria-hidden="true"></span><span>${esc(t.n)}</span>${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(t.n)}" data-stop>↗</a>`:''}</button>`).join('')}</div>`).join('')});
+ h+='</div>';
+ const t=T.find(x=>x.id===selTest);
+ if(t)h+=`<div class="tdet"><span class="ttag ${t.type.split(' ')[0]}">${esc(t.type)}</span><h3 style="margin:.4rem 0 .2rem">${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.n)} ↗</a>`:esc(t.n)}</h3><dl><dt>What</dt><dd>${esc(t.what||'—')}</dd><dt>Effort</dt><dd><select data-tf="e" data-id="${t.id}" aria-label="Effort">${LV.map((l,i)=>`<option value="${i}"${t.e===i?' selected':''}>${l}</option>`).join('')}</select></dd><dt>Reward</dt><dd><select data-tf="r" data-id="${t.id}" aria-label="Reward">${LV.map((l,i)=>`<option value="${i}"${t.r===i?' selected':''}>${l}</option>`).join('')}</select></dd><dt>KPI</dt><dd>${esc(t.kpi||'—')}</dd></dl><div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:TYPES.includes(t.type)?t.type:'Test',c:t.n,a:'',o:t.what+(t.url?' ('+t.url+')':''),w:'',d:'',m:t.kpi,x:'If it misses the KPI after two review cycles, stop and move the effort to the next test in the matrix.'})}">+ Add to playbook</button>${t.custom?`<button class="linkbtn" type="button" data-rmtest="${t.id}">Delete test</button>`:''}</div></div>`;
+ else h+='<p class="note">Click a test to see it, drag it to another cell to change effort or reward.</p>';
+ h+=`<details class="adv" style="margin-top:1rem"><summary>New growth test</summary><div class="tform"><input type="text" id="nt-n" placeholder="Test name" aria-label="Test name" class="w2"><select id="nt-e" aria-label="Effort">${LV.map((l,i)=>`<option value="${i}">${l} effort</option>`).join('')}</select><select id="nt-r" aria-label="Reward">${LV.map((l,i)=>`<option value="${i}"${i===1?' selected':''}>${l} reward</option>`).join('')}</select><input type="text" id="nt-w" placeholder="What we'd do" aria-label="What we'd do" class="w2"><input type="text" id="nt-k" placeholder="KPI" aria-label="KPI"><input type="text" id="nt-u" placeholder="Link (optional)" aria-label="Link"><select id="nt-t" aria-label="Type">${TYPES.map(x=>`<option${x==='Test'?' selected':''}>${x}</option>`).join('')}</select><button class="btn sm" id="b-nt" type="button">Add test</button></div></details>`;
  $('#c-tests').innerHTML=h}
-function renderWF(c){const pre=[['T-14 wks','Launch','Announcement and the agenda by role.'],['T-10 wks','One session for your team','Persona-specific: the session that solves their current problem.'],['T-8 wks','Team Pack + manager note','The note they forward to whoever approves budget.'],['T-4 wks','Who\'s coming','Real companies and roles only, with permission.'],['T-2 wks','Deadline','Price change or last call, only if it\'s real.']];
- const post=[['Purchase','Confirmation','Calendar invite, agenda by role; group buyers assign every seat.'],['T-14','Who\'s in the room','Agenda and peers; reminder to buyers with unassigned seats.'],['T-7','Reconfirm','One click to confirm, or transfer the seat to a colleague.'],['T-2','Logistics & transport','Venue, check-in, and the ride or shuttle details where offered.'],['T-1','Personal calls','Unresolved group bookings first, then leaders.'],['Day of','Check-in link','SMS with the check-in link and the first session.'],['T+2','Follow-up','Attendees and no-shows on separate tracks.']];
- const col=(t,g,L,ty,x)=>`<div class="col"><span class="ttag ${ty.split(' ')[0]}">${ty}</span><h3 style="margin-top:.35rem">${t}</h3><p class="goal">${g}</p><ol>${L.map(s=>`<li><time>${s[0]}</time><div><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div></li>`).join('')}</ol><button class="addpb" type="button" data-addrow="${rowAttr({t:ty,c:t+' workflow',a:ty==='Acquisition'?'Engaged contacts who haven\'t bought':'Every paid seat and its named attendee',o:L.map(s=>s[0]+': '+s[1]).join(' → '),w:'Lifecycle / CRM',d:ty==='Acquisition'?'Launch T-14 wks · review weekly':'From first purchase · review T-7',m:ty==='Acquisition'?'Purchases from the workflow':'Assigned → reconfirmed → checked in',x})}">+ Add workflow to playbook</button></div>`;
- $('#c-wf').innerHTML='<div class="wfc">'+col('Pre-register','Goal: purchase. Exit as soon as they buy, straight into the post-register workflow.',pre,'Acquisition','If opens are fine but purchases low: lead with the Team Pack note and check approval friction.')+col('Post-register','Goal: check-in. This is the attendance workflow for every new event.',post,'Push attendance','If reconfirmations lag at T-7: start calls at T-3 and push transfers instead of losing seats.')+'</div>'}
-function renderTail(){const T=[
- ['Get them there','Push attendance',['Ride credit (e.g. Uber vouchers) for confirmed attendees when the venue is hard to reach','Or a shuttle bus from the main office clusters, transit hubs or partner hotels','Send pickup details at T-2, with the check-in link'],'Use it where transport is the barrier, and measure check-in rate with and without it.','Check-in rate of attendees offered transport'],
- ['Personal confirmation calls','Push attendance',['T-2 / T-1 calls from the events team, group bookings and leaders first','Script: still coming? colleagues? anything stopping you?','If they can\'t make it, transfer the seat on the call'],'Calls go where a seat might be lost.','Seats reconfirmed or transferred per call'],
- ['FOMO that\'s true','Push attendance',['"Who\'s in the room": real counts of companies and roles','"[n] people from your company are going" to colleagues of buyers','Limited formats only when capacity is real (workshops, leaders session)'],'Only real numbers and names shared with permission.','Purchases and reconfirmations after each send'],
- ['Team logistics','Push attendance',['Calendar holds for the whole team, sent to each attendee','Group check-in and seats together','A short agenda per role for the team lead'],'Removes the "I forgot" and "my team isn\'t going" no-shows.','Group check-in rate'],
- ['Leaders: personal touch','Push attendance',['Personal invite or note from a speaker','Reserved seating and an introduction at the event','A reminder from the account owner the day before'],'For decision makers, attendance is the outcome sponsors pay for.','Decision makers checked in']];
- $('#c-tail').innerHTML='<p class="sub">Everything that removes a reason not to show up. Add the ones that fit this event to the playbook.</p><div class="tail">'+T.map(t=>`<div class="tc"><span class="ttag Push">${t[1]}</span><h3>${esc(t[0])}</h3><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="rule">${esc(t[3])}</p><button class="addpb" type="button" data-addrow="${rowAttr({t:t[1],c:t[0],a:'Paid seats and named attendees',o:t[2].join('; '),w:'Events team',d:'T-7 → T',m:t[4],x:'If check-ins still lag, move this earlier and prioritise group bookings.'})}">+ Add to playbook</button></div>`).join('')+'</div>'}
+let dragT=null;
+$('#c-tests').addEventListener('dragstart',e=>{const b=e.target.closest('[data-test]');if(!b)return;dragT=b.dataset.test;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragT)}catch(_){}});
+$('#c-tests').addEventListener('dragover',e=>{if(!dragT)return;const c=e.target.closest('[data-cell]');if(!c)return;e.preventDefault();$$('#c-tests .cell').forEach(x=>x.classList.toggle('over',x===c))});
+$('#c-tests').addEventListener('dragleave',e=>{const c=e.target.closest('[data-cell]');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+$('#c-tests').addEventListener('drop',e=>{const c=e.target.closest('[data-cell]');if(!c||!dragT)return;e.preventDefault();const [ef,rw]=c.dataset.cell.split(',').map(Number);const t=st.tests.find(x=>x.id===dragT);t.e=ef;t.r=rw;selTest=t.id;dragT=null;touch();renderTests();toast(`${t.n}: ${LV[ef]} effort · ${LV[rw]} reward`)});
+$('#c-tests').addEventListener('dragend',()=>{dragT=null;$$('#c-tests .cell').forEach(x=>x.classList.remove('over'))});
+
+/* ---------------- workflows (HubSpot-style) ---------------- */
+const NK={email:['✉','Send email'],delay:['⏱','Delay'],branch:['⑂','If/then branch'],prop:['⚙','Set property'],task:['☑','Create task'],enroll:['↪','Enroll in workflow']};
+function renderWF(){const W=st.wfs;if(!W.find(w=>w.id===wfSel))wfSel=W[0]&&W[0].id;const w=W.find(x=>x.id===wfSel);
+ let h=`<div class="wfbar">${W.map(x=>x.custom?`<span class="wtw${x.id===wfSel?' on':''}"><button class="wt" type="button" data-wf="${x.id}" aria-pressed="${x.id===wfSel}">${esc(x.name)}</button><button class="wx" type="button" data-rmwf="${x.id}" aria-label="Delete ${esc(x.name)}" title="Delete">×</button></span>`:`<button class="wt" type="button" data-wf="${x.id}" aria-pressed="${x.id===wfSel}">${esc(x.name)}</button>`).join('')}<button class="btn ghost sm" id="b-nwf" type="button">+ New workflow</button><button class="btn ghost sm" id="b-iwf" type="button" aria-expanded="${impOpen}">Import workflow</button></div>`+(impOpen?`<div class="imp"><h3 style="margin:0 0 .2rem">Import a HubSpot workflow</h3><p class="sub" style="margin:0 0 .6rem;color:#516F90">Paste the workflow JSON from HubSpot's Workflows API (v4 flows or the older v3 format), or upload a .json file. It's read in your browser only.</p><textarea id="imp-t" aria-label="Workflow JSON" placeholder='{"name": "…", "actions": […]}'></textarea><div class="wfact"><button class="btn sm" id="b-imp" type="button">Import</button><label class="btn ghost sm" style="cursor:pointer">Upload .json<input type="file" id="imp-f" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="linkbtn" id="b-impx" type="button">Paste an example</button><button class="linkbtn" id="b-impc" type="button">Cancel</button></div><p class="err" id="imp-e" role="alert"></p></div>`:'');
+ if(!w){$('#c-wf').innerHTML=h;return}
+ const n=(s,i)=>{const k=NK[s.k]||NK.email;
+  if(wfEdit)return `<div class="edrow"><select data-wfs="k" data-i="${i}" aria-label="Step type">${Object.entries(NK).map(([kk,v])=>`<option value="${kk}"${s.k===kk?' selected':''}>${v[1]}</option>`).join('')}</select><input type="text" data-wfs="x" data-i="${i}" value="${esc(s.x)}" aria-label="Step"><button class="rmb" type="button" data-rmstep="${i}" aria-label="Remove step">×</button></div>${s.k==='branch'?`<div class="edrow"><span style="font-size:.75rem;color:#516F90;align-self:center">Yes →</span><input type="text" data-wfs="y" data-i="${i}" value="${esc(s.y||'')}" aria-label="Yes branch"><span></span></div><div class="edrow"><span style="font-size:.75rem;color:#516F90;align-self:center">No →</span><input type="text" data-wfs="n" data-i="${i}" value="${esc(s.n||'')}" aria-label="No branch"><span></span></div>`:''}`;
+  return `<div class="conn"></div><div class="node ${s.k}"><div class="nh"><i>${k[0]}</i>${k[1]}</div><div class="nb">${esc(s.x)}</div></div>${s.k==='branch'?`<div class="lanes"><div class="lane"><b>Yes</b>${esc(s.y||'—')}</div><div class="lane"><b>No</b>${esc(s.n||'—')}</div></div>`:''}`};
+ h+=`<div class="hs"><div class="top"><b>${esc(w.name)}</b><span class="pill">Contact-based</span><span class="pill on">ON</span><span class="ttag ${w.kind.split(' ')[0]}">${esc(w.kind)}</span></div><div class="canvas"><div class="flow">`;
+ if(wfEdit){h+=`<label class="f" style="width:min(34rem,100%)">Workflow name<input class="edin" type="text" data-wfk="name" value="${esc(w.name)}"></label><label class="f" style="width:min(34rem,100%)">Type<select class="edin" data-wfk="kind">${TYPES.map(t=>`<option${w.kind===t?' selected':''}>${t}</option>`).join('')}</select></label><label class="f" style="width:min(34rem,100%)">Enrollment trigger<input class="edin" type="text" data-wfk="trigger" value="${esc(w.trigger)}"></label><span class="f" style="width:min(34rem,100%)">Steps</span>`+w.steps.map(n).join('')+`<div style="width:min(34rem,100%)"><button class="btn ghost sm" id="b-addstep" type="button">+ Add step</button></div>`}
+ else h+=`<div class="node trig"><div class="nh"><i>⚡</i>Enrollment trigger</div><div class="nb">${esc(w.trigger)}</div></div>`+w.steps.map(n).join('');
+ h+=`</div><div class="side"><div class="goal"><h4>Goal</h4>${wfEdit?`<input class="edin" type="text" data-wfk="goal" value="${esc(w.goal)}" aria-label="Goal">`:esc(w.goal)}<div style="font-size:.75rem;color:#7C98B6;margin-top:.3rem">Unenroll contacts when they meet the goal</div></div><div class="handoff"><h4>When the goal is met</h4>${wfEdit?`<input class="edin" type="text" data-wfk="handoff" value="${esc(w.handoff||'')}" aria-label="Hand-off">`:`<span class="arrow">→</span> ${esc(w.handoff||'—')}`}</div></div></div></div>`;
+ h+=`<div class="wfact"><button class="btn ghost sm" id="b-wfed" type="button">${wfEdit?'Done editing':'Edit workflow'}</button></div>`;
+ $('#c-wf').innerHTML=h}
+
+
+/* ---------------- HubSpot import ---------------- */
+let impOpen=false;
+const V4={'0-1':'delay','0-35':'delay','0-29':'delay','0-4':'email','0-5':'prop','0-3':'task','0-63809083':'enroll','0-14':'prop'};
+function fltText(o){const out=[];(function walk(x){if(!x||typeof x!=='object')return;if(Array.isArray(x)){x.forEach(walk);return}
+ const prop=x.property||x.propertyName||x.filterFamily==='PropertyValue'&&x.property;const op=x.operator||(x.operation&&(x.operation.operator||x.operation.operationType));
+ if(prop){let v=x.value!=null?x.value:(x.operation&&(x.operation.value!=null?x.operation.value:(x.operation.values||[]).join(', ')));out.push(`${prop} ${String(op||'is').toLowerCase().replace(/_/g,' ')}${v!=null&&v!==''?' '+v:''}`.trim())}
+ if(x.listId&&!prop)out.push(`member of list ${x.listId}`);
+ Object.keys(x).forEach(k=>{if(typeof x[k]==='object')walk(x[k])})})(o);return [...new Set(out)].slice(0,4).join(' AND ')}
+function v3step(a){const t=(a.type||a.actionType||'').toUpperCase();
+ if(t.includes('DELAY')){const d=a.delayMillis?Math.round(a.delayMillis/864e5):null;return{k:'delay',x:`Delay: ${d!=null?d+' day'+(d===1?'':'s'):'(from HubSpot)'}`}}
+ if(t.includes('EMAIL'))return{k:'email',x:`Send email${a.emailContentId?' #'+a.emailContentId:''}${a.subject?': '+a.subject:''}`};
+ if(t.includes('PROPERTY'))return{k:'prop',x:`Set property: ${a.propertyName||'—'} = ${a.newValue!=null?a.newValue:'—'}`};
+ if(t.includes('TASK'))return{k:'task',x:`Create task${a.subject?': '+a.subject:''}`};
+ if(t.includes('WORKFLOW'))return{k:'enroll',x:`Enroll in workflow ${a.workflowId||''}`.trim()};
+ if(t.includes('BRANCH')){const sum=l=>(l||[]).map(z=>v3step(z).x).join(' → ')||'—';return{k:'branch',x:`If/then: ${fltText(a.filters||a.filtersListId||a)||'condition from HubSpot'}`,y:sum(a.acceptActions),n:sum(a.rejectActions)}}
+ return{k:'prop',x:`${t||'Action'} (from HubSpot)`}}
+function v4step(a,byId){const id=String(a.actionTypeId||'');let k=V4[id];const f=a.fields||{};
+ if(a.listBranches||a.staticBranches||a.type==='LIST_BRANCH'||a.type==='STATIC_BRANCH'){const br=(a.listBranches||a.staticBranches||[]);const first=br[0]||{};const nx=x=>{const t=x&&byId[x.nextActionId||(x.connection&&x.connection.nextActionId)];return t?v4step(t,byId).x:'—'};
+  return{k:'branch',x:`If/then: ${fltText(first.filterBranch||first)||(first.branchName||'condition from HubSpot')}`,y:nx(first.connection||first),n:a.defaultBranch?nx(a.defaultBranch):'—'}}
+ if(!k){if('delta' in f||'time_unit' in f)k='delay';else if('content_id' in f)k='email';else if('property_name' in f||'property' in f)k='prop';else if('subject' in f&&'task_type' in f)k='task';else if('flow_id' in f)k='enroll';else k='prop'}
+ if(k==='delay')return{k,x:`Delay: ${f.delta!=null?f.delta+' '+String(f.time_unit||'').toLowerCase():'(from HubSpot)'}`};
+ if(k==='email')return{k,x:`Send email${f.content_id?' #'+f.content_id:''}`};
+ if(k==='prop')return{k,x:`Set property: ${f.property_name||f.property||'—'}${f.value!=null?' = '+(f.value.staticValue||JSON.stringify(f.value)):''}`};
+ if(k==='task')return{k,x:`Create task${f.subject?': '+f.subject:''}`};
+ if(k==='enroll')return{k,x:`Enroll in workflow ${f.flow_id||''}`.trim()};
+ return{k:'prop',x:`Action ${id} (from HubSpot)`}}
+function importHS(txt){let o;try{o=JSON.parse(txt)}catch(e){throw new Error('That isn\'t valid JSON. Copy the whole workflow object from the API response.')}
+ if(o&&o.results&&Array.isArray(o.results))o=o.results[0];if(o&&o.workflow)o=o.workflow;
+ if(!o||typeof o!=='object'||!Array.isArray(o.actions))throw new Error('No "actions" list found. Paste a single workflow object.');
+ let steps=[];
+ if(o.actions.some(a=>a.actionTypeId||a.actionId)){const byId={};o.actions.forEach(a=>byId[String(a.actionId)]=a);
+  const seen=new Set();let cur=byId[String(o.startActionId)]||o.actions[0];const inBranch=new Set();
+  o.actions.forEach(a=>(a.listBranches||a.staticBranches||[]).forEach(b=>{const n=b.connection&&b.connection.nextActionId;if(n)inBranch.add(String(n))}));
+  while(cur&&!seen.has(String(cur.actionId))){seen.add(String(cur.actionId));steps.push(v4step(cur,byId));const nx=cur.connection&&cur.connection.nextActionId;cur=nx?byId[String(nx)]:(cur.defaultBranch&&cur.defaultBranch.nextActionId?byId[String(cur.defaultBranch.nextActionId)]:null)}
+  if(!steps.length)steps=o.actions.map(a=>v4step(a,byId))}
+ else steps=o.actions.map(v3step);
+ const trig=fltText(o.enrollmentCriteria||o.segmentCriteria||o.enrollmentTriggers||o.triggerSets||{})||'Enrollment criteria from HubSpot';
+ const goal=fltText(o.goalCriteria||o.goalFilterBranch||o.goal||{})||'—';
+ return{id:uid(),name:o.name||'Imported workflow',kind:'Push attendance',trigger:trig,goal,handoff:'',steps,custom:1,imported:1}}
+const IMP_EX=JSON.stringify({name:'Example · Reconfirmation',type:'CONTACT_FLOW',startActionId:'1',enrollmentCriteria:{type:'EVENT_BASED',listFilterBranch:{filters:[{property:'event_status',operation:{operator:'IS_EQUAL_TO',value:'Registered'}}]}},
+ actions:[{actionId:'1',actionTypeId:'0-4',fields:{content_id:'101'},connection:{nextActionId:'2'}},{actionId:'2',actionTypeId:'0-1',fields:{delta:'7',time_unit:'DAYS'},connection:{nextActionId:'3'}},
+ {actionId:'3',type:'LIST_BRANCH',listBranches:[{branchName:'Not reconfirmed',filterBranch:{filters:[{property:'reconfirmed',operation:{operator:'IS_NOT_EQUAL_TO',value:'true'}}]},connection:{nextActionId:'4'}}],defaultBranch:{nextActionId:'5'}},
+ {actionId:'4',actionTypeId:'0-3',fields:{subject:'Call to reconfirm',task_type:'CALL'}},{actionId:'5',actionTypeId:'0-5',fields:{property_name:'attendance_stage',value:{staticValue:'Reconfirmed'}}}],
+ goalCriteria:{filters:[{property:'checked_in',operation:{operator:'IS_EQUAL_TO',value:'true'}}]}},null,2);
+
+
+/* ---------------- re-use toolkit ---------------- */
+const TOOLKIT=['Brief template','Luma page template','Internal database campaigns','Email sequences (pre- and post-register)','Partner map format and scorecard'];
+const MUST=[['Database invites','Past attendees and city lists, by role, seniority and whether they attended'],['Partner co-marketing','Partners promote to their audiences with tracked codes'],['Pre-warm events','Roundtables, VIP dinners and meetups in each city, promoted by ambassadors and the community'],['Social media','Success stories, curated content by job title, and weekly speaker and agenda drops'],['Paid & sponsored media','LinkedIn by title and account, newsletter sponsorships'],['"New to PlatformCon" ABM','Companies that match the profile but aren\'t in HubSpot yet, 1:1 for top accounts'],['FOMO push, 2 weeks out','For contacts with 1–2 touchpoints who haven\'t registered yet']];
+function renderReuse(){if(!st.must)st.must=MUST.map(()=>true);$('#ru-tk').innerHTML=TOOLKIT.map(t=>`<li>${esc(t)}</li>`).join('');
+ $('#ru-mh').innerHTML='<div class="mhl">'+MUST.map((m,i)=>`<label><input type="checkbox" data-must="${i}" ${st.must[i]?'checked':''}><span><b>${esc(m[0])}</b>${esc(m[1])}</span></label>`).join('')+'</div>'}
+/* ---------------- paid media ---------------- */
+function pv(){return st.paidView||(st.mtype==='est'?'rec':'new')}
+function paidRows(v){const c=st.city||'[City]';const est=(v||pv())==='rec';
+ return est?[['A · Predictive',`Predictive Audiences seeded with ${c} attendees`,'Highlights and quotes from last year','40%'],['B · New accounts',`Company list of ${c}-area ICP accounts that have never attended · Director+`,`Thought leader ads from ${c} speakers`,'35%'],['C · Retargeting','Visitors and engaged non-buyers, buyers excluded','"Who\'s in the room", then price deadline','25%']]
+ :[['A · ABM Leaders',`Company list (~1,000 ${c} accounts) · Job functions: Engineering, IT, Product Management · Seniority: Director, VP, CXO · 501+ employees`,`"Meet the platform leaders of ${c}": leaders track and VIP dinner. Thought leader ads from speakers`,'45%'],['B · Mid/Senior influencers','Job functions: Engineering, IT, QA · Seniority: Senior, Entry (3+ years) · Skills: Kubernetes, platform engineering, SRE, DevOps · Tech, fintech, banking, telco, public sector · Director+ excluded','"Convince your manager": the agenda plus a ready-made note to get the team ticket approved (20% for 3+ seats)','30%'],['C · Look-alike (Hunter.io)',`Predictive Audience seeded with the Hunter contact list of ${c} ICP contacts · ${c} · the seed list itself excluded, to reach new people`,'The best-performing creative from A and B, A/B tested','25%']]}
+function renderPaid(){const v=pv(),est=v==='rec';const R=paidRows(v);const P=paidPool();const pct=r=>parseFloat(r[3])/100;
+ $('#c-ads').innerHTML=`<div class="pmh"><div class="seg2 pv" role="group" aria-label="City type"><button type="button" data-pv="new" aria-pressed="${!est}">New city</button><button type="button" data-pv="rec" aria-pressed="${est}">Recurring city</button></div><span class="note">LinkedIn · three campaigns${est?': the audience already exists, so less spend and more precision':': build the audience from zero'}. All exclude ticket buyers.</span></div><div style="overflow-x:auto"><table class="pmt"><thead><tr><th>Campaign</th><th>Audience</th><th>Message &amp; creative</th><th style="text-align:right">Budget</th><th></th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="bd">${r[3]}${P.amt?`<small>${money(P.amt*pct(r))}</small>`:''}</td><td><button class="addpb" type="button" data-addrow="${rowAttr({t:'Acquisition',c:'LinkedIn '+r[0],a:r[1],o:r[2]+' · budget '+r[3]+(P.amt?' ('+money(P.amt*pct(r))+')':''),w:'Paid media',d:'Live T-8 wks · review weekly',m:'Cost per '+LBL().one+'; share of decision makers',x:'If cost per '+LBL().one+' is above the ceiling after two weeks, move budget to the best-performing campaign and refresh the creative.'})}">+ Playbook</button></td></tr>`).join('')}</tbody></table></div><p class="note">${num(st.budget,0)>0?(P.amt?`Paid media budget: ${money(P.amt)}, from ${P.names.map(esc).join(', ')} in step 1.`:'No paid source in step 1, so no budget for LinkedIn yet. Add a source with "paid" or "ABM" in its name.'):'Add a budget in step 1 to see amounts per campaign.'}</p>`}
+/* ---------------- measure ---------------- */
+function startOff(){return st.mtype==='est'?-98:(st.mtype==='pilot'?-56:-112)}
+function curveShare(off,k){const s0=startOff();if(off<=s0)return 0;if(off>=0)return 1;const x=(off-s0)/(-s0);return Math.pow(x,k)}
+function pace(){const m=maths(),d=eventDate();const k=num(st.curve,18)/10;const off=d?Math.round((TODAY-d)/864e5):null;
+ const expT=off!=null?Math.round(m.req*curveShare(off,k)):null;const wl=d?Math.max(1,Math.ceil((d-TODAY)/(7*864e5))):null;
+ const gap=expT!=null?m.sold-expT:null;const st8=expT==null||!m.req?'–':(off<startOff()?'Pre-launch':(m.sold>=expT*1.1?'Ahead':(m.sold>=expT*0.9?'On pace':'Behind')));
+ const last4=Math.round((1-curveShare(-28,k))*100);return{m,d,k,off,expT,wl,gap,st:st8,last4,perWeek:wl?Math.ceil(m.need/wl):null}}
+function renderMeasure(){const P=pace(),m=P.m;$('#m-k').value=num(st.curve,18);$('#m-kv').textContent=`~${P.last4}% of sales in the last 4 weeks`;
+ const S=$('#m-status');S.textContent=P.st;S.className='pst '+({Ahead:'ok','On pace':'ok',Behind:'bad','Pre-launch':'warn'}[P.st]||'');
+ $('#m-exp').textContent=P.expT==null?'–':P.expT;$('#m-act').textContent=m.sold;$('#m-week').textContent=P.perWeek==null?'–':P.perWeek;
+ // chart
+ const W=560,H=230,L=44,R=14,T=14,B=30;const s0=startOff();const X=o=>L+(o-s0)/(-s0)*(W-L-R);const Y=v=>T+(1-v/Math.max(m.req,1))*(H-T-B);
+ let path='';for(let o=s0;o<=0;o+=2)path+=(o===s0?'M':'L')+X(o).toFixed(1)+','+Y(m.req*curveShare(o,P.k)).toFixed(1);
+ const ticks=[s0,Math.round(s0*0.75/7)*7,Math.round(s0/2/7)*7,-28,-14,0].filter((v,i,a)=>a.indexOf(v)===i);
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Expected ${LBL().u} over time versus today">`+[0,.25,.5,.75,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${Y(m.req*f)}" y2="${Y(m.req*f)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(m.req*f)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${Math.round(m.req*f)}</text>`).join('')+ticks.map(o=>`<text x="${X(o)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--mute)">${offL(o)}</text>`).join('')+`<path d="${path}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ if(P.off!=null&&P.off>=s0&&P.off<=0){svg+=`<line x1="${X(P.off)}" x2="${X(P.off)}" y1="${T}" y2="${H-B}" stroke="var(--accent)" stroke-dasharray="2 4"/><circle cx="${X(P.off)}" cy="${Y(Math.min(m.sold,m.req*1.05))}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2"><title>Sold today: ${m.sold}</title></circle><text x="${X(P.off)+9}" y="${Y(Math.min(m.sold,m.req*1.05))-8}" font-size="11" font-weight="600" fill="var(--ink)">Today: ${m.sold}</text>`}
+ svg+=`</svg><p class="note" style="margin:.3rem 0 0">Dashed: expected ${LBL().u} (assumption). Dot: ${st.tix==='free'?'registered':'sold'} today.${P.off==null?' Add an event date to place today on the curve.':''}</p>`;$('#m-chart').innerHTML=m.req?svg:'<p class="note">Add a target in step 1 to see the pacing curve.</p>';
+ const ck=[s0,Math.round(s0*0.75/7)*7,-56,-28,-14,-7,0].filter((v,i,a)=>v>=s0&&a.indexOf(v)===i).sort((a,b)=>a-b);
+ $('#m-ck').innerHTML=`<tr><th>When</th><th>Date</th><th style="text-align:right">Expected ${LBL().u}</th></tr>`+ck.map(o=>`<tr class="${P.d&&add(P.d,o)<TODAY?'past':''}"><td>${offL(o)}</td><td>${P.d?fmtW(add(P.d,o)):'—'}</td><td class="n">${Math.round(m.req*curveShare(o,P.k))}</td></tr>`).join('');
+ const side=st.sc==='side'||st.sc==='hok'||st.tix==='free';const w0=LBL();
+ const K=[[w0.U+' vs the curve, by source','Weekly'],['Cost per '+w0.one+', by channel and partner, vs the ceiling','Weekly'],['Share of decision makers among buyers','Weekly'],['Assigned → reconfirmed seats','From T-14, daily in the last week'],[w0.su+' and check-ins','After the event'],[side?`Conversion to main-event tickets (assumed ${Math.round(num(st.conv,10))}%)`:'Scorecard per campaign; update the playbook',side?'T+14 and T+30':'T+14']];
+ $('#m-kpi').innerHTML='<tr><th>Metric</th><th>Cadence</th></tr>'+K.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+ const WK=[['Week 1','Almost-buyers','Engaged non-buyers, abandoned checkouts and alumni; sponsors pushed to use their codes; speakers share with their networks.'],['Week 2','Teams & partners','Team offer to companies that already have one attendee; partner co-marketing blast; more budget on retargeting and ABM.'],['Week 3','Social proof','"Who\'s in the room" with real numbers, and a price deadline if it\'s real.'],['Week 4','Last call','Final push, plus targeted complimentary invites for decision makers, so the room is right for sponsors.']];
+ $('#m-behind').innerHTML=`<div class="diag"><div><b>Is it really behind?</b>A large share of tickets usually sells in the last weeks. Compare with the curve above, not with a straight line.</div><div><b>Where is the gap?</b>By source and persona: which channel is under its number?</div></div><div class="bh">${WK.map(w=>`<div class="wk"><time>${w[0]}</time><b>${w[1]}</b><span>${w[2]}</span></div>`).join('')}</div><p class="note">No broad discounts: they train the audience to wait. Pacing reported daily in the last month.</p>`}
+
+/* ---------------- ads, social ---------------- */
+function renderAdsSoc(){renderPaid()}
+function renderCamp(){renderReuse();renderTail();renderTests();renderWF();renderAdsSoc()}
 
 /* ---------------- render: attendance ---------------- */
 function actions(){const m=maths(),as=num(st.assigned,NaN),rc=num(st.reconf,NaN);const unas=isFinite(as)?Math.max(0,m.sold-as):null,unrc=isFinite(rc)&&isFinite(as)?Math.max(0,as-rc):null;
@@ -697,19 +1268,28 @@ function renderAtt(){const m=maths(),as=num(st.assigned,NaN),rc=num(st.reconf,Na
  const c=ctx();const M=[['At purchase','You\'re in. Add it to your calendar.',`Calendar invite and your agenda for ${c.ev}. Booked for a team? Assign each seat here: [link].`],['T-14 · group buyers','[n] seats still need a name',`Add your team's names so everyone gets their own ticket and agenda: [link].`],['T-7','Still coming? Confirm your seat','One click to confirm. Can\'t make it? Transfer your ticket to a colleague: [link].'],['T-1 · call script','Calling about tomorrow','"Hi [name], calling from [event] about tomorrow. Are you and your colleagues still coming? Anything stopping you we can help with?"'],['T+2 · no-shows','Sorry we missed you','The recordings, and a code for the next event: [link].']];
  $('#attl').innerHTML=M.map(a=>`<div class="asset" data-copy="${esc(a[1]+'\n\n'+a[2])}"><button class="copy">Copy</button><div class="meta"><b>${a[0]}</b></div><p class="subj">${esc(a[1])}</p><p style="color:var(--mute)">${esc(a[2])}</p></div>`).join('');bindCopy()}
 
+
+
 /* ---------------- export ---------------- */
 function playbook(){const m=maths(),d=eventDate(),c=ctx();const L=[];const P=(...x)=>L.push(...x);
- P(`EVENT GROWTH PLAYBOOK · ${c.ev}`,`${c.city} · ${d?fmtW(d)+' '+d.getFullYear():'date tbc'} · ${({first:'First edition',est:'Established market',pilot:'Pilot'})[st.mtype]}`+(st.sc!=='blank'?' · example with fictional figures':''),'');
- P('OBJECTIVE',m.target?(st.ttype==='room'?`${m.target} people in the room.`:`${m.target} paid tickets.`):'Target to be set.','');
- P('INPUTS & ASSUMPTIONS',`- Target type: ${st.ttype==='room'?'people in the room':'paid tickets'}`,`- Paid tickets sold: ${m.sold}`,`- Paid show-up rate (assumption): ${Math.round(m.psu*100)}%`,`- Complimentary / sponsor seats: ${m.comp}, show-up ${Math.round(m.csu*100)}% (assumption); never counted as paid sales`,`- Paid tickets required: ${m.req} · still needed: ${m.need}`,`- Projected check-ins (estimate): ${Math.round(m.nowIn)} today, ${Math.round(m.atIn)} at target`);
- const {alloc}=allocate(m.need,st.mix);P('- Remaining paid tickets by source:',...st.mix.map((r,i)=>`  · ${r[0]} (${num(r[1],0)}%): ${alloc[i]}`),'');
+ P(`EVENT GROWTH PLAYBOOK · ${c.ev}`,`${c.city} · ${d?fmtW(d)+' '+d.getFullYear():'date tbc'} · ${({first:'First edition',est:'Established market',pilot:'Pilot'})[st.mtype]}`+(SC[st.sc]?' · example with fictional figures':''),'');
+ if(st.whyCity)P('WHY THIS CITY',st.whyCity.replace(/\n/g,' '),'');
+ const w=LBL(),bb=budg(),vv=verdict();P('OBJECTIVE',m.target?(st.ttype==='room'?`${m.target} people in the room.`:`${m.target} ${w.u}.`):'Target to be set.','');
+ P('INPUTS & ASSUMPTIONS',`- Event type: ${ETN[st.etype]||'—'} · ${st.tix==='free'?'free registration':'paid tickets'}`,`- Target type: ${st.ttype==='room'?'people in the room':w.u}`,`- ${w.sold}: ${m.sold}`,`- ${w.su} (assumption): ${Math.round(m.psu*100)}%`,...(st.tix==='free'?[`- Expected conversion to main-event tickets (assumption): ${Math.round(bb.cv*100)}% · ~${Math.round(m.atIn*bb.cv)} tickets`]:[]),`- Complimentary / sponsor seats: ${m.comp}, show-up ${Math.round(m.csu*100)}% (assumption); never counted as paid sales`,`- ${w.U} required: ${m.req} · still needed: ${m.need}`,`- Projected check-ins (estimate): ${Math.round(m.nowIn)} today, ${Math.round(m.atIn)} at target`);
+ const {alloc}=allocate(m.need,st.mix);const sbx=srcBudget();P(`- Remaining ${w.u} by source:`,...st.mix.map((r,i)=>`  · ${r[0]} (${num(r[1],0)}%): ${alloc[i]}${bb.B?' · '+money(sbx[i]):''}`),'');
+ if(bb.B||bb.pr)P('BUDGET',`- Total: ${bb.B?money(bb.B):'—'} · ${w.price.toLowerCase()}: ${bb.pr?money(bb.pr):'—'}`,`- Per remaining ${w.one}: ${bb.B&&bb.per!=null?money(bb.per):'—'} · max sensible cost per ${w.one}: ${bb.pr?money(bb.max):'—'} (${Math.round(bb.cp*100)}% of ${bb.f?'what a registration is worth':'the ticket price'})`,`- ${vv.t}`,'');
+ if(st.etype==='ag')P('AGENTICCON · DON\'T CANNIBALISE PLATFORMCON','- Main KPI: net-new AI buyers, not total tickets.','- Cross-sell only to PlatformCon contacts with an AI signal, as a two-day bundle, never a swap.','- Separate audiences, speakers and partners; no PlatformCon codes on AgenticCon.','- If most buyers switch from PlatformCon: stop the cross-sell and move budget to AI-only audiences.','');
  P('AUDIENCE',...st.qCards.map(q=>`${q.t} ${(q.v||'—').replace(/\n/g,' / ')}`));P(`Personas: ${st.persList.filter(p=>st.pers.includes(p.id)).map(p=>p.name).join(', ')||'—'}`,`Job titles: ${st.titles.join(', ')||'—'}`);
  if(st.orgs.length)P(`Communities, hosts and partners to approach: ${st.orgs.map(n=>{const o=st.customOrgs.find(x=>x.n===n);return o?`${n} (${o.type})`:n}).join(', ')}`);P('');
  P('CAMPAIGNS');st.rows.filter(r=>F.some(f=>(r[f]||'').trim())).forEach((r,i)=>P(`${i+1}. [${r.t||'Acquisition'}] ${r.c||'(untitled)'}`,`   Audience: ${r.a||'—'}`,`   Offer & channel: ${r.o||'—'}`,`   Owner: ${r.w||'—'}`,`   Launch / review: ${r.d||'—'}`,`   Success metric: ${r.m||'—'}`,`   If it misses: ${r.x||'—'}`));
  if(st.sc==='sg'&&st.t2049)P('','TOKEN2049 OPTION · go only if these are specific',`- Audience overlap evidence: ${st.tOverlap||'—'}`,`- Named distribution partners: ${st.tPartners||'—'}`,`- Why buyers choose us that week: ${st.tWhy||'—'}`,`- Evidence that would justify a flagship: ${st.tEvidence||'—'}`);
- P('','MILESTONES');milestones().forEach(r=>P(`- ${offL(r[0])}${d?' ('+fmtW(add(d,r[0]))+')':''}: ${r[2]}`));
- P('','REVIEW RULES');st.rows.filter(r=>(r.x||'').trim()).forEach(r=>P(`- [${r.t||'Acquisition'}] ${r.c||'Campaign'}: ${r.x}`));P('- Weekly: paid tickets vs target by source; move effort to what sells, not what gets RSVPs.');
- P('','ATTENDANCE: paid → assigned → reconfirmed → checked in');actions().filter(a=>!a[3]).forEach(a=>P(`- ${a[0]}: ${a[1]}. ${a[2]}`));
+ P('','EMAIL WORKFLOWS');st.wfs.forEach(w=>P(`- ${w.name} [${w.kind}]`,`  Trigger: ${w.trigger}`,`  Steps: ${w.steps.map(s=>s.x+(s.k==='branch'?` (yes: ${s.y||'—'} / no: ${s.n||'—'})`:'')).join(' → ')}`,`  Goal: ${w.goal} · then: ${w.handoff||'—'}`));
+ P('','RE-USE · THE SAME TOOLKIT',...TOOLKIT.map(t=>'- '+t),'Must-have channels for this event:',...MUST.filter((m,i)=>!st.must||st.must[i]).map(m=>`- ${m[0]}: ${m[1]}`));
+ {const pp=paidPool();P('',`PAID MEDIA (LinkedIn) · ${pv()==='rec'?'recurring city':'new city'}${pp.amt?' · '+money(pp.amt):''}`,...paidRows().map(r=>`- ${r[0]} (${r[3]}${pp.amt?', '+money(pp.amt*parseFloat(r[3])/100):''}): ${r[1]} · ${r[2]}`))}
+ P('','TIMELINE');tl().forEach(r=>P(`- ${offL(r.off)}${d?' ('+fmtW(add(d,r.off))+')':''}: ${r.h==='Event day'&&st.event?st.event:r.h}`));
+ P('','REVIEW RULES');st.rows.filter(r=>(r.x||'').trim()).forEach(r=>P(`- [${r.t||'Acquisition'}] ${r.c||'Campaign'}: ${r.x}`));P(`- Weekly: ${w.u} vs target by source; move effort to what sells, not what gets RSVPs.`);
+ {const Pc=pace();P('','MEASURE',`- Pacing today: ${Pc.st}${Pc.expT!=null?` · ${Pc.m.sold} sold vs ${Pc.expT} expected (assumed curve, ~${Pc.last4}% of sales in the last 4 weeks)`:''}`,`- Needed per week from now: ${Pc.perWeek==null?'—':Pc.perWeek}`,`- Weekly: ${w.u} vs the curve by source · cost per ${w.one} by channel vs the ceiling · share of decision makers`,'- If behind: diagnose the gap by source and persona, then warmest audiences first; no broad discounts.')}
+ P('',`ATTENDANCE: ${w.lo} → assigned → reconfirmed → checked in`);actions().filter(a=>!a[3]).forEach(a=>P(`- ${a[0]}: ${a[1]}. ${a[2]}`));
  return L.join('\n')}
 function renderExp(){$('#brief').textContent=playbook()}
 
@@ -723,6 +1303,7 @@ function csv(){const qq=v=>'"'+String(v).replace(/"/g,'""')+'"';const H=['email'
  const r=[H,['example@example.com','Sample','Contact','Example Company','Head of Platform Engineering','Head of Platform / DevEx',st.event||'','paid','assigned','GB-001','partner meetup',(st.rows[0]&&st.rows[0].c)||'']];
  HUNTER.rows.forEach(x=>r.push([x.email,x.name.split(' ')[0]||'',x.name.split(' ').slice(1).join(' '),x.company||x.domain,x.title,x.p||'',st.event||'','','prospect','','Hunter.io','']));
  dl(`crm_import_template_${slug()}.csv`,r.map(x=>x.map(qq).join(',')).join('\n'),'text/csv');toast('CRM template downloaded')}
+
 
 /* ---------------- Hunter ---------------- */
 const HUNTER={rows:[]};
@@ -741,59 +1322,116 @@ const dz=$('.drop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,
 dz.addEventListener('dragleave',()=>dz.style.borderColor='');dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='';const f=e.dataTransfer.files[0];if(f){const rd=new FileReader();rd.onload=()=>loadHunter(String(rd.result));rd.readAsText(f)}});
 $('#h-sample').onclick=()=>{const S=[['Email','First name','Last name','Position','Organization','Domain name','Verification status'],['contact01@example.com','Sample','Contact 01','Head of Platform Engineering','Example Bank','example-bank.test','valid'],['contact02@example.com','Sample','Contact 02','Senior Platform Engineer','Example Bank','example-bank.test','valid'],['contact03@example.com','Sample','Contact 03','VP Engineering','Example Software','example-software.test','valid'],['contact04@example.com','Sample','Contact 04','Site Reliability Engineer','Example Software','example-software.test','accept_all'],['contact05@example.com','Sample','Contact 05','Staff Platform Engineer','Example Retail','example-retail.test','unknown']];loadHunter(S.map(r=>r.join(',')).join('\n'));toast('Fictional sample loaded')};
 
+
+
 /* ---------------- scenarios ---------------- */
-function hasWork(){return st.dirty&&(st.event||st.city||st.target||st.qCards.some(q=>(q.v||'').trim())||st.customOrgs.length||st.rows.some(r=>F.some(f=>(r[f]||'').trim())))}
-function apply(k,noSave){const b=blankState();if(k==='blank'){st=b}else{const s=SC[k].s;st=Object.assign(b,JSON.parse(JSON.stringify(s)),{sc:k,mix:MIX[s.mtype].map(r=>r.slice())});st.qCards=QDEF();[s.qAtt,s.qApp,s.qWhy].forEach((v,i)=>st.qCards[i].v=v||'');delete st.qAtt;delete st.qApp;delete st.qWhy;
-  const R=RES[k];st.orgs=[];R.orgs.forEach(g=>g.items.forEach(i=>{if(i[3])st.orgs.push(i[0])}));st.orgs=[...new Set(st.orgs)]}
- st.dirty=false;HUNTER.rows=[];renderHunter();renderAll(true);if(!noSave)save();toast(k==='blank'?'Blank brief ready':`${SC[k].label} loaded · fictional figures`);if(k==='blank')$('#f-event').focus()}
-function ask(k,label){if(!hasWork()){apply(k);return}pendingSc=k;$('#confirm-t').textContent=`${label} replaces your current brief, answers and ${st.rows.length} campaign row${st.rows.length>1?'s':''}. Copy the playbook first if you want to keep it.`;$('#confirm').classList.add('on');$('#c-no').focus()}
-$('#c-yes').onclick=()=>{$('#confirm').classList.remove('on');if(pendingSc==='reset'){try{localStorage.removeItem(KEY)}catch(e){}apply('blank',true);$('#savedl').textContent='Draft cleared from this browser'}else apply(pendingSc);pendingSc=null};
+function hasWork(){return st.dirty&&(st.event||st.city||st.target||st.whyCity||st.qCards.some(q=>(q.v||'').trim())||st.customOrgs.length||st.rows.some(r=>F.some(f=>(r[f]||'').trim())))}
+function apply(k,noSave,extra){const b=blankState();if(k==='blank'||!SC[k]){st=b}else{const s=SC[k].s;st=Object.assign(b,clone(s),{sc:k,mix:(MIX[k]||MIX[s.mtype]).map(r=>r.slice())});st.qCards=QDEF();[s.qAtt,s.qApp,s.qWhy].forEach((v,i)=>st.qCards[i].v=v||'');delete st.qAtt;delete st.qApp;delete st.qWhy;delete st.weeks;
+  if(!st.date&&s.weeks)st.date=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(add(TODAY,s.weeks*7));
+  const R=RES[k];st.orgs=[];if(R)R.orgs.forEach(g=>g.items.forEach(i=>{if(i[3])st.orgs.push(i[0])}));st.orgs=[...new Set(st.orgs)]}
+ if(extra)Object.assign(st,extra);
+ st.tl=defTL(st.mtype);st.paidView=st.paidView||null;st.dirty=!!extra;tlEdit=false;wfEdit=false;selTest=null;HUNTER.rows=[];renderHunter();renderAll(true);if(!noSave)save();
+ const tm=st._t;delete st._t;toast(tm?tm:extra?`${st.city}: brief started from the opportunity`:k==='blank'?'Blank brief ready':`${SC[k].label} loaded · fictional figures`);if(k==='blank'&&!extra)$('#f-event').focus()}
+function ask(k,label,extra){if(!hasWork()){apply(k,false,extra);return}pendingSc={k,extra};$('#confirm-t').textContent=`${label} replaces your current brief, answers and ${st.rows.length} campaign row${st.rows.length>1?'s':''}. Copy the playbook first if you want to keep it.`;$('#confirm').classList.add('on');$('#c-no').focus()}
+$('#c-yes').onclick=()=>{$('#confirm').classList.remove('on');if(pendingSc==='reset'){try{localStorage.removeItem(KEY)}catch(e){}apply('blank',true);$('#savedl').textContent='Draft cleared from this browser'}else apply(pendingSc.k,false,pendingSc.extra);pendingSc=null};
 $('#c-no').onclick=()=>{$('#confirm').classList.remove('on');pendingSc=null};
-$('#b-blank').onclick=()=>ask('blank','Starting a blank brief');
+let wizEt=null,wizCity='';
+function wizExtra(et,city,mtype,more){const free=et==='side'||et==='hok';const ev=et==='pc'?`PlatformCon ${city}`:et==='ag'?`AgenticCon ${city}`:et==='side'?`Side event · ${city}`:`House of Kube · ${city}`;
+ const x={etype:et,event:ev,city,mtype,mix:MIX[free?et:mtype].map(r=>r.slice()),tix:free?'free':'paid',conv:free?(et==='hok'?5:15):10,ttype:'room',_t:`${ev}: planner ready`};if(et==='ag')x.rows=agRows();return Object.assign(x,more||{})}
+const CITYM={'london':'est','new york':'est','san francisco':'first','singapore':'pilot'};
+function wizDefM(){const free=wizEt==='side'||wizEt==='hok';$('#wz-m').value=free?'pilot':(CITYM[wizCity.trim().toLowerCase()]||'first')}
+function wizShow(step){$('#wz1').hidden=step!==1;$('#wz2').hidden=step!==2;$('#wiz-sub').innerHTML=step===1?'1 · Which event?':`<span class="etp">${esc(ETN[wizEt])}</span>2 · Which city?`;$$('#wiz .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wc===wizCity))}
+function wizClose(){$('#wiz').hidden=true;$('#b-blank').setAttribute('aria-expanded','false')}
+$('#b-blank').onclick=()=>{const w=$('#wiz');if(!w.hidden){wizClose();return}w.hidden=false;$('#opps').hidden=true;$('#b-opps').setAttribute('aria-expanded','false');$('#b-blank').setAttribute('aria-expanded','true');wizEt=null;wizCity='';$('#wz-city').value='';wizShow(1);w.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#wiz-x').onclick=wizClose;
+$('#wz-back').onclick=()=>wizShow(1);
+$$('#wiz [data-et]').forEach(b=>b.onclick=()=>{wizEt=b.dataset.et;wizShow(2);wizDefM();$('#wz-city').focus()});
+$$('#wiz .chip').forEach(b=>b.onclick=()=>{wizCity=b.dataset.wc;$('#wz-city').value='';wizShow(2);wizDefM()});
+$('#wz-city').addEventListener('input',e=>{wizCity=e.target.value;$$('#wiz .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wc===wizCity));wizDefM()});
+$('#wz-city').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wz-go').click()}});
+$('#wz-opps').onclick=()=>{$('#wiz').hidden=true;$('#b-blank').setAttribute('aria-expanded','false');$('#b-opps').click()};
+$('#wz-go').onclick=()=>{const c=wizCity.trim();if(!c){$('#wz-city').focus();toast('Pick or type a city');return}const x=wizExtra(wizEt,c,$('#wz-m').value);wizClose();wizEt=null;ask('blank',`Starting ${x.event}`,x)};
+function askOpp(label,ex){if(wizEt){ex=wizExtra(wizEt,ex.city,(wizEt==='pc'||wizEt==='ag')?'first':'pilot',{date:ex.date,whyCity:ex.whyCity});wizEt=null}ask('blank',label,ex)}
 $$('.entry .ex').forEach(b=>b.onclick=()=>ask(b.dataset.sc,`Loading ${SC[b.dataset.sc].label}`));
 $('#b-reset').onclick=()=>{if(!hasWork()){try{localStorage.removeItem(KEY)}catch(e){}apply('blank',true);$('#savedl').textContent='Draft cleared from this browser';return}pendingSc='reset';$('#confirm-t').textContent='Reset clears your saved draft in this browser. Copy the playbook first if you want to keep it.';$('#confirm').classList.add('on');$('#c-no').focus()};
+$('#b-opps').onclick=()=>{const o=$('#opps');o.hidden=!o.hidden;$('#b-opps').setAttribute('aria-expanded',!o.hidden);if(!o.hidden){renderOpps();o.scrollIntoView({behavior:'smooth',block:'start'});if(!liveRes.length)liveSearch()}};
+$('#b-osearch').onclick=liveSearch;['#oq-k','#oq-c'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();liveSearch()}}));
+$('#opps-x').onclick=()=>{$('#opps').hidden=true;$('#b-opps').setAttribute('aria-expanded','false')};
+
 
 /* ---------------- events ---------------- */
-function renderAll(withInputs){if(withInputs){syncInputs();renderMix();renderPB();renderQ()}renderSetup();renderAud();renderCopy();renderAtt();renderExp();requestAnimationFrame(growAll)}
+function renderAll(withInputs){if(withInputs){syncInputs();renderSrc();renderPB();renderQ()}renderSetup();renderAud();renderCamp();renderAtt();renderMeasure();renderExp();requestAnimationFrame(growAll)}
 document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA')grow(t);
- if(t.dataset.k&&t.type!=='radio'&&t.type!=='checkbox'){const k=t.dataset.k;st[k]=t.value;
-  if(k==='weeks'&&t.value!==''){const d=add(TODAY,Math.round(num(t.value,0)*7));st.date=iso(d);$('#f-date').value=st.date}
-  if(k==='date'){st.weeks='';$('#f-weeks').value=''}
-  touch();renderSetup();if(['city','event','date','weeks'].includes(k)){renderAud();renderCopy();renderPB()}renderAtt();renderExp();return}
- if(t.dataset.mix){st.mix[+t.dataset.mix][+t.dataset.f]=t.value;mixHint();touch();renderSetup();renderExp();return}
- if(t.dataset.r){st.rows[+t.dataset.r][t.dataset.f]=t.value;if(t.tagName==='SELECT')t.dataset.v=t.value;touch();renderExp();return}
- if(t.dataset.q){st.qCards[+t.dataset.q][t.dataset.qf]=t.value;touch();renderExp();return}});
+ if(t.dataset.k&&t.type!=='radio'&&t.type!=='checkbox'){const k=t.dataset.k;if(k==='mtype')return;st[k]=t.value;
+  if(k==='psu'||k==='csu')sliders();
+  if(k==='curve'){touch();renderMeasure();renderExp();return}
+  touch();renderSetup();if(['city','event','date'].includes(k)){renderAud();renderAdsSoc();renderPB()}if(['budget','cur','price','cacPct','conv','psu'].includes(k))renderPaid();if(k==='cacPct'||k==='conv')sliders();renderAtt();renderMeasure();renderExp();return}
+ if(t.dataset.mix){st.mix[+t.dataset.mix][+t.dataset.f]=t.value;touch();updSrcNums();renderPaid();renderExp();return}
+ if(t.dataset.r){st.rows[+t.dataset.r][t.dataset.f]=t.value;if(t.tagName==='SELECT')t.dataset.v=t.value;else eqRow(t.closest('tr'));touch();renderExp();return}
+ if(t.dataset.q){st.qCards[+t.dataset.q][t.dataset.qf]=t.value;touch();renderExp();return}
+ if(t.dataset.tlf){const r=st.tl.find(x=>x.id===t.dataset.id);if(!r)return;r[t.dataset.tlf]=t.dataset.tlf==='off'?Math.round(num(t.value,r.off)):t.value;touch();renderExp();return}
+ if(t.dataset.wfk){const w=st.wfs.find(x=>x.id===wfSel);w[t.dataset.wfk]=t.value;touch();renderExp();return}
+ if(t.dataset.wfs){const w=st.wfs.find(x=>x.id===wfSel);w.steps[+t.dataset.i][t.dataset.wfs]=t.value;touch();renderExp();return}});
 document.addEventListener('change',e=>{const t=e.target;
- if(t.type==='radio'&&t.dataset.k){st[t.dataset.k]=t.value;touch();renderSetup();renderAtt();renderExp();return}
+ if(t.type==='radio'&&t.dataset.k){st[t.dataset.k]=t.value;touch();renderSrc();renderSetup();renderPaid();renderAtt();renderMeasure();renderExp();return}
  if(t.type==='checkbox'&&t.dataset.k){st[t.dataset.k]=t.checked;touch();renderPB();renderAud();renderAtt();renderExp();return}
- if(t.id==='f-type'){st.mtype=t.value;st.mix=MIX[t.value].map(r=>r.slice());renderMix();touch();renderSetup();renderExp();return}
+ if(t.dataset.must){st.must[+t.dataset.must]=t.checked;touch();renderExp();return}
+ if(t.id==='f-type'){st.mtype=t.value;st.paidView=null;st.mix=MIX[t.value].map(r=>r.slice());st.tl=defTL(t.value);renderSrc();renderPaid();touch();renderSetup();renderMeasure();renderExp();return}
+ if(t.dataset.tlf){renderTL();return}
+ if(t.dataset.tf){const x=st.tests.find(z=>z.id===t.dataset.id);x[t.dataset.tf]=+t.value;touch();renderTests();return}
+ if(t.dataset.wfs==='k'||t.dataset.wfk==='kind'){renderWF();return}
  if(t.dataset.org){const n=t.dataset.org;st.orgs=t.checked?[...new Set([...st.orgs,n])]:st.orgs.filter(x=>x!==n);touch();renderExp();return}
  if(t.dataset.title){const n=t.dataset.title;st.titles=t.checked?[...new Set([...st.titles,n])]:st.titles.filter(x=>x!==n);touch();renderAud();return}
  if(t.dataset.pers){const p=st.persList.find(x=>x.id===t.dataset.pers);if(t.checked){st.pers=[...new Set([...st.pers,p.id])];st.titles=[...new Set([...st.titles,...p.titles])]}else{st.pers=st.pers.filter(x=>x!==p.id);st.titles=st.titles.filter(x=>!p.titles.includes(x))}touch();renderAud();return}});
-
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')){e.stopPropagation();return}const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.live){const x=liveRes[+t.dataset.live];const e0=x.events[0];$('#opps').hidden=true;const ghT=x.gh&&x.gh.n!=null?` ${x.gh.n.toLocaleString('en-GB')} GitHub profiles in ${x.city} mention Kubernetes.`:'';askOpp(`Starting ${x.city}`,{city:x.city,event:`Platform Engineering ${x.city} · meetup`,date:e0?e0.startDate:'',whyCity:`${x.events.length} upcoming developer conference${x.events.length===1?'':'s'} in ${x.city}${e0?`, including ${x.events.slice(0,3).map(c=>c.name+' ('+fmt(new Date(c.startDate+'T12:00:00'))+')').join(', ')}`:''}.${ghT} Format: meetup or side event during the busiest week.`,mtype:'pilot',mix:MIX.pilot.map(r=>r.slice()),ttype:'room'});return}
+ if(t.dataset.opp){const o=OPP[+t.dataset.opp];$('#opps').hidden=true;askOpp(`Starting ${o.city}`,{city:o.city,event:`Platform Engineering ${o.city} · ${o.fmt.split(' ')[0].toLowerCase()==='executive'?'executive roundtable':'meetup'}`,date:o.date,whyCity:`${o.head}. ${o.why}`,mtype:'pilot',mix:MIX.pilot.map(r=>r.slice()),ttype:'room'});return}
+ if(t.dataset.pv){st.paidView=t.dataset.pv;touch();renderPaid();renderExp();return}
+ if(t.id==='b-adds'){st.mix.push(['New source',0]);touch();renderSrc();const ins=$$('#src input[type=text]');ins[ins.length-1].select();return}
+ if(t.dataset.rms){if(st.mix.length>1)st.mix.splice(+t.dataset.rms,1);touch();renderSrc();renderPaid();renderExp();return}
+ if(t.id==='b-tled'){tlEdit=!tlEdit;renderTL();return}
+ if(t.id==='b-tladd'){const r={id:uid(),off:-21,ph:'b',h:'New task',t:''};st.tl.push(r);touch();renderTL();renderExp();const i=$(`[data-tlf="h"][data-id="${r.id}"]`);if(i)i.select();return}
+ if(t.dataset.rmtl){st.tl=st.tl.filter(r=>r.id!==t.dataset.rmtl);touch();renderTL();renderExp();return}
+ if(t.id==='b-tlreset'){st.tl=defTL(st.mtype);touch();renderTL();renderExp();return}
  if(t.id==='b-addq'){st.qCards.push({t:'New question',v:'',p:'Your answer'});touch();renderQ();renderExp();const q=$$('#q3 textarea.qt');q[q.length-1].focus();q[q.length-1].select();return}
  if(t.dataset.rmq){st.qCards.splice(+t.dataset.rmq,1);touch();renderQ();renderExp();return}
- if(t.id==='b-addo'){const n=$('#o-name').value.trim();if(!n){$('#o-name').focus();return}let l=$('#o-link').value.trim();if(l&&!/^https?:\/\//i.test(l))l='https://'+l;st.customOrgs.push({n,type:$('#o-type').value,note:$('#o-note').value.trim(),link:l});st.orgs=[...new Set([...st.orgs,n])];['#o-name','#o-note','#o-link'].forEach(x=>$(x).value='');touch();renderAud();renderExp();toast(`${n} added`);$('#o-name').focus();return}
+ if(t.id==='b-addo'){const n=$('#o-name').value.trim();if(!n){$('#o-name').focus();return}let l=$('#o-link').value.trim();if(l&&!/^https?:\/\//i.test(l))l='https://'+l;openGroups.add('Added by you');st.customOrgs.push({n,type:$('#o-type').value,note:$('#o-note').value.trim(),link:l});st.orgs=[...new Set([...st.orgs,n])];['#o-name','#o-note','#o-link'].forEach(x=>$(x).value='');touch();renderAud();renderExp();toast(`${n} added`);$('#o-name').focus();return}
  if(t.dataset.rmo){e.preventDefault();const o=st.customOrgs.splice(+t.dataset.rmo,1)[0];st.orgs=st.orgs.filter(x=>x!==o.n);touch();renderAud();renderExp();return}
  if(t.id==='b-addp'){const n=$('#p-name').value.trim();if(!n){$('#p-name').focus();return}const id='c'+Date.now();st.persList.push({id,name:n,role:$('#p-role').value.trim(),titles:[],custom:1});st.pers.push(id);$('#p-name').value='';$('#p-role').value='';touch();renderAud();renderExp();const ti=$(`[data-tin="${id}"]`);if(ti)ti.focus();return}
  if(t.dataset.rmp){st.persList=st.persList.filter(p=>p.id!==t.dataset.rmp);st.pers=st.pers.filter(x=>x!==t.dataset.rmp);touch();renderAud();renderExp();return}
  if(t.dataset.tadd){addTitle(t.dataset.tadd);return}
- if(t.dataset.test){selTest=+t.dataset.test;renderTests();return}
- if(t.dataset.addrow){const r=JSON.parse(t.dataset.addrow);const first=st.rows[0];if(st.rows.length===1&&!F.some(f=>(first[f]||'').trim()))st.rows=[r];else st.rows.push(r);touch();renderPB();renderExp();toast(`Added to playbook: ${r.c}`);$('#pb').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.dataset.test){selTest=selTest===t.dataset.test?null:t.dataset.test;renderTests();return}
+ if(t.id==='b-nt'){const n=$('#nt-n').value.trim();if(!n){$('#nt-n').focus();return}let u=$('#nt-u').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;const x={id:uid(),n,e:+$('#nt-e').value,r:+$('#nt-r').value,type:$('#nt-t').value,what:$('#nt-w').value.trim(),kpi:$('#nt-k').value.trim(),url:u,custom:1};st.tests.push(x);selTest=x.id;touch();renderTests();toast(`Growth test added: ${n}`);return}
+ if(t.dataset.rmtest){st.tests=st.tests.filter(x=>x.id!==t.dataset.rmtest);selTest=null;touch();renderTests();return}
+ if(t.dataset.wf){wfSel=t.dataset.wf;wfEdit=false;renderWF();return}
+
+ if(t.id==='b-iwf'){impOpen=!impOpen;renderWF();const ta=$('#imp-t');if(ta)ta.focus();return}
+ if(t.id==='b-impc'){impOpen=false;renderWF();return}
+ if(t.id==='b-impx'){$('#imp-t').value=IMP_EX;return}
+ if(t.id==='b-imp'){try{const w=importHS($('#imp-t').value);st.wfs.push(w);wfSel=w.id;impOpen=false;wfEdit=false;touch();renderWF();renderExp();toast(`Imported: ${w.name} (${w.steps.length} steps)`)}catch(err){$('#imp-e').textContent=err.message}return}
+ if(t.id==='b-ni'){const n=$('#ni-n').value.trim();if(!n){$('#ni-n').focus();return}st.tail.push({id:uid(),ico:'',n,acts:$('#ni-a').value.split(';').map(x=>x.trim()).filter(Boolean),rule:$('#ni-r').value.trim(),kpi:$('#ni-k').value.trim(),custom:1});touch();renderTail();toast(`Tailored initiative added: ${n}`);return}
+ if(t.dataset.rmtail){st.tail=st.tail.filter(x=>x.id!==t.dataset.rmtail);touch();renderTail();return}
+ if(t.id==='b-nwf'){const w={id:uid(),name:'New workflow',kind:'Follow-up',trigger:'Contact property "…" is …',goal:'…',handoff:'',steps:[{k:'email',x:'Send email: …'}],custom:1};st.wfs.push(w);wfSel=w.id;wfEdit=true;touch();renderWF();const i=$('[data-wfk="name"]');if(i)i.select();return}
+ if(t.id==='b-wfed'){wfEdit=!wfEdit;renderWF();return}
+ if(t.id==='b-addstep'){const w=st.wfs.find(x=>x.id===wfSel);w.steps.push({k:'email',x:'Send email: …'});touch();renderWF();return}
+ if(t.dataset.rmstep){const w=st.wfs.find(x=>x.id===wfSel);w.steps.splice(+t.dataset.rmstep,1);touch();renderWF();renderExp();return}
+ if(t.dataset.rmwf){st.wfs=st.wfs.filter(x=>x.id!==t.dataset.rmwf);wfSel=st.wfs[0]&&st.wfs[0].id;touch();renderWF();renderExp();return}
+ if(t.dataset.addrow){const r=JSON.parse(t.dataset.addrow);const first=st.rows[0];if(st.rows.length===1&&!F.some(f=>(first[f]||'').trim()))st.rows=[r];else st.rows.push(r);touch();renderPB();renderExp();toast(`Added to playbook: ${r.c}`);$('#pb').scrollIntoView({behavior:'smooth',block:'center'});return}
 });
 function addTitle(id){const inp=$(`[data-tin="${id}"]`);const v=(inp&&inp.value||'').trim();if(!v){inp&&inp.focus();return}const p=st.persList.find(x=>x.id===id);if(!p.titles.includes(v))p.titles.push(v);st.titles=[...new Set([...st.titles,v])];if(!st.pers.includes(id))st.pers.push(id);touch();renderAud();renderExp();const n=$(`[data-tin="${id}"]`);if(n)n.focus()}
-document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.tagName!=='INPUT')return;if(t.dataset.tin){e.preventDefault();addTitle(t.dataset.tin)}else if(['o-name','o-note','o-link'].includes(t.id)){e.preventDefault();$('#b-addo').click()}else if(['p-name','p-role'].includes(t.id)){e.preventDefault();$('#b-addp').click()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.tagName!=='INPUT')return;if(t.dataset.tin){e.preventDefault();addTitle(t.dataset.tin)}else if(['o-name','o-note','o-link'].includes(t.id)){e.preventDefault();$('#b-addo').click()}else if(['p-name','p-role'].includes(t.id)){e.preventDefault();$('#b-addp').click()}else if(t.id&&t.id.startsWith('nt-')){e.preventDefault();$('#b-nt').click()}else if(t.id&&t.id.startsWith('ni-')){e.preventDefault();$('#b-ni').click()}});
 $('#pb').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm;if(st.rows.length>1)st.rows.splice(i,1);else st.rows=[ROW('','','','','','','')];touch();renderPB();renderExp()});
 $('#b-add').onclick=()=>{st.rows.push(ROW('','','','','','',''));touch();renderPB();renderExp();const ta=$$(`#pb textarea[data-r="${st.rows.length-1}"]`)[0];if(ta)ta.focus()};
-function go(p){$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp')renderExp();requestAnimationFrame(growAll);window.scrollTo({top:$('.steps').offsetTop-4,behavior:'smooth'})}
+function go(p){$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp')renderExp();if(p==='meas')renderMeasure();requestAnimationFrame(()=>{growAll();$$('#pb tbody tr').forEach(eqRow)});window.scrollTo({top:$('.steps').offsetTop-4,behavior:'smooth'})}
 $$('.steps button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tests','wf','ads','soc','hunter','tail'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c);requestAnimationFrame(growAll)});
+$$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tail','tests','wf','ads','hunter'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c)});
+document.addEventListener('change',e=>{if(e.target.id!=='imp-f')return;const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#imp-t').value=String(rd.result);$('#b-imp').click()};rd.readAsText(f)});
 $('#cpb').onclick=()=>copyTxt(playbook(),'Playbook copied');
 $('#dlb').onclick=()=>{dl(`event_playbook_${slug()}.txt`,playbook(),'text/plain');toast('Playbook downloaded')};
 $('#csv2').onclick=csv;
-document.addEventListener('toggle',e=>{if(e.target.open)requestAnimationFrame(growAll)},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('og')){d.open?openGroups.add(d.dataset.g):openGroups.delete(d.dataset.g)}if(d.open)requestAnimationFrame(growAll)},true);
+window.addEventListener('resize',()=>$$('#pb tbody tr').forEach(eqRow));
 const restored=load();renderAll(true);
 if(restored){$('#savedl').textContent=`Restored your draft from this browser${st.saved?' (saved '+st.saved+')':''}`}
 })();
