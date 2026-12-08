@@ -603,6 +603,19 @@ table.own input:hover,table.own input:focus{border-color:var(--line);background:
 .fcs span{font-size:.78rem;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.2rem .6rem}
 .fcs em{font-style:normal;color:var(--mute);font-size:.78rem}
 @media (max-width:700px){.fs{grid-template-columns:1fr;gap:.4rem}.fb{width:100%!important}}
+select.tsel[data-v="Awareness"]{background:#FFF4CC;color:#5C4200}.ttag.Awareness{background:#FFF4CC;color:#5C4200}
+.thl .th .row{margin-top:auto;padding-top:.4rem}
+.lg .th a{color:var(--accent);font-weight:600;font-size:.85rem}
+.smload{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:22rem;gap:.4rem}
+.smload[hidden]{display:none}
+.smload .spin{width:3rem;height:3rem;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--accent);animation:smspin .8s linear infinite}
+@keyframes smspin{to{transform:rotate(360deg)}}
+.smload h3{margin:.8rem 0 .3rem;font-size:1.2rem}
+.smload ul{list-style:none;margin:0;padding:0;font-size:.9rem;color:var(--mute);text-align:left}
+.smload li{padding:.2rem 0;opacity:.35;transition:opacity .25s}.smload li.on{opacity:1;color:var(--ink)}.smload li.on::before{content:"✓ ";color:var(--accent);font-weight:700}
+.smload li:not(.on)::before{content:"· ";}
+#sm-body.in{animation:smin .45s ease-out}@keyframes smin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.smload .spin{animation:none}#sm-body.in{animation:none}}
 </style>
 </head>
 <body>
@@ -809,6 +822,7 @@ table.own input:hover,table.own input:focus{border-color:var(--line);background:
     <h2 id="gc-h">Growth campaigns</h2>
     <div class="tabs" role="tablist" id="ctabs">
       <button data-c="tests" aria-selected="true">Growth tests</button>
+      <button data-c="lg" aria-selected="false">Lead generation</button>
       <button data-c="wf" aria-selected="false">Email workflows</button>
       <button data-c="ads" aria-selected="false">Paid media</button>
       <button data-c="thl" aria-selected="false">Thought leadership</button>
@@ -819,6 +833,7 @@ table.own input:hover,table.own input:focus{border-color:var(--line);background:
     <div id="c-tests"></div>
     <div id="c-wf" hidden></div>
     <div id="c-ads" hidden></div>
+    <div id="c-lg" hidden></div>
     <div id="c-thl" hidden></div>
     <div id="c-hunter" hidden><div id="hunter">
       <div class="hprompt asset" data-copy="Find potential attendees and team-ticket buyers for PlatformCon, a paid in-person event about platform engineering, developer experience, and cloud infrastructure. We are also considering a smaller free technical meetup in Singapore to test local demand.
@@ -972,6 +987,8 @@ Prioritise companies with visible signs of a relevant team: platform engineering
 
 <!-- EXPORT -->
 <section class="panel" id="p-exp">
+  <div class="smload" id="sm-load" hidden role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><h3>Creating campaign summary…</h3><ul id="sm-steps"><li>Reading the brief and targets</li><li>Mapping campaigns to the funnel</li><li>Assigning owners</li><li>Adding budget and key dates</li></ul></div>
+  <div id="sm-body">
   <div class="sech"><h2 id="sm-h">Campaign summary</h2><p class="sub" id="sm-sub"></p></div>
   <div class="smh" id="sm-tags"></div>
   <div class="kpis" id="sm-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
@@ -981,6 +998,7 @@ Prioritise companies with visible signs of a relevant team: platform engineering
   <div class="grid2" style="margin-top:1rem"><div class="card"><h3>Key dates</h3><table class="ckt" id="sm-dates"></table></div><div class="card"><h3>What we measure</h3><ul class="smm" id="sm-meas"></ul></div></div>
   <div class="row" style="margin-top:1rem"><button class="btn" id="cpb" type="button">Copy summary</button><button class="btn ghost" id="dlb" type="button">Download full playbook (.txt)</button></div>
   <pre class="brief" id="brief" hidden></pre>
+</div>
 </section>
 
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Original photo"><button class="lbc" id="lbx-c" type="button" aria-label="Close">×</button><figure><img id="lbx-i" alt="Original photo: the Confession Wall at Rootstock's booth, covered in visitors' handwritten answers"><figcaption>Original: the Confession Wall at Rootstock's booth.</figcaption></figure></div>
@@ -991,7 +1009,7 @@ Prioritise companies with visible signs of a relevant team: platform engineering
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[].slice.call(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='egp-draft-v12';
+const KEY='egp-draft-v13';
 const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmt=d=>d.getDate()+' '+MS[d.getMonth()];
 const fmtW=d=>WD[d.getDay()]+' '+fmt(d);
@@ -1100,9 +1118,9 @@ const PERS=[
  {id:'ai',name:'AI / ML platform lead',role:'AgenticCon',titles:['Head of AI Platform','Head of ML Platform','ML Platform Engineer']},
  {id:'prac',name:'Senior platform engineer / SRE',role:'attends; often asks for approval',titles:['Senior Platform Engineer','Staff Platform Engineer','Site Reliability Engineer','DevOps Engineer','Cloud Engineer','Developer Experience Engineer']}];
 
-const TYPES=['Acquisition','Push attendance','Follow-up','Re-engagement','Partner','Test'];
+const TYPES=['Awareness','Acquisition','Push attendance','Follow-up','Re-engagement','Partner','Test'];
 const ROW=(c,a,o,w,d,m,x,t)=>({t:t||'Acquisition',c,a,o,w,d,m,x});
-const QDEF=()=>[{t:'Who attends?',v:'',p:'Roles, seniority, companies'},{t:'Who approves the purchase?',v:'',p:'Who signs off the ticket or the Team Pack'},{t:'What gives each of them a reason to act?',v:'',p:'Attendee: … / Approver: …'}];
+const QDEF=()=>[{t:'Who attends?',v:'Platform engineers, SREs, DevOps and developer experience leads, plus Heads of Platform and engineering managers, from software, fintech, banking, telco and other large engineering teams.',p:'Roles, seniority, companies'},{t:'Who approves the purchase?',v:'The Head of Platform or an engineering director, who signs off training, travel or team budgets. For a Team Pack, often a VP Engineering.',p:'Who signs off the ticket or the Team Pack'},{t:'What gives each of them a reason to act?',v:'Attendee: one session that solves a problem their team has right now, and peers who have done it.\nApprover: the whole team learns in one day, a clear cost per head with a Team Pack, and a note they can forward.',p:'Attendee: … / Approver: …'}];
 function defTL(t){if(t==='pilot')return[[-56,'b','Partner agreed','What the partner distributes, and what they get back.'],[-42,'b','Pilot launched','Event page with qualifying questions; partner announces it.'],[-14,'a','Reminders','Who\'s coming, agenda, how to get there.'],[-1,'a','Calls','Call confirmed attendees who haven\'t replied.'],[0,'a','Pilot event','Record who attends: role, company, interest.'],[2,'z','Pre-sale or commitment ask','Paid pre-sale or team commitment for a future flagship.'],[7,'z','Review','Go, change or stop, based on the evidence.']].map(r=>({id:uid(),off:r[0],ph:r[1],h:r[2],t:r[3]}));
  const w=t==='est'?14:16;return[[-w*7,'b','Brief & audience','Targets, lists, partner and speaker map.'],[-(w-2)*7,'b','Launch','Event page, announcement, pre-register workflow on.'],[-70,'b','Partner meetup','Free technical meetup with a local community.'],[-56,'b','Personal outreach','Speakers and teammates message target accounts.'],[-28,'b','Leaders & VIP invites','1:1 invites to the leaders track and dinner.'],[-14,'a','Seat assignment','Remind group buyers to name every attendee.'],[-7,'a','Reconfirm','Confirm or transfer each seat.'],[-1,'a','Calls','Call unresolved group bookings first.'],[0,'a','Event day','Check-in synced to the CRM.'],[2,'z','Follow-ups','Attendees and no-shows on separate tracks.'],[14,'z','Retro','Scorecard by campaign; update the playbook.']].map(r=>({id:uid(),off:r[0],ph:r[1],h:r[2],t:r[3]}))}
 const TESTS0=[
@@ -1130,8 +1148,16 @@ const WF0=()=>[
  {id:'post',name:'Post-register',kind:'Push attendance',trigger:'"Event status" is Registered (set by the Pre-register goal or the Luma sync)',goal:'"Checked in" is true',
   handoff:'Unenroll → enroll in Follow-up: Attendees · no-shows go to Follow-up: No-shows',
   steps:[{k:'email',et:'Confirmation',x:'Send email: Confirmation + calendar invite + agenda by role'},{k:'branch',x:'If/then: Group booking AND seats unassigned > 0',y:'Send email to buyer: assign your team\'s seats',n:'Continue'},{k:'delay',x:'Delay: until T-7'},{k:'email',et:'Reminder',x:'Send email: Still coming? Confirm or transfer your seat'},{k:'branch',x:'If/then: Reconfirmed is false by T-2',y:'Create task: personal call (group bookings first)',n:'Send email: Logistics, check-in and transport'},{k:'prop',x:'Set property: Attendance stage = Reconfirmed'},{k:'delay',x:'Delay: until T (morning)'},{k:'email',et:'Logistics',x:'Send SMS: check-in link and first session'}]}];
+const MUSTROWS=()=>[
+ ROW('Database invites','Past attendees and city lists','Segmented invites from HubSpot by role, seniority and whether they attended','Lifecycle & CRM','Launch · review weekly','Paid tickets from the database, by segment','If opens are fine but purchases are low, test the Team Pack as the lead offer.','Acquisition'),
+ ROW('Partner co-marketing','Partners\' audiences','Partners promote to their audiences with tracked codes: a co-branded post and a newsletter block','Me + Partnerships','From T-12 wks · review every 2 wks','Tickets per partner code','If a partner\'s code isn\'t used after two sends, swap the asset or move effort to the partners that sell.','Partner'),
+ ROW('Pre-warm events','Local community and leaders','Roundtables, VIP dinners and meetups, promoted by ambassadors and the community','Me + Events team','T-8 → T-3 wks','Tickets bought by pre-warm attendees within 14 days','If attendees come but don\'t buy, change the follow-up offer before the next one.','Partner'),
+ ROW('Social media','Followers and speakers\' networks','Success stories, curated content by job title, weekly speaker and agenda drops','Content + Performance marketing','Weekly from launch','Clicks to the Luma page and tickets from social','If engagement doesn\'t turn into clicks, lead with speaker posts over brand posts.','Awareness'),
+ ROW('Paid & sponsored media','Target titles and accounts','LinkedIn by title and account; newsletter sponsorships','Performance marketing','From T-8 wks · weekly','Cost per paid ticket vs the ceiling','If cost per ticket is above the ceiling after two weeks, move budget to the best campaign.','Acquisition'),
+ ROW('"New to PlatformCon" ABM','ICP companies that aren\'t in HubSpot yet','1:1 outreach for top accounts; Hunter.io lists for the rest','Me + Performance marketing','From T-10 wks · weekly','Net-new accounts with a paid ticket','If replies are low, open with a speaker from a similar company.','Acquisition'),
+ ROW('FOMO push, 2 weeks out','Contacts with 1–2 touchpoints who haven\'t registered','"Who\'s in the room" with real numbers, then a real deadline','Lifecycle & CRM','T-2 wks','Purchases from this segment','No broad discounts: they train the audience to wait.','Re-engagement')];
 function blankState(){return{v:6,sc:'blank',event:'',city:'',date:'',whyCity:'',ttype:'room',target:'',sold:'',psu:85,comp:'',csu:60,mtype:'first',mix:MIX.first.map(r=>r.slice()),
- qCards:QDEF(),customOrgs:[],persList:clone(PERS),rows:[ROW('','','','','','','')],t2049:false,tOverlap:'',tPartners:'',tWhy:'',tEvidence:'',assigned:'',reconf:'',ride:false,
+ qCards:QDEF(),customOrgs:[],persList:clone(PERS),rows:MUSTROWS(),t2049:false,tOverlap:'',tPartners:'',tWhy:'',tEvidence:'',assigned:'',reconf:'',ride:false,
  orgs:[],pers:['lead','prac'],titles:[...PERS[0].titles,...PERS[3].titles],tl:null,tests:clone(TESTS0),wfs:WF0(),tail:null,must:null,owners:null,curve:18,etype:'pc',tix:'paid',conv:10,budget:'',cur:'€',price:'',cacPct:30,paidView:null,dirty:false,saved:''}}
 const SC={
  sf:{label:'San Francisco · First edition',s:{event:'PlatformCon San Francisco',city:'San Francisco',date:'2027-02-24',ttype:'room',target:250,sold:60,psu:85,comp:30,csu:60,mtype:'first',
@@ -1334,7 +1360,7 @@ function renderWF(){const W=st.wfs;if(!W.find(w=>w.id===wfSel))wfSel=W[0]&&W[0].
  if(wfEdit){h+=`<label class="f" style="width:min(34rem,100%)">Workflow name<input class="edin" type="text" data-wfk="name" value="${esc(w.name)}"></label><label class="f" style="width:min(34rem,100%)">Type<select class="edin" data-wfk="kind">${TYPES.map(t=>`<option${w.kind===t?' selected':''}>${t}</option>`).join('')}</select></label><label class="f" style="width:min(34rem,100%)">Enrollment trigger<input class="edin" type="text" data-wfk="trigger" value="${esc(w.trigger)}"></label><span class="f" style="width:min(34rem,100%)">Steps</span>`+w.steps.map(n).join('')+`<div style="width:min(34rem,100%)"><button class="btn ghost sm" id="b-addstep" type="button">+ Add step</button></div>`}
  else h+=`<div class="node trig"><div class="nh"><i>⚡</i>Enrollment trigger</div><div class="nb">${esc(w.trigger)}</div></div>`+w.steps.map(n).join('');
  h+=`</div><div class="side"><div class="goal"><h4>Goal</h4>${wfEdit?`<input class="edin" type="text" data-wfk="goal" value="${esc(w.goal)}" aria-label="Goal">`:esc(w.goal)}<div style="font-size:.75rem;color:#7C98B6;margin-top:.3rem">Unenroll contacts when they meet the goal</div></div><div class="handoff"><h4>When the goal is met</h4>${wfEdit?`<input class="edin" type="text" data-wfk="handoff" value="${esc(w.handoff||'')}" aria-label="Hand-off">`:`<span class="arrow">→</span> ${esc(w.handoff||'—')}`}</div></div></div></div>`;
- h+=`<div class="wfact"><button class="btn ghost sm" id="b-wfed" type="button">${wfEdit?'Done editing':'Edit workflow'}</button></div>`;
+ h+=`<div class="wfact"><button class="btn ghost sm" id="b-wfed" type="button">${wfEdit?'Done editing':'Edit workflow'}</button><button class="addpb" type="button" data-addrow="${rowAttr({t:TYPES.includes(w.kind)?w.kind:'Acquisition',c:'Email workflow · '+w.name,a:'Trigger: '+w.trigger,o:w.steps.map(s=>(s.k==='email'&&s.et?'['+s.et+'] ':'')+s.x).join(' → '),w:'Lifecycle & CRM',d:'Live from launch · review weekly',m:'Goal: '+w.goal,x:'If contacts stall before the goal, look at the step where they drop and change that message or timing first.'})}">+ Playbook</button></div>`;
  $('#c-wf').innerHTML=h}
 
 
@@ -1429,8 +1455,14 @@ function thlItems(){const c=ctx();return[
  ['Videos','30-second speaker teasers and highlights from the last edition, reused in paid campaign A and on social.','From T-10 wks · weekly','Content + Performance marketing'],
  ['Interviews',`Q&As with ${c.city} platform leaders and sponsors; a LinkedIn Live with two speakers before the event.`,'T-8 → T-2 wks','Content + Events growth'],
  ['Press releases',`${c.ev} announced with headline speakers and partners, to local tech media and partner newsletters; a second release with the agenda.`,'Launch, then agenda release','Comms']]}
-function renderThought(){$('#c-thl').innerHTML=`<div class="intro3"><b>Thought leadership · blogs, reports, videos, interviews and press releases.</b> This is what builds credibility with an audience that does its homework before buying.</div><div class="thl">`+thlItems().map(t=>`<div class="th"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])} · ${esc(t[3])}</small></div>`).join('')+'</div>'}
-function renderCamp(){renderReuse();renderTail();renderTests();renderWF();renderAdsSoc();renderThought()}
+function renderThought(){$('#c-thl').innerHTML=`<div class="intro3"><b>Thought leadership · blogs, reports, videos, interviews and press releases.</b> This is what builds credibility with an audience that does its homework before buying.</div><div class="thl">`+thlItems().map(t=>`<div class="th"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])} · ${esc(t[3])}</small><div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Awareness',c:'Thought leadership · '+t[0],a:'Platform teams and leaders in '+ctx().city,o:t[1],w:t[3],d:t[2],m:'Reach, engaged accounts and visits to the Luma page',x:'If it gets reach but no visits, add a clear next step to every piece: a session, a speaker or the report.'})}">+ Playbook</button></div></div>`).join('')+'</div>'}
+function lgItems(){const c=ctx();return[
+ ['University conversion',`Partner with ${c.city} universities and bootcamps: student tickets or volunteer seats, a talk at a campus cloud or DevOps club, and an opt-in for PlatformCon content. Today\'s students are the next platform engineers.`,'From T-10 wks','Me + Partnerships','Student registrations and content opt-ins',''],
+ ['"Convince your manager" kit','A resource for Staff Engineers and SREs: an editable email to ask for approval, an agenda summary, and costs for one person or for the team. Promoted in speakers\' posts and on session pages, with optional delivery by email.','From launch','Content + Lifecycle & CRM','Kit downloads, then Team Pack purchases from those accounts',''],
+ ['Platform Clinic with a local partner','A small, free meetup: "Bring one platform adoption problem." Registration asks for role, company and the problem they want to discuss. The partner promotes it to its community, and the form lets people opt in to PlatformCon content and news.','T-8 → T-4 wks','Me + local partner','Qualified registrations, opt-ins, then tickets bought within 14 days',''],
+ ['Platform Investment Planner','An interactive planner for platform leaders: what a platform team costs and returns. It captures role and company, so qualified users are invited to the event and enter the Nurturing workflow.','Always on','Me + Lifecycle & CRM','Qualified leads, then purchases','https://ricardojcastro.pt/investmentplanner']]}
+function renderLG(){$('#c-lg').innerHTML=`<div class="intro3"><b>Lead generation.</b> Ways to capture the right people before they're ready to buy, and hand them to the email workflows.</div><div class="thl lg">`+lgItems().map(t=>`<div class="th"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])} · ${esc(t[3])}</small>${t[5]?`<a href="${t[5]}" target="_blank" rel="noopener">Open the planner ↗</a>`:''}<div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Acquisition',c:t[0],a:'Platform engineers, SREs and leaders in '+ctx().city,o:t[1],w:t[3],d:t[2],m:t[4],x:'If it captures leads but they don\'t buy, check lead quality by role and send them to the Nurturing workflow before any offer.'})}">+ Playbook</button></div></div>`).join('')+'</div>'}
+function renderCamp(){renderLG();renderReuse();renderTail();renderTests();renderWF();renderAdsSoc();renderThought()}
 
 /* ---------------- render: attendance ---------------- */
 function actions(){const m=maths(),as=num(st.assigned,NaN),rc=num(st.reconf,NaN);const unas=isFinite(as)?Math.max(0,m.sold-as):null,unrc=isFinite(rc)&&isFinite(as)?Math.max(0,as-rc):null;
@@ -1468,6 +1500,7 @@ function playbook(){const m=maths(),d=eventDate(),c=ctx();const L=[];const P=(..
  if(resKey()==='sg'&&st.t2049)P('','TOKEN2049 OPTION · go only if these are specific',`- Audience overlap evidence: ${st.tOverlap||'—'}`,`- Named distribution partners: ${st.tPartners||'—'}`,`- Why buyers choose us that week: ${st.tWhy||'—'}`,`- Evidence that would justify a flagship: ${st.tEvidence||'—'}`);
  P('','EMAIL WORKFLOWS');st.wfs.forEach(w=>P(`- ${w.name} [${w.kind}]`,`  Trigger: ${w.trigger}`,`  Steps: ${w.steps.map(s=>(s.k==='email'&&s.et?'['+s.et+'] ':'')+s.x+(s.k==='branch'?` (yes: ${s.y||'—'} / no: ${s.n||'—'})`:'')).join(' → ')}`,`  Goal: ${w.goal} · then: ${w.handoff||'—'}`));
  P('','WHO OWNS WHAT',...owners().map(o=>`- ${o[0]}: ${o[1]} · ${o[3]}`));
+ P('','LEAD GENERATION',...lgItems().map(t=>`- ${t[0]}: ${t[1]} (${t[2]} · ${t[3]})`));
  P('','THOUGHT LEADERSHIP',...thlItems().map(t=>`- ${t[0]}: ${t[1]} (${t[2]} · ${t[3]})`));
  P('','RE-USE · THE SAME TOOLKIT',...TOOLKIT.map(t=>'- '+t),'Must-have channels for this event:',...MUST.filter((m,i)=>!st.must||st.must[i]).map(m=>`- ${m[0]}: ${m[1]}`));
  {const pp=paidPool();P('',`PAID MEDIA (LinkedIn) · ${pv()==='rec'?'recurring city':'new city'}${pp.amt?' · '+money(pp.amt):''}`,...paidRows().map(r=>`- ${r[0]} (${r[3]}${pp.amt&&isFinite(parseFloat(r[3]))?', '+money(pp.amt*parseFloat(r[3])/100):''}): ${r[1]} · ${r[2]}`))}
@@ -1490,9 +1523,9 @@ const OWN0=()=>[['Brief, targets and pacing','Me · Events growth','Targets, sou
  ['Follow-up & growth loop','Lifecycle & CRM','Attendee and no-show tracks, referrals, retro','T+2 → T+14']];
 const STG=[['aw','Awareness','They hear about us'],['acq','Acquisition','They become a known lead'],['conv','Conversion','They buy or register'],['att','Attendance','They show up'],['adv','Advocacy & retention','They bring the next ones']];
 function funnel(){const m=maths(),w=LBL(),out={aw:[],acq:[],conv:[],att:[],adv:[]};const add=(k,x)=>{if(x&&!out[k].includes(x))out[k].push(x)};
- const RT={'Acquisition':'acq','Partner':'aw','Test':'acq','Re-engagement':'conv','Push attendance':'att','Follow-up':'adv'};
+ const RT={'Awareness':'aw','Acquisition':'acq','Partner':'aw','Test':'acq','Re-engagement':'conv','Push attendance':'att','Follow-up':'adv'};
  st.rows.filter(r=>F.some(f=>(r[f]||'').trim())).forEach(r=>add(RT[r.t]||'acq',r.c||'(untitled)'));
- const MS=['acq','aw','aw','aw','acq','acq','conv'];if(!st.must)st.must=MUST.map(()=>true);MUST.forEach((x,i)=>{if(st.must[i])add(MS[i],x[0])});
+ const MS=['acq','aw','aw','aw','acq','acq','conv'];if(!st.must)st.must=MUST.map(()=>true);const rowNames=new Set(st.rows.map(r=>(r.c||'').trim()));MUST.forEach((x,i)=>{if(st.must[i]&&!rowNames.has(x[0]))add(MS[i],x[0])});
  const pr=paidRows(),rec=pv()==='rec';pr.forEach((r,i)=>add(i===0?'aw':i===1?'acq':i===2?(rec?'conv':'acq'):'conv','LinkedIn '+r[0]));
  add('aw','Thought leadership');
  const WK={'Acquisition':'conv','Push attendance':'att','Follow-up':'adv','Re-engagement':'conv','Partner':'aw','Test':'acq'};
@@ -1563,7 +1596,7 @@ $('#h-sample').onclick=()=>{const S=[['Email','First name','Last name','Position
 
 /* ---------------- scenarios ---------------- */
 function hasWork(){return st.dirty&&(st.event||st.city||st.target||st.whyCity||st.qCards.some(q=>(q.v||'').trim())||st.customOrgs.length||st.rows.some(r=>F.some(f=>(r[f]||'').trim())))}
-function apply(k,noSave,extra){const b=blankState();if(k==='blank'||!SC[k]){st=b}else{const s=SC[k].s;st=Object.assign(b,clone(s),{sc:k,mix:(MIX[k]||MIX[s.mtype]).map(r=>r.slice())});st.qCards=QDEF();[s.qAtt,s.qApp,s.qWhy].forEach((v,i)=>st.qCards[i].v=v||'');delete st.qAtt;delete st.qApp;delete st.qWhy;delete st.weeks;
+function apply(k,noSave,extra){const b=blankState();if(k==='blank'||!SC[k]){st=b}else{const s=SC[k].s;st=Object.assign(b,clone(s),{sc:k,mix:(MIX[k]||MIX[s.mtype]).map(r=>r.slice())});st.qCards=QDEF();[s.qAtt,s.qApp,s.qWhy].forEach((v,i)=>{if(v)st.qCards[i].v=v});delete st.qAtt;delete st.qApp;delete st.qWhy;delete st.weeks;
   if(!st.date&&s.weeks)st.date=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(add(TODAY,s.weeks*7));
   const R=RES[k];st.orgs=[];if(R)R.orgs.forEach(g=>g.items.forEach(i=>{if(i[3])st.orgs.push(i[0])}));st.orgs=[...new Set(st.orgs)]}
  if(extra)Object.assign(st,extra);
@@ -1575,7 +1608,7 @@ $('#c-yes').onclick=()=>{$('#confirm').classList.remove('on');if(pendingSc==='re
 $('#c-no').onclick=()=>{$('#confirm').classList.remove('on');pendingSc=null};
 let wizEt=null,wizCity='';
 function wizExtra(et,city,mtype,more){const free=et==='side'||et==='hok';const ev=et==='pc'?`PlatformCon ${city}`:et==='ag'?`AgenticCon ${city}`:et==='side'?`Side event · ${city}`:`House of Kube · ${city}`;
- const x={etype:et,event:ev,city,mtype,mix:MIX[free?et:mtype].map(r=>r.slice()),tix:free?'free':'paid',conv:free?(et==='hok'?5:15):10,ttype:'room',_t:`${ev}: planner ready`};if(et==='ag')x.rows=agRows();return Object.assign(x,more||{})}
+ const x={etype:et,event:ev,city,mtype,mix:MIX[free?et:mtype].map(r=>r.slice()),tix:free?'free':'paid',conv:free?(et==='hok'?5:15):10,ttype:'room',_t:`${ev}: planner ready`};if(et==='ag')x.rows=[...MUSTROWS(),...agRows()];return Object.assign(x,more||{})}
 const CITYM={'london':'est','new york':'est','san francisco':'first','singapore':'pilot'};
 function wizDefM(){const free=wizEt==='side'||wizEt==='hok';$('#wz-m').value=free?'pilot':(CITYM[wizCity.trim().toLowerCase()]||'first')}
 function wizShow(step){$('#wz1').hidden=step!==1;$('#wz2').hidden=step!==2;$('#wiz-sub').innerHTML=step===1?'1 · Which event?':`<span class="etp">${esc(ETN[wizEt])}</span>2 · Which city?`;$$('#wiz .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wc===wizCity))}
@@ -1603,7 +1636,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'
   if(k==='etype'){st.tix=(t.value==='side'||t.value==='hok')?'free':'paid';$$('input[name="tix"]').forEach(r=>r.checked=r.value===st.tix);renderSrc();renderPaid()}
   if(k==='psu'||k==='csu')sliders();
   if(k==='curve'){touch();renderMeasure();renderExp();return}
-  touch();renderSetup();if(['city','event','date'].includes(k)){renderAud();renderAdsSoc();renderThought();renderPB()}if(['budget','cur','price','cacPct','conv','psu'].includes(k)){renderPaid();updSrcNums()}if(k==='cacPct'||k==='conv')sliders();renderAtt();renderMeasure();renderExp();return}
+  touch();renderSetup();if(['city','event','date'].includes(k)){renderAud();renderAdsSoc();renderThought();renderLG();renderPB()}if(['budget','cur','price','cacPct','conv','psu'].includes(k)){renderPaid();updSrcNums()}if(k==='cacPct'||k==='conv')sliders();renderAtt();renderMeasure();renderExp();return}
  if(t.dataset.mix){st.mix[+t.dataset.mix][+t.dataset.f]=t.value;touch();updSrcNums();renderPaid();renderExp();return}
  if(t.dataset.r){st.rows[+t.dataset.r][t.dataset.f]=t.value;if(t.tagName==='SELECT')t.dataset.v=t.value;else eqRow(t.closest('tr'));touch();renderExp();return}
  if(t.dataset.own){owners()[+t.dataset.own][1]=t.value;touch();$('#brief').textContent=playbook();return}
@@ -1663,10 +1696,14 @@ function addTitle(id){const inp=$(`[data-tin="${id}"]`);const v=(inp&&inp.value|
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.tagName!=='INPUT')return;if(t.dataset.tin){e.preventDefault();addTitle(t.dataset.tin)}else if(['o-name','o-note','o-link'].includes(t.id)){e.preventDefault();$('#b-addo').click()}else if(['p-name','p-role'].includes(t.id)){e.preventDefault();$('#b-addp').click()}else if(t.id&&t.id.startsWith('nt-')){e.preventDefault();$('#b-nt').click()}else if(t.id&&t.id.startsWith('ni-')){e.preventDefault();$('#b-ni').click()}});
 $('#pb').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm;if(st.rows.length>1)st.rows.splice(i,1);else st.rows=[ROW('','','','','','','')];touch();renderPB();renderExp()});
 $('#b-add').onclick=()=>{st.rows.push(ROW('','','','','','',''));touch();renderPB();renderExp();const ta=$$(`#pb textarea[data-r="${st.rows.length-1}"]`)[0];if(ta)ta.focus()};
-function go(p){$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp')renderExp();if(p==='meas')renderMeasure();requestAnimationFrame(()=>{growAll();$$('#pb tbody tr').forEach(eqRow)});window.scrollTo({top:$('.steps').offsetTop-4,behavior:'smooth'})}
+let smT=[];function sumLoad(){smT.forEach(clearTimeout);smT=[];const L=$('#sm-load'),B=$('#sm-body'),li=$$('#sm-steps li');const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;const step=fast?120:380;
+ li.forEach(x=>x.classList.remove('on'));B.classList.remove('in');B.hidden=true;L.hidden=false;
+ li.forEach((x,n)=>smT.push(setTimeout(()=>x.classList.add('on'),step*(n+1))));
+ smT.push(setTimeout(()=>{L.hidden=true;B.hidden=false;B.classList.add('in')},step*(li.length+1)+150))}
+function go(p){$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp'){renderExp();sumLoad()}if(p==='meas')renderMeasure();requestAnimationFrame(()=>{growAll();$$('#pb tbody tr').forEach(eqRow)});window.scrollTo({top:$('.steps').offsetTop-4,behavior:'smooth'})}
 $$('.steps button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tail','tests','wf','ads','thl','hunter'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c)});
+$$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tail','tests','lg','wf','ads','thl','hunter'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c)});
 document.addEventListener('change',e=>{if(e.target.id!=='imp-f')return;const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#imp-t').value=String(rd.result);$('#b-imp').click()};rd.readAsText(f)});
 $('#cpb').onclick=()=>copyTxt(summaryText(),'Summary copied');
 $('#dlb').onclick=()=>{dl(`event_playbook_${slug()}.txt`,playbook(),'text/plain');toast('Playbook downloaded')};
