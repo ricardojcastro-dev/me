@@ -637,6 +637,27 @@ h1.wide.one{font-size:clamp(1.6rem,3.7vw,3rem);white-space:nowrap}@media(max-wid
 
 .stage .done{margin:.8rem 0 0;font-size:.88rem}.stage .done b{font-weight:600}
 .stage .go{display:inline-block;margin-top:.6rem;font-size:.85rem;font-weight:600;color:var(--accent)}
+details.pbk{margin-top:0;border-top:1px solid var(--line)}
+details.pbk>h3.sub{margin-top:2.25rem}
+details.pbk:first-of-type{border-top:0}
+details.pbk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+details.pbk>summary::-webkit-details-marker{display:none}
+details.pbk>summary h3.sub{margin:0}
+details.pbk>summary .pl{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);transition:transform .2s;flex:0 0 auto}
+details.pbk[open]>summary .pl{transform:rotate(45deg)}
+details.pbk[open]{padding-bottom:1.5rem}
+.pace2{background:var(--card);border-radius:18px;padding:1.1rem 1.2rem}
+.pctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.pctl label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--mute)}
+.pctl label b{color:var(--ink);font-weight:600}
+.pctl input[type=number],.pctl input[type=date]{font:inherit;font-size:.95rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pctl input[type=range]{accent-color:var(--accent);margin-top:.5rem}
+.pst{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-bottom:.4rem;font-size:.9rem}
+.pst b{font-size:.78rem;font-weight:700;padding:.25rem .75rem;border-radius:999px}
+.pst b.ok{background:#DDF3E5;color:#1E7A43}.pst b.bad{background:#FADADA;color:#B42828}.pst b.pre{background:var(--bg);color:var(--mute)}
+#pc-chart svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.pctl{grid-template-columns:1fr}}
+.stage .pg{margin-top:1rem;background:var(--bg);border-radius:14px;padding:.9rem 1rem}.stage .pg h5{margin:0 0 .4rem;font-size:.9rem}.stage .pg ul{margin:0;padding-left:1.1rem;font-size:.88rem}.stage .pg li{margin:.25rem 0}
 .tiers{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
 .tiers span{background:var(--card);border-radius:12px;padding:.5rem .8rem;font-size:.85rem}.tiers b{font-weight:600}
 </style>
@@ -674,33 +695,19 @@ h1.wide.one{font-size:clamp(1.6rem,3.7vw,3rem);white-space:nowrap}@media(max-wid
 <section class="blk">
   <div class="bh"><span class="ln">03</span><h2>The Berlin playbook</h2><p>Click a step to see what runs at that point, and who owns it.</p></div>
 
-  <h3 class="sub" style="margin-top:0">The event timeline <span class="mut" id="tl-mut"></span></h3>
+  <details class="pbk" open><summary><h3 class="sub">The event timeline <span class="mut" id="tl-mut"></span></h3><span class="pl" aria-hidden="true">+</span></summary>
   <div class="etl dated">
     <div class="bands"><span class="pb" style="grid-column:1/4">Before the event</span><span class="pa" style="grid-column:4/7">Pull attendance</span><span class="pz" style="grid-column:7/8">After</span></div>
     <ol id="etl"></ol>
   </div>
   <div class="stage" id="stage" aria-live="polite"></div>
-
-  <div class="pbk"><h3 class="sub" id="tg-h">Target</h3>
-  <p class="intro" id="tg-intro"></p>
-  <div class="scroll"><table class="seg" id="tg"></table></div></div>
-
-  <div class="pbk"><h3 class="sub">The audience, from zero</h3>
+  <h3 class="sub">Pull attendance · tailored initiatives</h3>
   <div class="loopc">
-    <div><span class="label">Buyers</span><b>Leaders</b><span class="d">Heads of Platform and AI platform, Directors, VPs and CTOs who own platform or agent infrastructure.</span></div>
-    <div><span class="label">Champions</span><b>Senior engineers</b><span class="d">Staff platform engineers, SREs, ML and infrastructure engineers, DevEx leads. They bring the team.</span></div>
-    <div><span class="label">Accounts</span><b>AI platform teams in DACH</b><span class="d">Banks and insurers, e-commerce, mobility, enterprise software and telcos.</span></div>
-    <div><span class="label">Travel</span><b>Europe comes to Berlin</b><span class="d">Past attendees in Europe outside the UK, and University students in DACH.</span></div>
-  </div></div>
-
-  <div class="pbk"><div class="two"><div><h3 class="sub">Building the list</h3><ol class="wf"><li><b>HubSpot first</b><span>Europe alumni, AI-interest contacts, newsletter readers, University students in DACH.</span></li><li><b>Hunter.io for the gaps</b><span>A buyer and a champion per DACH account, for 1:1 outreach and LinkedIn lists.</span></li><li><b>Communities</b><span><a href="https://www.meetup.com/platform-engineers-berlin" target="_blank" rel="noopener">Platform Engineers Berlin</a>, <a href="https://community.cncf.io/cloud-native-berlin" target="_blank" rel="noopener">Cloud Native Berlin</a>, <a href="https://luma.com/plocvj6x" target="_blank" rel="noopener">Agentic Engineering Berlin</a>, <a href="https://www.meetup.com/berlin-mlops-community/events/307650879" target="_blank" rel="noopener">Berlin MLOps Community</a>.</span></li><li><b>Co-hosts and partners</b><span><a href="https://stackit.com/en/events/kubernetes-cloud-native-berlin-meetup-august-2026-edition" target="_blank" rel="noopener">STACKIT</a> and <a href="https://gdg.community.dev/events/details/google-gdg-berlin-presents-ai-agent-infrastructures-meetup-jetbrains-registration-through-luma/" target="_blank" rel="noopener">JetBrains</a> already host Berlin meetups; sponsors such as Port, Harness and Chainguard; past co-host Thoughtworks.</span></li></ol></div><div><h3 class="sub">Channels</h3><ul class="mh"><li><b>Newsletter</b><span>A Berlin block, and a send to readers in DACH</span></li><li><b>Database invites</b><span>DACH leaders, practitioners, Europe alumni</span></li><li><b>Partner co-marketing</b><span>Communities and sponsors, each with a code</span></li><li><b>Pre-warm events</b><span>Two co-hosted meetups in Berlin</span></li><li><b>House of Kube</b><span>At KubeCon EU, inviting European leaders</span></li><li><b>Paid & sponsored media</b><span>LinkedIn A–E, plus a reserve</span></li><li><b>1:1 with DACH leaders</b><span>Karolina and Ricardo Castro</span></li><li><b>Social media</b><span>Speaker drops and "I'm attending" cards</span></li></ul></div></div></div>
-
-  <div class="pbk"><h3 class="sub">Milestones and decision gates</h3>
-  <div class="scroll"><table class="seg" id="gates"></table></div>
-  <div class="tiers" id="tiers"></div>
-  <p class="note">The curve is the same as in the planner, and an assumption until week 1. Ticket prices are placeholders based on PlatformCon SF.</p></div>
-
-  <div class="pbk"><h3 class="sub">The message, month by month</h3>
+    <div><span class="label">T-2 → T</span><b>Get them there</b><span class="d">Ride credit or a shuttle from hotels and stations to the venue; pickup details at T-2 with the check-in link. Owner: events team, with Buse.</span></div>
+    <div><span class="label">T-2 → T-1</span><b>Personal confirmation calls</b><span class="d">Group bookings and leaders first: still coming, colleagues coming, anything stopping you. Can't come? Transfer the seat on the call. Owner: Karolina, with Ricardo Castro.</span></div>
+    <div><span class="label">From purchase</span><b>Team logistics</b><span class="d">Calendar holds for the whole team, seats together, group check-in, and a one-page agenda by role for the team lead. Owner: Buse, with the events team.</span></div>
+  </div>
+  <h3 class="sub">The message, month by month</h3>
   <div class="scroll"><table class="seg">
     <thead><tr><th>Month</th><th>Hook</th><th>Paid</th><th>Email</th></tr></thead>
     <tbody>
@@ -711,18 +718,45 @@ h1.wide.one{font-size:clamp(1.6rem,3.7vw,3rem);white-space:nowrap}@media(max-wid
       <tr><td>5 · Social proof</td><td><span>"Who's in the room"</span></td><td><span>Retargeting</span></td><td><span>New names before the tier change</span></td></tr>
       <tr><td>6 · Last call</td><td><span>Last seats; a personal note to leaders</span></td><td><span>Engaged non-buyers only</span></td><td><span>Last call, then reconfirmation</span></td></tr>
     </tbody></table></div>
-  <p class="note">Every CTA goes to the AgenticCon Berlin page on the website, with the Luma checkout. Community links go to Luma.</p>
-  <div class="msg"><span class="mt">The 1:1 to a Head of Platform</span>Hi [Name], I'm Ricardo from the team behind AgenticCon. In June we're bringing it to Berlin for the first time, for teams running AI platforms and agent infrastructure in production.
+  <p class="note">Every CTA goes to the AgenticCon Berlin page on the website, with the Luma checkout. Community links go to Luma.</p>  </details>
 
-[Speaker], who leads [platform] at [peer company], is talking about [their problem]. Given what your team is building, that session alone is worth it.
+  <details class="pbk"><summary><h3 class="sub" id="tg-h">Target</h3><span class="pl" aria-hidden="true">+</span></summary>
+  <p class="intro" id="tg-intro"></p>
+  <div class="scroll"><table class="seg" id="tg"></table></div>
+  <h3 class="sub">The audience, from zero</h3>
+  <div class="loopc">
+    <div><span class="label">Buyers</span><b>Leaders</b><span class="d">Heads of Platform and AI platform, Directors, VPs and CTOs who own platform or agent infrastructure.</span></div>
+    <div><span class="label">Champions</span><b>Senior engineers</b><span class="d">Staff platform engineers, SREs, ML and infrastructure engineers, DevEx leads. They bring the team.</span></div>
+    <div><span class="label">Accounts</span><b>AI platform teams in DACH</b><span class="d">Banks and insurers, e-commerce, mobility, enterprise software and telcos.</span></div>
+    <div><span class="label">Travel</span><b>Europe comes to Berlin</b><span class="d">Past attendees in Europe outside the UK, and University students in DACH.</span></div>
+  </div>
+  <div class="two" style="margin-top:2rem"><div><h3 class="sub">Building the list</h3><ol class="wf"><li><b>HubSpot first</b><span>Europe alumni, AI-interest contacts, newsletter readers, University students in DACH.</span></li><li><b>Hunter.io for the gaps</b><span>A buyer and a champion per DACH account, for 1:1 outreach and LinkedIn lists.</span></li><li><b>Communities</b><span><a href="https://www.meetup.com/platform-engineers-berlin" target="_blank" rel="noopener">Platform Engineers Berlin</a>, <a href="https://community.cncf.io/cloud-native-berlin" target="_blank" rel="noopener">Cloud Native Berlin</a>, <a href="https://luma.com/plocvj6x" target="_blank" rel="noopener">Agentic Engineering Berlin</a>, <a href="https://www.meetup.com/berlin-mlops-community/events/307650879" target="_blank" rel="noopener">Berlin MLOps Community</a>.</span></li><li><b>Co-hosts and partners</b><span><a href="https://stackit.com/en/events/kubernetes-cloud-native-berlin-meetup-august-2026-edition" target="_blank" rel="noopener">STACKIT</a> and <a href="https://gdg.community.dev/events/details/google-gdg-berlin-presents-ai-agent-infrastructures-meetup-jetbrains-registration-through-luma/" target="_blank" rel="noopener">JetBrains</a> already host Berlin meetups; sponsors such as Port, Harness and Chainguard; past co-host Thoughtworks.</span></li></ol></div><div><h3 class="sub">Channels</h3><ul class="mh"><li><b>Newsletter</b><span>A Berlin block, and a send to readers in DACH</span></li><li><b>Database invites</b><span>DACH leaders, practitioners, Europe alumni</span></li><li><b>Partner co-marketing</b><span>Communities and sponsors, each with a code</span></li><li><b>Pre-warm events</b><span>Two co-hosted meetups in Berlin</span></li><li><b>House of Kube</b><span>At KubeCon EU, inviting European leaders</span></li><li><b>Paid & sponsored media</b><span>LinkedIn A–E, plus a reserve</span></li><li><b>1:1 with DACH leaders</b><span>Karolina and Ricardo Castro</span></li><li><b>Social media</b><span>Speaker drops and "I'm attending" cards</span></li></ul></div></div>
+  <h3 class="sub">Audience · customer profiles</h3>
+  <div class="scroll"><table class="seg">
+    <thead><tr><th>Persona</th><th>What they're after</th><th>Message</th><th>Best channels</th><th>HubSpot trigger</th></tr></thead>
+    <tbody>
+      <tr><td>Head of Platform / AI platform<br><span>decision maker</span></td><td><span>Agent infrastructure that scales, governance, adoption</span></td><td><span>"Peers who already run agents in production"; leaders' dinner</span></td><td><span>1:1, sponsors, LinkedIn A</span></td><td><span>Platform or AI platform title, Director+, DACH; visits the agenda</span></td></tr>
+      <tr><td>VP Engineering / CTO<br><span>budget owner</span></td><td><span>Cost, productivity, where AI investment pays back</span></td><td><span>"Where AI platform budgets pay back"</span></td><td><span>Leaders' dinner, LinkedIn C, sponsor invites</span></td><td><span>VP or C-level in a DACH ICP or S&amp;P 500 account</span></td></tr>
+      <tr><td>ML / infrastructure engineer<br><span>champion · AgenticCon</span></td><td><span>Serving, context, evals, token cost</span></td><td><span>Agenda by role; "bring your team"</span></td><td><span>Agentic Engineering Berlin, Berlin MLOps, newsletter, LinkedIn B</span></td><td><span>AI interest, ML or infra title, community code</span></td></tr>
+      <tr><td>Senior platform engineer / SRE<br><span>champion</span></td><td><span>Practical patterns, golden paths for AI, the team going</span></td><td><span>"Convince your manager" kit, Team Pack</span></td><td><span>Platform Engineers Berlin, Cloud Native Berlin, newsletter</span></td><td><span>Europe alumni; engaged with the newsletter</span></td></tr>
+    </tbody></table></div></details>
 
-I can hold a few seats for your team, and a place for you at the leaders' dinner the night before. Worth a look? [link]</div></div>
+  <details class="pbk"><summary><h3 class="sub">Milestones and pacing</h3><span class="pl" aria-hidden="true">+</span></summary>
+  <div class="pace2">
+    <div class="pctl">
+      <label>Tickets sold<input type="number" id="pc-sold" min="0" value="0"></label>
+      <label>As of<input type="date" id="pc-date"></label>
+      <label>How back-loaded are sales? <b id="pc-kv"></b><input type="range" id="pc-k" min="10" max="35" step="1" value="20"></label>
+    </div>
+    <div class="pst"><b id="pc-status"></b><span id="pc-line"></span></div>
+    <div id="pc-chart"></div>
+  </div>
+  <h3 class="sub" style="margin-top:1.75rem">What we decide at each gate</h3>
+  <div class="loopc" id="gates"></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="note">Enter tickets sold and a date to see if we're ahead or behind. The curve is the same as in the planner, and an assumption until week 1. Ticket prices are placeholders based on PlatformCon SF.</p></details>
 
-  <div class="pbk"><h3 class="sub">Who does what</h3>
-  <div class="scroll"><table class="seg" id="raci"></table></div>
-  <p class="note">Pacing every Monday, a 30-minute sync every week, budget moves only at the gates.</p></div>
-
-  <div class="pbk"><h3 class="sub">Risks and assumptions</h3>
+  <details class="pbk"><summary><h3 class="sub">Risks and assumptions</h3><span class="pl" aria-hidden="true">+</span></summary>
   <div class="scroll"><table class="seg">
     <thead><tr><th>Risk</th><th>What I'd do</th></tr></thead>
     <tbody>
@@ -732,14 +766,12 @@ I can hold a few seats for your team, and a place for you at the leaders' dinner
       <tr><td>Ops and events</td><td><span>Luma ↔ HubSpot sync tested before launch; speaker and agenda dates agreed with the events team in week 1</span></td></tr>
       <tr><td>Sponsor seats left empty</td><td><span>Guests named by T-2 with the partnerships team; empty seats offered to leaders on the waitlist</span></td></tr>
       <tr><td>Assumptions</td><td><span>85% show-up, 90% for sponsor guests, the sales curve, the budget split and prices: checked in week 1</span></td></tr>
-    </tbody></table></div></div>
+    </tbody></table></div></details>
 
-  <div class="pbk"><h3 class="sub">Campaign summary</h3>
-  <div class="fun2" id="fun"></div>
-  <h3 class="sub">The ad budget</h3>
-  <div class="scroll"><table class="seg" id="bud"></table></div></div>
+  <details class="pbk"><summary><h3 class="sub">Campaign summary</h3><span class="pl" aria-hidden="true">+</span></summary>
+  <div class="fun2" id="fun"></div></details>
 
-  <div class="pbk"><div class="toolbox"><div><b>The same plan, in the planner</b><ul><li>Brief, sources and budget</li><li>Berlin segment, communities and co-hosts</li><li>Campaigns, workflows, paid media and attendance</li></ul></div><a class="btnx" id="tool" href="/planner?case=berlin" target="_blank" rel="noopener">Open the planner for Berlin ↗</a></div></div>
+  <div class="pbk" style="margin-top:2rem"><div class="toolbox"><div><b>The same plan, in the planner</b><ul><li>Brief, sources and budget</li><li>Berlin segment, communities and co-hosts</li><li>Campaigns, workflows, paid media and attendance</li></ul></div><a class="btnx" id="tool" href="/planner?case=berlin" target="_blank" rel="noopener">Open the planner for Berlin ↗</a></div></div>
 </section>
 </main>
 <footer><span><b>ricardo<span class="j">j</span>castro</b></span><span><b>Growth Marketing</b> &amp; RevOps</span></footer>
@@ -765,14 +797,14 @@ const ICO={brief:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4
 const ST=[
  {k:'brief',ph:'pb',t:'Brief & audience',tx:'Targets, lists, partners, pages briefed.',w:[-24,-21],pl:'aud',done:'Segments built, pages approved, three co-hosts confirmed.',items:[
   ['Targets by source and the budget split',RC,MA],['HubSpot segments: DACH leaders, practitioners, Europe alumni',BU,RC],['Hunter.io lists: a buyer and a champion per DACH account',RC,BU],['Berlin communities and co-hosts',CA,RC],['Sponsor list, codes and seats',PT,RC],['Luma and website pages briefed',RC,'Design, content; ops for the sync']]},
- {k:'launch',ph:'pb',t:'Launch',tx:'Pages live, launch email, paid live.',w:[-21],pl:'page',done:'Pages live, codes working, launch email sent, paid running.',items:[
+ {k:'launch',ph:'pb',t:'Launch',tx:'Pages live, launch email, paid live.',w:[-21],pl:'page',page:[['Qualifying questions','Role, company, team size and "what are you building with agents?", straight into HubSpot'],['Ticket types','Tiers by date, a Team Pack for 4+, students'],['A code per partner','Communities, sponsors and speakers each get one, so every sale has a source'],['FAQ','Venue, agenda, transfers and refunds, and the "Convince your manager" letter']],done:'Pages live, codes working, launch email sent, paid running.',items:[
   ['Pages live, with a code per partner, sponsor and speaker',RC,'Design, ops'],['Sponsors invited to promote with their codes',PT,CA],['Launch email; early access for Europe alumni',BU,RC],['Paid live: DACH leaders, Europe practitioners',MA,'Design'],['Announcement and speaker cards','Content','Design'],['First meetup announced',CA,RC]]},
  {k:'demand',ph:'pb',t:'Build demand',tx:'Meetups, speakers, nurturing, 1:1, teams.',w:[-20,-4],pl:'camp',done:'On the curve at every gate.',items:[
   ['Pre-warm meetups in Berlin',CA,RC+', '+EV],['Sponsor co-promotion and their guest lists',PT,RC],['1:1 with DACH leaders',CA,RC],['House of Kube at KubeCon EU',RC,CA],['A speaker a week','Content','Design'],['Nurturing',BU,'Content'],['Team Pack and the "Convince your manager" kit',BU,'Content'],['Website vs Luma test; budget moves at the gates',MA,RC],['A push before each price deadline','Everyone',RC]]},
  {k:'push',ph:'pa',t:'Last push',tx:'"Who\'s in the room", dinner, FOMO.',w:[-2],pl:'camp',done:'Every engaged non-buyer and every leader contacted.',items:[
   ['"Who\'s in the room"','Content','Design'],['FOMO to engaged non-buyers',BU,RC],['Leaders\' dinner invites',RC,CA],['Retargeting, engaged non-buyers only',MA,''],['Last push from partners',CA,RC],['Last push from sponsors, and their guests named',PT,CA]]},
  {k:'reconf',ph:'pa',t:'Reconfirm',tx:'Named seats, reconfirm, calls.',w:[-1],pl:'att',done:'Every seat named and reconfirmed, or transferred.',items:[
-  ['A name for every seat',BU,''],['Reconfirm at T-7; transfers instead of no-shows',BU,RC],['Calls to group bookings and leaders',CA,RC],['Sponsor guests reconfirmed',PT,BU],['Logistics and check-in email',BU,'Events team']]},
+  ['A name for every seat',BU,''],['Reconfirm at T-7; transfers instead of no-shows',BU,RC],['Calls to group bookings and leaders',CA,RC],['Sponsor guests reconfirmed',PT,BU],['Logistics and check-in email',BU,'Events team'],['Get them there: ride credit or shuttle; pickup details at T-2',EV,BU],['Team logistics: calendar holds, seats together, group check-in',BU,EV]]},
  {k:'day',ph:'pa',t:'Event day',tx:'Check-in, dinner, Wall of Fame.',w:[0],pl:'att',done:'Check-ins synced to HubSpot the same day.',items:[
   ['Venue, agenda, check-in and on-site',EV,RC],['Leaders\' dinner the night before',RC,CA+', '+EV],['Sponsor meetings with the right leaders',PT,CA],['Check-in synced to HubSpot','Ops',EV],['Wall of Fame and live content','Content','Design, '+EV]]},
  {k:'after',ph:'pz',t:'Follow-up & retro',tx:'Follow-ups, scorecard, referrals.',w:[0.3,2],pl:'meas',done:'Scorecard shared, retro saved for the next city.',items:[
@@ -782,31 +814,40 @@ const tdate=w=>w.length===1?fd(T(w[0])):`${fd(T(w[0]))} → ${fd(T(w[1]))}`;
 $('#tl-mut').textContent=`· T = ${fdy(E)}`;
 $('#etl').innerHTML=ST.map((s,i)=>`<li class="${s.ph} pick" tabindex="0" role="button" data-i="${i}" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[s.k]}</svg></span><div class="cd"><span class="ph">${s.ph==='pb'?'Before the event':s.ph==='pa'?'Pull attendance':'After the event'}</span><b>${esc(s.t)}</b><span class="tx">${esc(s.tx)}</span><span class="more">See campaigns</span></div><span class="dot"></span><time>${tlab(s.w)}<small>${tdate(s.w)}</small></time></li>`).join('');
 function show(i){const s=ST[i];document.querySelectorAll('#etl li').forEach((l,j)=>{l.classList.toggle('on',j===i);l.setAttribute('aria-pressed',j===i)});
- $('#stage').innerHTML=`<h4>${esc(s.t)}</h4><p class="sm">${tlab(s.w)} · ${tdate(s.w)}</p><div style="overflow-x:auto"><table><thead><tr><th>Campaign or initiative</th><th>Owner</th><th>With</th></tr></thead><tbody>${s.items.map(r=>`<tr><td>${esc(r[0])}</td><td class="own">${esc(r[1])}</td><td><span>${esc(r[2]||'—')}</span></td></tr>`).join('')}</tbody></table></div><p class="done"><b>Done when:</b> ${esc(s.done)}</p><a class="go" href="/planner?case=berlin#${s.pl}" target="_blank" rel="noopener">Open this step in the planner ↗</a>`}
+ $('#stage').innerHTML=`<h4>${esc(s.t)}</h4><p class="sm">${tlab(s.w)} · ${tdate(s.w)}</p><div style="overflow-x:auto"><table><thead><tr><th>Campaign or initiative</th><th>Owner</th><th>With</th></tr></thead><tbody>${s.items.map(r=>`<tr><td>${esc(r[0])}</td><td class="own">${esc(r[1])}</td><td><span>${esc(r[2]||'—')}</span></td></tr>`).join('')}</tbody></table></div>${s.page?`<div class="pg"><h5>The event page on Luma</h5><ul>${s.page.map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}</li>`).join('')}</ul></div>`:''}<p class="done"><b>Done when:</b> ${esc(s.done)}</p><a class="go" href="/planner?case=berlin#${s.pl}" target="_blank" rel="noopener">${s.page?'See the event page in the planner':'Open this step in the planner'} ↗</a>`}
 document.querySelectorAll('#etl li').forEach(l=>{const i=+l.dataset.i;l.addEventListener('click',()=>show(i));l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})});
 show(0);
 // target
-$('#tg-h').textContent=`Target · ${C.target} in the room`;
+$('#tg-h').textContent=`Target & audience · ${C.target} in the room`;
 $('#tg-intro').textContent=`~${paid} tickets, by source. Sponsor guests come on top.`;
 const SRC=[['Berlin communities and partners',25],['ABM and paid',25],['1:1 with leaders and Team Packs',15],['Europe alumni and database',15],['Newsletter and University',10],['Speakers and referrals',10]];
 $('#tg').innerHTML='<thead><tr><th>Source</th><th>Share</th><th>Tickets</th></tr></thead><tbody>'+SRC.map(s=>`<tr><td>${esc(s[0])}</td><td><span>${s[1]}%</span></td><td><span>~${Math.round(paid*s[1]/100)}</span></td></tr>`).join('')+'</tbody>';
 // gates (same curve as the planner)
 const s0=-147,K=2;const cs=w=>{const off=w*7;if(off<=s0)return 0;if(off>=0)return 1;return Math.pow((off-s0)/(-s0),K)};
-const G=[[-21,'Launch',null,'Pages, lists, tracking and first partners ready'],[-16,'Gate 1',cs(-16),'Below pace: move budget to the best campaign; release the reserve'],[-12,'Checkpoint',cs(-12),'Speakers and agenda out; nurturing live'],[-8,'Gate 2',cs(-8),'Below pace: teams push, leaders 1:1 sprint, one more meetup'],[-4,'Gate 3',cs(-4),'Below pace: value, partners and leaders. No broad discounts'],[-2,'Checkpoint',cs(-2),'Seats named; reconfirmation starts'],[0,'Event',1,'Attendance rate, ICP share and leaders measured']];
-$('#gates').innerHTML='<thead><tr><th>When</th><th>Milestone</th><th>Tickets sold</th><th>What we check</th></tr></thead><tbody>'+G.map(x=>`<tr><td>${x[0]===0?'T':'T'+x[0]+' wks'}<br><span>${fd(T(x[0]))}</span></td><td>${esc(x[1])}</td><td>${x[2]==null?'<span>—</span>':`${Math.round(paid*x[2])} <span>(${Math.round(x[2]*100)}%)</span>`}</td><td><span>${esc(x[3])}</span></td></tr>`).join('')+'</tbody>';
+const GA=[[-21,'Launch'],[-16,'Gate 1'],[-8,'Gate 2'],[-4,'Gate 3']];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#pc-date').value=ymd(today);
+function curve(off,k){if(off<=s0)return 0;if(off>=0)return 1;return Math.pow((off-s0)/(-s0),k)}
+function drawPace(){const k=(+$('#pc-k').value||20)/10;const sold=Math.max(0,+$('#pc-sold').value||0);const dv=$('#pc-date').value;const at=dv?new Date(dv+'T12:00:00'):today;const off=Math.round((at-E)/DAY);
+ const last4=Math.round((1-curve(-28,k))*100);$('#pc-kv').textContent=`~${last4}% sold in the last 4 weeks`;
+ const exp=Math.round(paid*curve(off,k));const left=Math.max(0,Math.ceil((E-at)/(7*DAY)));
+ let st,cl;if(off<s0){st='Pre-launch';cl='pre'}else if(off>0){st=sold>=paid?'Target reached':'Event passed';cl=sold>=paid?'ok':'bad'}else if(sold>=exp*1.1){st='Ahead';cl='ok'}else if(sold>=exp*0.9){st='On pace';cl='ok'}else{st='Behind';cl='bad'}
+ const S=$('#pc-status');S.textContent=st;S.className=cl;
+ $('#pc-line').textContent=off<s0?`Sales open on ${fd(T(-21))}. Change the date and tickets to test any week.`:`Expected by ${fd(at)}: ${exp} · sold: ${sold} · ${sold-exp>=0?'+':''}${sold-exp} vs the curve${left?` · ${Math.max(0,Math.ceil((paid-sold)/left))} a week needed from here`:''}`;
+ const W=640,H=250,L=44,Rr=16,Tt=16,Bb=34;const X=o=>L+(o-s0)/(-s0)*(W-L-Rr);const Y=v=>Tt+(1-v/paid)*(H-Tt-Bb);
+ let path='';for(let o=s0;o<=0;o+=3)path+=(o===s0?'M':'L')+X(o).toFixed(1)+','+Y(paid*curve(o,k)).toFixed(1);path+='L'+X(0)+','+Y(paid);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Expected ticket sales from launch to the event, and tickets sold at the chosen date">`;
+ [0,.25,.5,.75,1].forEach(f=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(paid*f)}" y2="${Y(paid*f)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(paid*f)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${Math.round(paid*f)}</text>`});
+ GA.forEach(gt=>{const o=gt[0]*7;g+=`<line x1="${X(o)}" x2="${X(o)}" y1="${Tt}" y2="${H-Bb}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${X(o)}" y="${H-18}" text-anchor="middle" font-size="10" fill="var(--mute)">${gt[1]}</text><text x="${X(o)}" y="${H-6}" text-anchor="middle" font-size="9" fill="var(--mute)">${fd(T(gt[0]))}</text>`;if(gt[0]>-21)g+=`<circle cx="${X(o)}" cy="${Y(paid*curve(o,k))}" r="3.5" fill="var(--mute)"><title>${gt[1]}: ${Math.round(paid*curve(o,k))} expected</title></circle><text x="${X(o)+6}" y="${Y(paid*curve(o,k))-6}" font-size="10" fill="var(--mute)">${Math.round(paid*curve(o,k))}</text>`});
+ g+=`<text x="${X(0)}" y="${H-18}" text-anchor="end" font-size="10" fill="var(--mute)">Event</text><text x="${X(0)}" y="${H-6}" text-anchor="end" font-size="9" fill="var(--mute)">${fd(E)}</text>`;
+ g+=`<path d="${path}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ if(off>=s0&&off<=0){const col=cl==='bad'?'#D92D20':'var(--accent)';g+=`<line x1="${X(off)}" x2="${X(off)}" y1="${Tt}" y2="${H-Bb}" stroke="${col}" stroke-dasharray="2 3"/><circle cx="${X(off)}" cy="${Y(Math.min(sold,paid))}" r="7" fill="${col}" stroke="var(--card)" stroke-width="2"><title>Sold: ${sold}</title></circle><text x="${X(off)+(off>-25?-10:10)}" y="${Y(Math.min(sold,paid))-10}" text-anchor="${off>-25?'end':'start'}" font-size="11" font-weight="600" fill="var(--ink)">${sold} sold</text>`}
+ g+='</svg>';$('#pc-chart').innerHTML=g}
+['#pc-sold','#pc-date','#pc-k'].forEach(id=>$(id).addEventListener('input',drawPace));drawPace();
+const GD=[[-16,'Gate 1','On pace: keep the plan. Below 90%: move budget to the best campaign and add a second meetup.'],[-8,'Gate 2','On pace: Team Pack push to engaged accounts. Below 90%: sponsors push their codes, 1:1 to every DACH leader on the list.'],[-4,'Gate 3','On pace: shift spend to attendance. Below 90%: the last-month tier, the reserve to retargeting, personal notes to leaders.']];
+$('#gates').innerHTML=GD.map(x=>`<div><span class="label">${x[1]} · ${fd(T(x[0]))}</span><b>${Math.round(paid*cs(x[0]))} tickets expected</b><span class="d">${esc(x[2])}</span></div>`).join('');
 const TI=[['Super early bird',149,-18],['Early bird',299,-12],['Regular',399,-4],['Last tier',499,0]];
 $('#tiers').innerHTML=TI.map(t=>`<span><b>${t[0]}</b> €${t[1]} · ${t[2]===0?'to the event':'until '+fd(T(t[2]))}</span>`).join('');
-// raci
-$('#raci').innerHTML='<thead><tr><th>Workstream</th><th>Owner</th><th>With</th><th>Output</th></tr></thead><tbody>'+[
- ['Plan and pacing',RC,'Everyone','The plan, Monday pacing, gate decisions'],
- ['Pages',RC,'Design, content, ops','Luma and website pages, codes per partner'],
- ['Audience and email',BU,RC,'Segments; Pre-register, Nurturing, Post-register'],
- ['Paid media',MA,RC+', design','Campaigns, cost per ticket, budget at the gates'],
- ['Community and 1:1',CA,RC,'Co-hosts, meetups, leader outreach, referrals'],
- ['Content and speakers','Content','Design','Speaker drops, videos, "who\'s in the room"'],
- ['Attendance',BU,EV,'Named seats, reconfirmation, calls, check-in'],
- ['Sponsors',PT,RC+', '+CA,'Sponsor codes and seats, co-promotion, meetings, the sponsor report'],
- ['Venue and on-site',EV,RC,'Venue, agenda, check-in, leaders\' dinner, Wall of Fame']].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span>${esc(r[2])}</span></td><td><span>${esc(r[3])}</span></td></tr>`).join('')+'</tbody>';
 // funnel (as generated by the planner)
 const F=[['Awareness','Reach and net-new accounts','#FBD3A4',100,['Newsletter','Partner co-marketing','Sponsor codes and guests','Pre-warm events','House of Kube at KubeCon EU','Social media','LinkedIn A · DACH leaders','E · Newsletters & communities','Thought leadership']],
  ['Acquisition','Net-new contacts in HubSpot','#F9BC72',90,['Database invites','Paid & sponsored media','1:1 with DACH leaders','LinkedIn B · Europe practitioners','LinkedIn C · Charm · S&P 500 leaders']],
@@ -814,9 +855,6 @@ const F=[['Awareness','Reach and net-new accounts','#FBD3A4',100,['Newsletter','
  ['Attendance',`~${C.target} ICP in the room`,'#F7931A',70,['Attendance: seats, reconfirmation, calls','Email: Post-register']],
  ['Advocacy & retention','Referrals and repeat attendees','#E07F0B',60,['Follow-up and referral','Growth loop: advocate & refer']]];
 $('#fun').innerHTML=F.map(f=>`<div class="fs2"><div class="fb2" style="width:${f[3]}%;background:${f[2]}"><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div><div class="chips2">${f[4].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`).join('');
-// budget (same as the planner's paid media)
-const B=[['A · DACH leaders','DACH accounts with AI platform teams, Director+',30],['B · Europe practitioners','Platform, SRE and ML engineers in Europe',25],['C · Charm · S&P 500 leaders','Director+ at S&P 500 companies in Europe',10],['D · Retargeting','Visitors and engaged non-buyers',10],['E · Newsletters & communities','Sponsored slots in European newsletters and events',15],['F · Reserve','Released at gate 1',10]];
-$('#bud').innerHTML='<thead><tr><th>Line</th><th>Audience</th><th>Share</th><th>Amount</th></tr></thead><tbody>'+B.map(b=>`<tr><td>${esc(b[0])}</td><td><span>${esc(b[1])}</span></td><td>${b[2]}%</td><td>${money(C.budget*b[2]/100)}</td></tr>`).join('')+`<tr><td>G · 1:1 leader messages</td><td><span>Top DACH accounts</span></td><td>—</td><td><span>Time, not spend</span></td></tr></tbody>`;
 })();
 </script>
 </body>

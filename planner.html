@@ -481,7 +481,8 @@ details.og>.chips{padding:0 .9rem .9rem}
 .mhl label{display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:.5rem;align-items:start;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:.86rem}
 .mhl label:has(input:checked){border-color:var(--accent);background:var(--soft)}
 .mhl input{accent-color:#7F51FF;margin-top:.15rem}.mhl b{font-weight:600;display:block}.mhl span{color:var(--mute)}
-table.pmt{width:100%;border-collapse:collapse;font-size:.88rem}
+table.berk{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-bottom:.5rem}@media (max-width:700px){.berk{grid-template-columns:1fr 1fr!important}}.bercalc{font-size:.88rem;color:var(--mute);margin:0 0 1.25rem}.tc .own{font-size:.82rem;font-weight:600;margin:.4rem 0 0}
+.pmt{width:100%;border-collapse:collapse;font-size:.88rem}
 table.pmt th{text-align:left;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:.5rem .6rem;border-bottom:1px solid var(--line)}
 table.pmt td{padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
 table.pmt td:first-child{font-weight:600;white-space:nowrap}table.pmt td.bd{font-weight:600;text-align:right;color:var(--accent)}
@@ -754,15 +755,15 @@ details.segd .hseg{margin-top:.6rem}
   <button role="tab" data-p="setup" aria-selected="true"><em>1</em>Event setup</button>
   <button role="tab" data-p="aud" aria-selected="false"><em>2</em>Audience</button>
   <button role="tab" data-p="page" aria-selected="false"><em>3</em>Event page</button>
-  <button role="tab" data-p="camp" aria-selected="false"><em>4</em>Campaigns</button>
-  <button role="tab" data-p="att" aria-selected="false"><em>5</em>Attendance</button>
-  <button role="tab" data-p="meas" aria-selected="false"><em>6</em>Measure</button>
-  <button role="tab" data-p="loop" aria-selected="false"><em>7</em>Growth loop</button>
+  <button role="tab" data-p="camp" aria-selected="false"><em>4</em>Campaigns &amp; attendance</button>
+  <button role="tab" data-p="meas" aria-selected="false"><em>5</em>Measure</button>
+  <button role="tab" data-p="loop" aria-selected="false"><em>6</em>Growth loop</button>
   <button role="tab" data-p="exp" class="expb" aria-selected="false">Campaign summary ↗</button>
 </div>
 
 <!-- 1 SETUP -->
 <section class="panel on" id="p-setup">
+  <div id="ber-brief" hidden></div>
   <div class="grid2">
     <div class="card">
       <h2>The brief <span class="fict" id="fict" hidden>Fictional figures</span></h2>
@@ -849,6 +850,11 @@ details.segd .hseg{margin-top:.6rem}
     <p class="sub">Who attends, who pays, and what makes each of them act.</p>
     <div class="q3" id="q3"></div>
     <div class="pbbar"><button class="btn ghost sm" id="b-addq" type="button">+ Add card</button></div>
+  </div>
+  <div class="card" id="ber-prof" hidden style="margin-top:1rem">
+    <h2>Audience · customer profiles</h2>
+    <p class="sub">The same four profiles as the Berlin plan.</p>
+    <div style="overflow-x:auto"><table class="pmt"><thead><tr><th>Persona</th><th>What they're after</th><th>Message</th><th>Best channels</th><th>HubSpot trigger</th></tr></thead><tbody><tr><td>Head of Platform / AI platform<br><span style="font-weight:400;color:var(--mute)">decision maker</span></td><td>Agent infrastructure that scales, governance, adoption</td><td>"Peers who already run agents in production"; leaders' dinner</td><td>1:1, sponsors, LinkedIn A</td><td>Platform or AI platform title, Director+, DACH; visits the agenda</td></tr><tr><td>VP Engineering / CTO<br><span style="font-weight:400;color:var(--mute)">budget owner</span></td><td>Cost, productivity, where AI investment pays back</td><td>"Where AI platform budgets pay back"</td><td>Leaders' dinner, LinkedIn C, sponsor invites</td><td>VP or C-level in a DACH ICP or S&amp;P 500 account</td></tr><tr><td>ML / infrastructure engineer<br><span style="font-weight:400;color:var(--mute)">champion · AgenticCon</span></td><td>Serving, context, evals, token cost</td><td>Agenda by role; "bring your team"</td><td>Agentic Engineering Berlin, Berlin MLOps, newsletter, LinkedIn B</td><td>AI interest, ML or infra title, community code</td></tr><tr><td>Senior platform engineer / SRE<br><span style="font-weight:400;color:var(--mute)">champion</span></td><td>Practical patterns, golden paths for AI, the team going</td><td>"Convince your manager" kit, Team Pack</td><td>Platform Engineers Berlin, Cloud Native Berlin, newsletter</td><td>Europe alumni; engaged with the newsletter</td></tr></tbody></table></div>
   </div>
   <details class="more" id="res-d" open><summary id="res-s">Communities, hubs, hosts and partners</summary><div class="inner">
     <p class="sub" id="res-sub"></p>
@@ -973,12 +979,8 @@ Prioritise companies with visible signs of a relevant team: platform engineering
       </div>
     </div></div>
   </section>
-  <div class="nextp"><button class="btn" data-go="att">Next: attendance →</button></div>
-</section>
-
-<!-- 4 ATTENDANCE -->
-<section class="panel" id="p-att">
-  <div class="sech"><h2>From <span data-lbl="lo">paid</span> to in the room</h2><p class="sub">A paid seat isn't an attendee yet. Enter what you know; each gap has a next action.</p></div>
+  <div id="att-blk" style="margin-top:2.5rem;scroll-margin-top:6rem">
+  <div class="sech"><h2>Attendance · from <span data-lbl="lo">paid</span> to in the room</h2><p class="sub">A paid seat isn't an attendee yet. Enter what you know; each gap has a next action.</p></div>
   <div class="funnel">
     <div class="st"><span data-lbl="reg">Paid</span><b id="fu-paid">0</b><small>From the brief</small></div>
     <div class="st"><span>Assigned</span><b id="fu-as">–</b><label class="hint" for="f-as">Seats with a named attendee</label><input type="number" id="f-as" data-k="assigned" min="0"></div>
@@ -992,9 +994,11 @@ Prioritise companies with visible signs of a relevant team: platform engineering
     <label class="chk"><input type="checkbox" id="f-ride" data-k="ride"> Transport is an identified barrier for this event</label>
   </div>
   <details class="more"><summary>Message examples</summary><div class="inner" id="attl"></div></details>
+  </div>
   <div class="nextp"><button class="btn" data-go="meas">Next: measure →</button></div>
 </section>
 
+<!-- 4 ATTENDANCE -->
 <!-- 5 MEASURE -->
 <section class="panel" id="p-meas">
   <div class="sech"><h2>Measure: are we on pace?</h2><p class="sub"><span data-lbl="U">Paid tickets</span> against the expected curve, checked every week. Replace the assumed curve with a past edition's when you have it.</p></div>
@@ -1097,6 +1101,7 @@ Prioritise companies with visible signs of a relevant team: platform engineering
   <div id="sm-body">
   <div class="sech"><h2 id="sm-h">Campaign summary</h2><p class="sub" id="sm-sub"></p></div>
   <div class="smh" id="sm-tags"></div>
+  <div id="sm-ber" hidden></div>
   <div class="kpis" id="sm-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
   <div class="card" style="margin-bottom:1rem"><h3>Audience</h3><div id="sm-aud"></div></div>
   <div class="card" style="margin-bottom:1rem"><h3>Campaign funnel</h3><p class="note" style="margin:0 0 .7rem">Where each selected campaign works, from first touch to the next event.</p><div class="fun" id="sm-fun"></div></div>
@@ -1115,7 +1120,7 @@ Prioritise companies with visible signs of a relevant team: platform engineering
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[].slice.call(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='egp-draft-v18';
+const KEY='egp-draft-v19';
 const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmt=d=>d.getDate()+' '+MS[d.getMonth()];
 const fmtW=d=>WD[d.getDay()]+' '+fmt(d);
@@ -1209,6 +1214,7 @@ const MIX={
  first:[['Partners & communities',25],['Personal outreach & ABM',20],['Newsletter & owned channels',15],['Database & regional alumni',15],['Sponsor invite codes',10],['Speakers, referrals & Team Packs',15]],
  est:[['Returning buyers & database',25],['Team upgrades at represented companies',20],['ABM & paid',20],['Newsletter & owned channels',10],['Sponsor invite codes',10],['Speakers & referrals',15]],
  pilot:[['Partner distribution',55],['Personal outreach',25],['Newsletter & owned channels',10],['Database',10]]};
+const isBer=()=>{try{return st.etype==='ag'&&/^berlin$/i.test(String(st.city||'').trim())}catch(e){return false}};
 const PERS=[
  {id:'lead',name:'Head of Platform / DevEx',role:'often approves the purchase',titles:['Head of Platform Engineering','Director of Platform Engineering','Head of Developer Experience','Head of Infrastructure','Engineering Manager, Platform']},
  {id:'cxo',name:'VP Engineering / CTO',role:'budget owner',titles:['VP Engineering','VP Infrastructure','CTO','Chief Architect']},
@@ -1355,7 +1361,10 @@ function renderSrc(){const m=maths();const {alloc}=allocate(m.need,st.mix);const
  $('#src').innerHTML=`<tr><th>Source</th><th style="text-align:right">Share</th><th style="text-align:right" data-lbl="U">${LBL().U}</th><th style="text-align:right">Budget</th><th></th></tr>`+st.mix.map((r,i)=>`<tr><td><input type="text" data-mix="${i}" data-f="0" value="${esc(r[0])}" aria-label="Source name"><div class="bar"><i style="width:${Math.min(100,num(r[1],0)*100/mx)}%"></i></div></td><td class="pct"><div class="unit"><input type="number" data-mix="${i}" data-f="1" value="${esc(r[1])}" min="0" max="100" aria-label="Share of ${esc(r[0])}"><span>%</span></div></td><td class="n" data-alloc="${i}">${alloc[i]}</td><td class="bud"><div class="unit"><span>${esc(st.cur||"€")}</span><input type="number" min="0" step="100" data-mix="${i}" data-f="2" value="${isMan(r)?esc(r[2]):''}" aria-label="Budget for ${esc(r[0])}"></div></td><td><button class="rmb" type="button" data-rms="${i}" aria-label="Remove ${esc(r[0])}">×</button></td></tr>`).join('')+`<tr class="tot"><td>Total</td><td></td><td class="n" id="src-tot">${alloc.reduce((a,b)=>a+b,0)}</td><td class="bud" id="bud-tot"></td><td></td></tr>`;updSrcNums()}
 function updSrcNums(){const m=maths();const {alloc}=allocate(m.need,st.mix);alloc.forEach((a,i)=>{const c=$(`[data-alloc="${i}"]`);if(c)c.textContent=a});const t=$('#src-tot');if(t)t.textContent=alloc.reduce((a,b)=>a+b,0);const sb=srcBudget(),bs=budSum();sb.forEach((v,i)=>{const c=$(`#src input[data-f="2"][data-mix="${i}"]`);if(c)c.placeholder=Math.round(v).toLocaleString('en-GB')});$$('#src td.bud .unit span').forEach(x=>x.textContent=st.cur||'€');const bt=$('#bud-tot');if(bt){bt.textContent=bs.tot||bs.man?money(bs.tot):'–';bt.classList.toggle('budwarn',bs.over>0)}const mx=Math.max(...st.mix.map(x=>num(x[1],0)),1);$$('#src .bar i').forEach((b,i)=>b.style.width=Math.min(100,num(st.mix[i][1],0)*100/mx)+'%');mixHint()}
 function mixHint(){const s=st.mix.reduce((a,r)=>a+Math.max(0,num(r[1],0)),0);const bs=budSum();$('#mixsum').innerHTML=(s===100?'Shares add up to 100%.':`Shares add up to ${s}%; tickets are scaled to 100%.`)+' '+(bs.over>0?`<span class="budwarn">Source budgets are ${money(bs.over)} over the total.</span>`:(num(st.budget,0)>0||bs.man?'Budget follows the shares; type an amount to set it by hand.':''))}
-function renderSetup(){const m=maths(),d=eventDate();relabel();const fr=st.tix==='free';$('#conv-w').hidden=!fr;$('#k-cvw').hidden=!fr;$('#kpi2').style.gridTemplateColumns=fr?'repeat(3,minmax(0,1fr))':'1fr 1fr';$('#k-cv').textContent=Math.round(m.atIn*Math.min(100,Math.max(0,num(st.conv,10)))/100);$('#ag-note').hidden=st.etype!=='ag';$('#price-w').hidden=fr;$('#cac-w').hidden=fr;
+function berBrief(){const on=isBer();['#ber-brief','#sm-ber'].forEach(id=>{const e=$(id);if(!e)return;e.hidden=!on;if(!on){e.innerHTML='';return}
+ const psu=num(st.psu,85),comp=num(st.comp,80),csu=num(st.csu,90),tg=Math.round(num(st.target,600)*psu/100/50)*50||500,ex=Math.ceil(tg/(psu/100)),paid=num(st.target,600),B=num(st.budget,50000);
+ e.innerHTML=`<div class="kpis berk"><div class="kpi"><b>${tg}</b><span>ICP attendees in the room</span></div><div class="kpi hl"><b>~${paid}</b><span>ticket sales, at ${psu}% show-up</span></div><div class="kpi"><b>+${comp}</b><span>sponsor seats, on top (~${Math.round(comp*csu/100)} attend)</span></div><div class="kpi"><b>${money(B)}</b><span>ad budget</span></div></div><p class="bercalc">${tg} ÷ ${psu}% = ${ex} tickets, rounded to <b>~${paid}</b>. At least <b>${num(st.leadT,200)} Director+</b> in the room. If paid media drove every ticket, that's ${money(B/paid)} each: the ceiling we judge campaigns against.</p>`})}
+function renderSetup(){berBrief();const m=maths(),d=eventDate();relabel();const fr=st.tix==='free';$('#conv-w').hidden=!fr;$('#k-cvw').hidden=!fr;$('#kpi2').style.gridTemplateColumns=fr?'repeat(3,minmax(0,1fr))':'1fr 1fr';$('#k-cv').textContent=Math.round(m.atIn*Math.min(100,Math.max(0,num(st.conv,10)))/100);$('#ag-note').hidden=st.etype!=='ag';$('#price-w').hidden=fr;$('#cac-w').hidden=fr;
  $('#k-need').textContent=m.need;$('#k-req').textContent=m.req;$('#k-now').textContent=Math.round(m.nowIn);$('#k-at').textContent=Math.round(m.atIn);
  $('#k-wk').textContent=d?Math.max(0,Math.ceil((d-TODAY)/(7*864e5))):'–';updSrcNums();
  const pct=x=>Math.round(x*100)+'%';let c;
@@ -1386,7 +1395,7 @@ $('#tl').addEventListener('drop',e=>{e.preventDefault();const li=e.target.closes
 /* ---------------- audience ---------------- */
 function resKey(c0){const c=String(c0==null?st.city:c0).trim().toLowerCase().replace(/\./g,'');const al={nyc:'new york','new york city':'new york',ny:'new york',sf:'san francisco','bay area':'san francisco',ldn:'london'};const cc=al[c]||c;return Object.keys(RES).find(k=>RES[k].city.toLowerCase()===cc)||null}
 function renderQ(){$('#q3').innerHTML=st.qCards.map((q,i)=>`<div class="qc"><textarea class="qt" rows="1" data-q="${i}" data-qf="t" aria-label="Card ${i+1} question">${esc(q.t)}</textarea>${i>2?`<button class="rmb" type="button" data-rmq="${i}" aria-label="Remove card">×</button>`:''}<textarea data-q="${i}" data-qf="v" placeholder="${esc(q.p||'')}" aria-label="${esc(q.t)}">${esc(q.v)}</textarea></div>`).join('');requestAnimationFrame(()=>$$('#q3 textarea').forEach(grow))}
-function renderAud(){renderCityAud();const k=resKey(),city=st.city.trim();
+function renderAud(){renderCityAud();{const bp=$('#ber-prof');if(bp)bp.hidden=!isBer()}const k=resKey(),city=st.city.trim();
  const q=s=>encodeURIComponent(`"platform engineering" ${s} ${city}`.trim());
  $('#res-s').textContent=city?`Communities, hubs, hosts and partners in ${city}`:'Communities, hubs, hosts and partners';
  $('#qs').innerHTML=city?`<span class="qsl">Search live:</span>`+[['Luma events',`https://www.google.com/search?q=site:luma.com+${q('')}`],['Meetup groups',`https://www.google.com/search?q=site:meetup.com+${q('')}`],['CNCF chapters',`https://www.google.com/search?q=site:community.cncf.io+${q('OR kubernetes')}`],['LinkedIn events',`https://www.linkedin.com/search/results/events/?keywords=${encodeURIComponent('platform engineering '+city)}`]].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join(''):'<span class="qsl">Add a city in step 1 to search.</span>';
@@ -1423,8 +1432,9 @@ const TAIL0=()=>[
  ['','FOMO that\'s true',['"Who\'s in the room": real counts of companies and roles','"[n] people from your company are going" to colleagues of buyers','Limited formats only when capacity is real'],'Only real numbers, and names shared with permission.','Purchases and reconfirmations after each send'],
  ['','Team logistics',['Calendar holds for the whole team, sent to each attendee','Group check-in and seats together','A one-page agenda per role for the team lead'],'Removes the "I forgot" and "my team isn\'t going" no-shows.','Group check-in rate'],
  ['','Leaders: personal touch',['Personal invite or note from a speaker','Reserved seating and an introduction on the day','A reminder from the account owner the day before'],'For decision makers, being in the room is what sponsors pay for.','Decision makers checked in']].map(t=>({id:uid(),ico:t[0],n:t[1],acts:t[2],rule:t[3],kpi:t[4],img:t[5]||''}));
+function BERTAIL(){const T=TAIL0();const O={'Get them there':'Events team, with Buse','Personal confirmation calls':'Karolina, with Ricardo Castro','Team logistics':'Buse, with the events team'};const first=['Get them there','Personal confirmation calls','Team logistics'].map(n=>T.find(t=>t.n===n));first.forEach(t=>t.own=O[t.n]);first[1].acts[0]='T-2 / T-1 calls, group bookings and leaders first';first[0].acts[0]='Ride credit or a shuttle from hotels and stations to the venue';return[...first,...T.filter(t=>!first.includes(t))]}
 function renderTail(){if(!st.tail)st.tail=TAIL0();const T=st.tail;T.forEach(t=>t.ico='');
- $('#c-tail').innerHTML=`<div class="intro2"><b>Tailored initiatives · push attendance.</b> Everything that removes a reason not to show up. Pick what fits this event and add it to the playbook.</div><div class="tail">`+T.map(t=>`<div class="tc${t.img==='wall'?' wide':''}"><h3>${esc(t.n)}</h3>${t.img==='wall'?`<div class="wgrid"><figure class="tim"><img src="${WALL_IMG}" alt="Concept mockup: a PlatformCon Wall of Fame, a branded whiteboard wall asking 'What did your platform team ship?' with three columns" loading="lazy"><figcaption>Concept mockup for PlatformCon, based on what I did at Rootstock's booth: the Confession Wall. <button class="linkbtn" type="button" data-orig="1">See original ↗</button></figcaption></figure><div>`:''}<ul>${t.acts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t.rule?`<p class="rule">${esc(t.rule)}</p>`:''}${t.img==='wall'?'</div></div>':''}<div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Push attendance',c:t.n,a:'Paid seats and named attendees',o:t.acts.join('; '),w:'Events team',d:'T-7 → T',m:t.kpi||'Check-in rate',x:'If check-ins still lag, start earlier and prioritise group bookings.'})}">+ Add to playbook</button>${t.custom?`<button class="linkbtn" type="button" data-rmtail="${t.id}">Delete</button>`:''}</div></div>`).join('')+`</div>
+ $('#c-tail').innerHTML=`<div class="intro2"><b>Tailored initiatives · push attendance.</b> Everything that removes a reason not to show up. Pick what fits this event and add it to the playbook.</div><div class="tail">`+T.map(t=>`<div class="tc${t.img==='wall'?' wide':''}"><h3>${esc(t.n)}</h3>${t.img==='wall'?`<div class="wgrid"><figure class="tim"><img src="${WALL_IMG}" alt="Concept mockup: a PlatformCon Wall of Fame, a branded whiteboard wall asking 'What did your platform team ship?' with three columns" loading="lazy"><figcaption>Concept mockup for PlatformCon, based on what I did at Rootstock's booth: the Confession Wall. <button class="linkbtn" type="button" data-orig="1">See original ↗</button></figcaption></figure><div>`:''}<ul>${t.acts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t.rule?`<p class="rule">${esc(t.rule)}</p>`:''}${t.img==='wall'?'</div></div>':''}${t.own?`<p class="own">Owner: ${esc(t.own)}</p>`:''}<div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Push attendance',c:t.n,a:'Paid seats and named attendees',o:t.acts.join('; '),w:t.own||'Events team',d:'T-7 → T',m:t.kpi||'Check-in rate',x:'If check-ins still lag, start earlier and prioritise group bookings.'})}">+ Add to playbook</button>${t.custom?`<button class="linkbtn" type="button" data-rmtail="${t.id}">Delete</button>`:''}</div></div>`).join('')+`</div>
  <details class="adv" style="margin-top:1rem"><summary>New tailored initiative</summary><div class="tform"><input type="text" id="ni-n" placeholder="Name, e.g. Childcare on site" aria-label="Initiative name"><input type="text" id="ni-a" placeholder="Actions, separated by ;" aria-label="Actions"><input type="text" id="ni-k" placeholder="KPI" aria-label="KPI"><input type="text" id="ni-r" placeholder="When to use it (optional)" aria-label="When to use it" class="w2"><button class="btn sm" id="b-ni" type="button" style="background:#D92D20;border-color:#D92D20">Add initiative</button></div></details>`}
 
 /* ---------------- growth tests ---------------- */
@@ -1617,7 +1627,7 @@ function renderRetro(){const R0=retro(),tgt=Math.round(maths().psu*100),prev=num
  $('#r-res').innerHTML=`<div class="kpi"><b>${R0.att!=null?R0.att+'%':'–'}</b><span>attendance rate · target ${tgt}%</span></div><div class="kpi"><b>${R0.att!=null&&isFinite(prev)?(R0.att-prev>=0?'+':'')+(R0.att-prev)+' pts':'–'}</b><span>vs last edition${isFinite(prev)?' ('+prev+'%)':''}</span></div><div class="kpi"><b>${R0.leaders!=null?R0.leaders:'–'}</b><span>leaders present${isFinite(lt)?' · target '+lt:''}</span></div>`;
  $('#b-mem').textContent=`Save learnings for ${st.city.trim()||'this city'}`}
 
-function msgRows(){const c=ctx();const ev=(ETN[st.etype]||'PlatformCon');return[['1 · Launch',`"${ev} comes to ${c.city}"`,'Leaders and practitioners in the region','Early access for alumni'],['2 · Speakers','"Who\'s on stage"','Speaker ads','A speaker a week'],['3 · The problem','"Your problem is on the agenda"','Agenda by persona','Nurturing starts'],['4 · Teams','"Bring the team"','Team Pack','"Convince your manager" kit'],['5 · Social proof','"Who\'s in the room"','Retargeting','New names before the tier change'],['6 · Last call','Last seats; a personal note to leaders','Engaged non-buyers only','Last call, then reconfirmation']]}
+function msgRows(){const c=ctx();const ev=(ETN[st.etype]||'PlatformCon');return[['1 · Launch',`"${ev} comes to ${c.city}"`,isBer()?'DACH leaders, Europe practitioners':'Leaders and practitioners in the region',isBer()?'Early access for Europe alumni':'Early access for alumni'],['2 · Speakers','"Who\'s on stage"','Speaker ads','A speaker a week'],['3 · The problem','"Your problem is on the agenda"','Agenda by persona','Nurturing starts'],['4 · Teams','"Bring the team"','Team Pack','"Convince your manager" kit'],['5 · Social proof','"Who\'s in the room"','Retargeting','New names before the tier change'],['6 · Last call','Last seats; a personal note to leaders','Engaged non-buyers only','Last call, then reconfirmation']]}
 function renderMsgM(){$('#c-msgm').innerHTML=`<div class="intro3"><b>The message, month by month.</b> Paid and email say the same thing, in the same weeks. Every CTA goes to the event page.</div><div style="overflow-x:auto"><table class="pmt"><thead><tr><th>Month</th><th>Hook</th><th>Paid</th><th>Email</th></tr></thead><tbody>${msgRows().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`}
 function renderCamp(){renderMsgM();renderLG();renderReuse();renderTail();renderTests();renderWF();renderAdsSoc();renderThought()}
 
@@ -1702,7 +1712,7 @@ function renderSummary(){const m=maths(),d=eventDate(),c=ctx(),w=LBL(),b=budg(),
  $('#sm-sub').textContent=`${c.city} · ${d?fmtW(d)+' '+d.getFullYear():'date to be set'}`;
  $('#sm-tags').innerHTML=[ETN[st.etype]||'',({first:'First edition',est:'Established market',pilot:'Pilot'})[st.mtype],st.tix==='free'?'Free registration':'Paid tickets'].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
  const wk=d?Math.max(0,Math.ceil((d-TODAY)/(7*864e5))):'–';
- const pv0=num(st.prevAtt,NaN),lt0=num(st.leadT,NaN);$('#sm-kpis').innerHTML=[[m.target||'–',st.ttype==='room'?'people in the room':w.u+' target'],[m.need,w.u+' still needed'],[wk,'weeks to go'],[b.B?money(b.B):'–',b.B&&b.per!=null?`budget · ${money(b.per)} per ${w.one}`:'budget'],[Math.round(m.psu*100)+'%','attendance rate target'+(isFinite(pv0)?` · last edition ${pv0}%`:'')],[isFinite(lt0)?lt0:'–','leaders in the room (Director+)']].map((k,i)=>`<div class="kpi${i===1?' hl':''}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+ const pv0=num(st.prevAtt,NaN),lt0=num(st.leadT,NaN);berBrief();$('#sm-kpis').innerHTML=[[m.target||'–',isBer()?'ticket sales target':st.ttype==='room'?'people in the room':w.u+' target'],[m.need,w.u+' still needed'],[wk,'weeks to go'],[b.B?money(b.B):'–',b.B&&b.per!=null?`budget · ${money(b.per)} per ${w.one}`:'budget'],[Math.round(m.psu*100)+'%','attendance rate target'+(isFinite(pv0)?` · last edition ${pv0}%`:'')],[isFinite(lt0)?lt0:'–','leaders in the room (Director+)']].map((k,i)=>`<div class="kpi${i===1?' hl':''}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
  {const q=st.qCards.slice(0,3);const pers=st.persList.filter(x=>st.pers.includes(x.id)).map(x=>x.name);const H=hsParse(st.hsUrl);const S=citySeg();const orgs=st.orgs||[];
  $('#sm-aud').innerHTML=`<div class="sma">${q.map(c=>`<div><b>${esc(c.t)}</b><p>${esc(c.v||'—')}</p></div>`).join('')}</div><div class="smchips"><em>Segment</em><span>${H&&H.ok?`<a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(S.name)} ↗</a>`:esc(S.name)+' (proposed)'}</span></div>${pers.length?`<div class="smchips"><em>Personas</em>${pers.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${st.titles.length?`<div class="smchips"><em>Job titles</em>${st.titles.slice(0,10).map(x=>`<span>${esc(x)}</span>`).join('')}${st.titles.length>10?`<span>+${st.titles.length-10} more</span>`:''}</div>`:''}${orgs.length?`<div class="smchips"><em>Partners & communities</em>${orgs.slice(0,8).map(x=>`<span>${esc(x)}</span>`).join('')}${orgs.length>8?`<span>+${orgs.length-8} more</span>`:''}</div>`:''}`}
  renderFunnel();
@@ -1811,7 +1821,7 @@ function berlinExtra(){const x=wizExtra('ag','Berlin','first',{});
  Object.assign(x,{event:'AgenticCon Berlin',date:'2027-06-04',ttype:'paid',target:600,sold:0,comp:80,csu:90,psu:85,budget:50000,cur:'€',price:299,cacPct:30,leadT:200,tix:'paid',curve:20,launchOff:-147,
   whyCity:'First AgenticCon in Berlin, with no local database. Goal: 500 ICP attendees in the room (about 600 ticket sales at 85% show-up); 80 sponsor seats come on top.',
   mix:[['Berlin communities and partners',25,'0'],['ABM and paid',25,'50000'],['1:1 with leaders and Team Packs',15,'0'],['Europe alumni and database',15,'0'],['Newsletter and University',10,'0'],['Speakers and referrals',10,'0']],
-  rows:(()=>{const r=BERROWS();r.splice(3,0,BERSP());return r})(),must:[true,true,true,true,true,true,false,true],tl:BERTL(),owners:BEROWN(),pers:['lead','ai','cxo','prac'],titles:[...PERS[0].titles,...PERS[2].titles,...PERS[1].titles.slice(0,3),...PERS[3].titles.slice(0,4)],
+  rows:(()=>{const r=BERROWS();r.splice(3,0,BERSP());return r})(),must:[true,true,true,true,true,true,false,true],tl:BERTL(),owners:BEROWN(),tail:BERTAIL(),persList:(()=>{const L=clone(PERS);const N={lead:['Head of Platform / AI platform','decision maker'],cxo:['VP Engineering / CTO','budget owner'],ai:['ML / infrastructure engineer','champion · AgenticCon'],prac:['Senior platform engineer / SRE','champion']};L.forEach(p=>{if(N[p.id]){p.name=N[p.id][0];p.role=N[p.id][1]}});return L})(),pers:['lead','ai','cxo','prac'],titles:[...PERS[0].titles,...PERS[2].titles,...PERS[1].titles.slice(0,3),...PERS[3].titles.slice(0,4)],
   qCards:[{t:'Who attends?',v:'Platform, AI platform, ML and infrastructure engineers, SREs and DevEx leads, plus their leaders, from DACH and the rest of Europe.',p:'Roles, seniority, companies'},
    {t:'Who approves the purchase?',v:'Heads of Platform and AI platform, Directors of Engineering and DevEx, VPs and CTOs who own platform or agent infrastructure.',p:'Who signs off the ticket or the Team Pack'},
    {t:'What gives each of them a reason to act?',v:'Attendee: agents in production, from speakers they already follow, with peers who have done it.\nApprover: the whole team learns in one day, a clear cost per head with a Team Pack, and a seat at the leaders\' dinner.',p:'Attendee: … / Approver: …'}]});
@@ -1915,7 +1925,7 @@ let smT=[];function sumLoad(){smT.forEach(clearTimeout);smT=[];const L=$('#sm-lo
  li.forEach(x=>x.classList.remove('on'));B.classList.remove('in');B.hidden=true;L.hidden=false;
  li.forEach((x,n)=>smT.push(setTimeout(()=>x.classList.add('on'),step*(n+1))));
  smT.push(setTimeout(()=>{L.hidden=true;B.hidden=false;B.classList.add('in')},step*(li.length+1)+150))}
-function go(p,top){$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp'){renderExp();sumLoad()}if(p==='page')renderPage();if(p==='meas')renderMeasure();requestAnimationFrame(()=>{growAll();$$('#pb tbody tr').forEach(eqRow)});window.scrollTo({top:top?0:$('.steps').offsetTop-4,behavior:'smooth'})}
+function go(p,top){if(p==='att'){go('camp',top);setTimeout(()=>{const e=$('#att-blk');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},450);return}$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp'){renderExp();sumLoad()}if(p==='page')renderPage();if(p==='meas')renderMeasure();requestAnimationFrame(()=>{growAll();$$('#pb tbody tr').forEach(eqRow)});window.scrollTo({top:top?0:$('.steps').offsetTop-4,behavior:'smooth'})}
 $$('.steps button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,true));
 $$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tail','tests','lg','msgm','wf','ads','thl','hunter'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c)});
