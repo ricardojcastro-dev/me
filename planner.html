@@ -700,7 +700,7 @@ details.segd .hseg{margin-top:.6rem}
 
 <div class="entry" role="group" aria-label="Start">
   <button class="btn" id="b-blank" type="button" aria-expanded="false" aria-controls="wiz">Start from scratch</button>
-  <button class="btn ghost" id="b-opps" type="button" aria-expanded="false" aria-controls="opps">Find opportunities</button>
+  <button class="btn ghost" id="b-opps" type="button" aria-expanded="false" aria-controls="opps" hidden>Find opportunities</button>
   <div class="saved"><span id="savedl">Not saved yet</span><button class="linkbtn" id="b-reset" type="button">Reset draft</button></div>
 </div>
 <div class="confirm" id="confirm" role="alertdialog" aria-live="polite" aria-labelledby="confirm-t">
@@ -722,11 +722,9 @@ details.segd .hseg{margin-top:.6rem}
   <div class="wz2" id="wz2" hidden>
     <div class="chips" role="group" aria-label="City">
       <button class="chip" type="button" data-wc="London" aria-pressed="false">London</button>
-      <button class="chip" type="button" data-wc="New York" aria-pressed="false">New York</button>
-      <button class="chip" type="button" data-wc="San Francisco" aria-pressed="false">San Francisco</button>
-      <button class="chip" type="button" data-wc="Singapore" aria-pressed="false">Singapore</button>
-      <input type="text" id="wz-city" placeholder="Or type any city" aria-label="Another city">
-      <button class="linkbtn" id="wz-opps" type="button">Not sure? Find opportunities</button>
+      <button class="chip" type="button" data-wc="Berlin" aria-pressed="false">Berlin</button>
+      <input type="text" id="wz-city" placeholder="Or type any city" aria-label="Another city" hidden>
+      <button class="linkbtn" id="wz-opps" type="button" hidden>Not sure? Find opportunities</button>
     </div>
     <div class="wzrow">
       <div><label class="f" for="wz-m">Market</label><select id="wz-m"><option value="first">First edition in this city</option><option value="est">Established market</option><option value="pilot">Pilot · small partner-led test</option></select></div>
@@ -917,6 +915,7 @@ details.segd .hseg{margin-top:.6rem}
     <div class="tabs" role="tablist" id="ctabs">
       <button data-c="tests" aria-selected="true">Growth tests</button>
       <button data-c="lg" aria-selected="false">Lead generation</button>
+      <button data-c="msgm" aria-selected="false">Message by month</button>
       <button data-c="wf" aria-selected="false">Email workflows</button>
       <button data-c="ads" aria-selected="false">Paid media</button>
       <button data-c="thl" aria-selected="false">Thought leadership</button>
@@ -928,6 +927,7 @@ details.segd .hseg{margin-top:.6rem}
     <div id="c-wf" hidden></div>
     <div id="c-ads" hidden></div>
     <div id="c-lg" hidden></div>
+    <div id="c-msgm" hidden></div>
     <div id="c-thl" hidden></div>
     <div id="c-hunter" hidden><div id="hunter">
       <div class="hprompt asset" data-copy="Find potential attendees and team-ticket buyers for PlatformCon, a paid in-person event about platform engineering, developer experience, and cloud infrastructure. We are also considering a smaller free technical meetup in Singapore to test local demand.
@@ -1048,42 +1048,42 @@ Prioritise companies with visible signs of a relevant team: platform engineering
         <span class="fwl">Stage 1</span><h3>Attract</h3>
         <ul><li><b>New to PlatformCon ABM</b> <span>companies that match the profile but aren't in HubSpot yet</span></li><li><b>Sponsors' target accounts</b> <span>decision makers invited 1:1</span></li><li><b>Charm campaign</b> <span>leaders at companies sponsoring KubeCon and major AI and crypto events</span></li><li><b>Co-marketing</b> <span>partners and communities in each city</span></li><li><b>Database invites</b> <span>by role, seniority and city</span></li><li><b>Paid and sponsored media</b> <span>LinkedIn, banners and newsletter sponsorships</span></li></ul>
         <p class="fwk res"><b>What happens:</b> New qualified contacts and accounts enter HubSpot.</p>
-        <div class="who"><span class="me">Me: owner</span><span>Performance</span><span>Lifecycle</span><span>Partners</span></div>
+        <div class="who"><span class="me">Ricardo Castro: owner</span><span>Performance</span><span>Lifecycle</span><span>Partners</span></div>
         <p class="fwk"><b>Measure:</b> net-new accounts · decision makers by source</p>
       </div>
       <div data-stage="2">
         <span class="fwl">Stage 2</span><h3>Register</h3>
         <ul><li><b>Luma page</b> <span>design, content and qualifying questions</span></li><li><b>"Convince your manager"</b> <span>20% team offer by email, with a note for the manager</span></li><li><b>Alumni ticket</b> <span>early access for past attendees</span></li><li><b>Weekly drops</b> <span>speakers and agenda</span></li></ul>
         <p class="fwk res"><b>What happens:</b> Teams register together, and we capture the budget holder.</p>
-        <div class="who"><span class="me">Me: owner</span><span>Design</span><span>Content</span></div>
+        <div class="who"><span class="me">Ricardo Castro: owner</span><span>Design</span><span>Content</span></div>
         <p class="fwk"><b>Measure:</b> page conversion · seats per order · qualified share</p>
       </div>
       <div data-stage="3">
         <span class="fwl">Stage 3</span><h3>Attend</h3>
         <ul><li><b>Leaders track and VIP dinners</b> <span>a reason for decision makers to come</span></li><li><b>Reconfirm or release</b> <span>48h before, plus reminders, calendar holds and a waitlist</span></li><li><b>Check-in synced to HubSpot</b> <span>for every attendee</span></li></ul>
         <p class="fwk res"><b>What happens:</b> Decision makers in the room, and reliable attendance data.</p>
-        <div class="who"><span class="me">Me: owner</span><span>Lifecycle</span><span>Events team</span></div>
+        <div class="who"><span class="me">Ricardo Castro: owner</span><span>Lifecycle</span><span>Events team</span></div>
         <p class="fwk"><b>Measure:</b> attendance rate · decision makers present</p>
       </div>
       <div data-stage="4">
         <span class="fwl">Stage 4</span><h3>Engage</h3>
         <ul><li><b>Follow-ups</b> <span>one track for attendees, another for no-shows</span></li><li><b>Success stories</b> <span>use cases from attendees and speakers</span></li><li><b>City rhythm</b> <span>Luma city calendars, meetups and newsletter blocks</span></li><li><b>Audience profile</b> <span>handed to sponsorship</span></li></ul>
         <p class="fwk res"><b>What happens:</b> The audience stays warm, and its stories feed the next Attract.</p>
-        <div class="who"><span class="me">Me: owner</span><span>Lifecycle</span><span>Content</span><span>Sponsorship</span></div>
+        <div class="who"><span class="me">Ricardo Castro: owner</span><span>Lifecycle</span><span>Content</span><span>Sponsorship</span></div>
         <p class="fwk"><b>Measure:</b> engaged share of each city's audience</p>
       </div>
       <div data-stage="5">
         <span class="fwl">Stage 5</span><h3>Advocate</h3>
         <ul><li><b>Speaker kit</b> <span>"I'm speaking" cards and personal codes</span></li><li><b>"I'm attending" cards</b> <span>for every registrant</span></li><li><b>City hosts</b> <span>ambassadors and meetup organisers co-host warm-up meetups</span></li></ul>
         <p class="fwk res"><b>What happens:</b> Attendees and speakers promote the next event.</p>
-        <div class="who"><span class="me">Me: owner</span><span>Community</span><span>Content</span></div>
+        <div class="who"><span class="me">Ricardo Castro: owner</span><span>Community</span><span>Content</span></div>
         <p class="fwk"><b>Measure:</b> active advocates per city · repeat attendance</p>
       </div>
       <div data-stage="6">
         <span class="fwl">Stage 6</span><h3>Refer</h3>
         <ul><li><b>Referrals and team invites</b> <span>"bring your platform lead"</span></li><li><b>Best partners back</b> <span>for the next event</span></li><li><b>Accounts to sales</b> <span>vendor accounts passed on as sponsor prospects</span></li><li><b>Learn and re-segment</b> <span>update scores and rank channels by cost per attendee</span></li></ul>
         <p class="fwk res"><b>What happens:</b> Cheaper, more qualified acquisition, and a sponsor pipeline. Back to Attract.</p>
-        <div class="who"><span class="me">Me: owner</span><span>Partners</span><span>Sales</span><span>Ops</span></div>
+        <div class="who"><span class="me">Ricardo Castro: owner</span><span>Partners</span><span>Sales</span><span>Ops</span></div>
         <p class="fwk"><b>Measure:</b> referral and partner share · accounts to sales</p>
       </div>
     </div>
@@ -1115,7 +1115,7 @@ Prioritise companies with visible signs of a relevant team: platform engineering
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[].slice.call(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='egp-draft-v15';
+const KEY='egp-draft-v18';
 const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmt=d=>d.getDate()+' '+MS[d.getMonth()];
 const fmtW=d=>WD[d.getDay()]+' '+fmt(d);
@@ -1141,28 +1141,19 @@ const COHOST={g:'Past co-hosts of Platform Engineering side events',d:'Co-invito
  ['Cloudsmith','Exec roundtable, KubeCon Amsterdam',U.rtAms,0],['Harness','House of Kube roundtable, Atlanta',U.hkAtl,0],['AHEAD','House of Kube roundtable, Atlanta',U.hkAtl,0]]};
 const spons=(t,l,src,pre)=>({g:t,d:'Logo sponsors on the Live Day page; approach as prospects',p:1,items:l.map(n=>[n,'',src,pre.includes(n)?1:0])});
 const RES={
- sf:{city:'San Francisco',status:'Date from the public event page',src:U.pcSf27,orgs:[
-  {g:'Communities & hubs',d:'Active in the Bay Area',items:[['Platform Engineers SF & Bay Area','Platform Engineering network · 1,516 members',U.mSf,1],['KCD San Francisco Bay Area','CNCF community day, 2026',U.kcdSf,1],['San Francisco Kubernetes Meetup','Meetup group',U.sfK8s,0],['Bay Area Kubernetes Meetup','Meetup group',U.bayK8s,0]]},
-  {g:'Hosts of earlier SF platform events',d:'Prospective meetup co-hosts',p:1,items:[['Atlassian','Hosted the SF PlatformCon watch party',U.wpSf,1],['Humanitec','Organised the SF watch party',U.wpSf,0]]},
-  spons('PlatformCon 2026 sponsors (London & New York)',[...new Set([...NYC26,...LDN26])],U.pcNyc26,['Port','Harness','Chainguard']),COHOST,
-  {g:'Companies named at past SF events',d:'Speakers\' and panelists\' employers',items:[['Intuit','Panelist at the SF watch party',U.wpSf,1],['LinkedIn','Panelist at the SF watch party',U.wpSf,1]]}]},
  ldn:{city:'London',status:'Date from the public event page',src:U.pcLdn27,orgs:[
   {g:'Communities & hubs',d:'Active in London',items:[['Platform Engineers London','Platform Engineering network · 2,136 members',U.mLdn,1],['Cloud Platform Engineering Leaders','Community Stack · 405 members',U.mCpel,1],['The Platformers Community London','374 members',U.mPlatformers,0],['Platform Nation London','AI + platform engineering meetup',U.pnLdn,0]]},
   {g:'Hosts and sponsors of London platform events',d:'Prospective partners',p:1,items:[['Syntasso','Sponsored the London watch party',U.wpLdn,1],['OpenCredo','Sponsored the London watch party',U.wpLdn,1],['Port','Hosts Platform Nation London',U.pnLdn,0],['Overmind','Sponsors Cloud Platform Engineering Leaders',U.mCpel,0],['Nearform','Sponsors Cloud Platform Engineering Leaders',U.mCpel,0]]},
   spons('PlatformCon London 2026 sponsors',LDN26,U.pcLdn26,['Port','Harness','Microsoft','Red Hat']),COHOST,
   {g:'Companies named at past London events',d:'Speakers\' and panelists\' employers',items:[['Capco','Panelist at the London watch party',U.wpLdn,1],['Sportradar','Speaker at Platform Nation London',U.pnLdn,1]]}]},
- ny:{city:'New York',status:'Live Day sponsors from the public event page',src:U.pcNyc26,orgs:[
-  {g:'Communities & hubs',d:'Active in New York',items:[['Platform Engineers NYC','Platform Engineering network meetup',U.mNyc,1],['Platform Engineering New York','Meetup group',U.mNyc2,1],['Platform Engineering meetup NYC','Community meetup on Luma',U.lNyc,0],['New York Pulumi User Group','Infrastructure-as-code meetup',U.pulNyc,0]]},
-  spons('PlatformCon New York 2026 sponsors',NYC26,U.pcNyc26,['Port','Harness','Chainguard','DX']),COHOST]},
- sg:{city:'Singapore',status:'No event announced · the pilot is a hypothesis',src:'',orgs:[
-  {g:'Communities & hubs',d:'Active in Singapore',items:[['Cloud Native Community Group Singapore','CNCF chapter · 177 members',U.cncfSg,1],['KSUG.AI APAC','Cloud native & AI meetups; Aug 2026 at Marina Bay Sands',U.ksug,1],['Singapore HashiCorp User Group','12th meetup, Jul 2026',U.hugSg,0],['GovTech STACK community','Public-sector developer community',U.stack,0]]},
-  {g:'Hosts and sponsors of recent Singapore meetups',d:'Prospective pilot co-hosts',p:1,items:[['Cloudera','Organised the KSUG.AI meetup, Aug 2026',U.ksug,1],['HashiCorp (IBM)','Sponsored the Singapore HUG, Jul 2026',U.hugSg,0],['KodeKloud','Sponsored the Singapore HUG, Jul 2026',U.hugSg,0]]},
-  COHOST],
-  t2049:{g:'TOKEN2049 scenario · Web3 infrastructure teams',d:'Hiring for platform roles; overlap with paid buyers unproven',p:1,items:[['Coinbase','Infra · Compute Platform roles',U.jobs,0],['Consensys','Platform roles',U.jobs,0],['Chainlink Labs','Infrastructure, SRE DevEx roles',U.jobs,0]]}}
 };
 
 
 
+RES.ber={city:'Berlin',status:'AgenticCon Berlin, June 2027 · researched Dec 2026',src:'https://platformengineering.org/blog/platform-engineering-events-2027',orgs:[
+ {g:'Communities & hubs',d:'Active in Berlin',items:[['Platform Engineers Berlin','Platform Engineering network · 1,613 members','https://www.meetup.com/platform-engineers-berlin',1],['Cloud Native Berlin','CNCF community group','https://community.cncf.io/cloud-native-berlin',1],['Agentic Engineering Berlin','AI agents meetup on Luma','https://luma.com/plocvj6x',1],['Berlin MLOps Community','MLOps meetups','https://www.meetup.com/berlin-mlops-community/events/307650879',1],['AI Builders Berlin','Recurring Luma meetup','https://luma.com/berlin-may19',0],['GDG Berlin','Google Developer Group; ran an AI agent infrastructure meetup','https://gdg.community.dev/events/details/google-gdg-berlin-presents-ai-agent-infrastructures-meetup-jetbrains-registration-through-luma/',0],['Global AI Berlin','AI community meetup','https://www.meetup.com/global-ai-berlin/events/314522759/',0],['Berlin Kubernetes Meetup','Meetup group','https://www.meetup.com/berlin-kubernetes-meetup',0]]},
+ {g:'Hosts of recent Berlin infra and AI meetups',d:'Prospective co-hosts and venues',p:1,items:[['STACKIT · Schwarz Digits','Hosted Kubernetes & Cloud Native Berlin, Aug 2026','https://stackit.com/en/events/kubernetes-cloud-native-berlin-meetup-august-2026-edition',1],['JetBrains','Hosted the AI Agent Infrastructures meetup with GDG Berlin, Mar 2026','https://gdg.community.dev/events/details/google-gdg-berlin-presents-ai-agent-infrastructures-meetup-jetbrains-registration-through-luma/',1],['Enpal','Hosted the Berlin DevOps meetup, Apr 2026','https://createwith.com/event/berlin-devops-meetup-enpal-apr-2026',0],['Dataiku','Runs AI Agent Builders Berlin, May 2026','https://www.meetup.com/ai-agent-builders-berlin-by-dataiku/events/314524322/',0],['Merantix AI Campus','Hosted {Tech: Europe} Infra Night Berlin','https://luma.com/infra-night-berlin-1',0]]},
+ spons('PlatformCon London 2026 sponsors (European)',LDN26,U.pcLdn26,['Port','Harness','Chainguard']),COHOST]};
 /* ---------------- opportunities (public sources, Dec 2026) ---------------- */
 const OPP=[
  {city:'Barcelona',tags:['event'],head:'KubeCon + CloudNativeCon Europe 2027',why:'15–18 March 2027. The biggest cloud native crowd in Europe in one week, and Platform Engineering already lists House of Kube there.',fmt:'Side event or leaders roundtable during KubeCon week',date:'2027-03-16',src:[['KubeCon EU 2027','https://www.opencurious.com/tech-events/kubecon-cloudnativecon-europe-2027'],['PE events 2027','https://platformengineering.org/blog/platform-engineering-events-2027']]},
@@ -1257,15 +1248,15 @@ const WF0=()=>[
 const MUSTROWS=()=>[
  ROW('Newsletter','Platform Engineering newsletter readers in and around the city','A city block in the newsletter: speakers, the leaders track and a reader code; a dedicated send to readers in the city','Content + Lifecycle & CRM','From launch · every 2 wks','Tickets from the newsletter code; clicks by city','If clicks don\'t turn into tickets, lead with one speaker and one session instead of the full agenda.','Awareness'),
  ROW('Database invites','Past attendees and city lists','Segmented invites from HubSpot by role, seniority and whether they attended','Lifecycle & CRM','Launch · review weekly','Paid tickets from the database, by segment','If opens are fine but purchases are low, test the Team Pack as the lead offer.','Acquisition'),
- ROW('Partner co-marketing','Partners\' audiences','Partners promote to their audiences with tracked codes: a co-branded post and a newsletter block','Me + Partnerships','From T-12 wks · review every 2 wks','Tickets per partner code','If a partner\'s code isn\'t used after two sends, swap the asset or move effort to the partners that sell.','Partner'),
- ROW('Pre-warm events','Local community and leaders','Roundtables, VIP dinners and meetups, promoted by ambassadors and the community','Me + Events team','T-8 → T-3 wks','Tickets bought by pre-warm attendees within 14 days','If attendees come but don\'t buy, change the follow-up offer before the next one.','Partner'),
+ ROW('Partner co-marketing','Partners\' audiences','Partners promote to their audiences with tracked codes: a co-branded post and a newsletter block','Ricardo Castro + Partnerships','From T-12 wks · review every 2 wks','Tickets per partner code','If a partner\'s code isn\'t used after two sends, swap the asset or move effort to the partners that sell.','Partner'),
+ ROW('Pre-warm events','Local community and leaders','Roundtables, VIP dinners and meetups, promoted by ambassadors and the community','Ricardo Castro + Events team','T-8 → T-3 wks','Tickets bought by pre-warm attendees within 14 days','If attendees come but don\'t buy, change the follow-up offer before the next one.','Partner'),
  ROW('Social media','Followers and speakers\' networks','Success stories, curated content by job title, weekly speaker and agenda drops','Content + Performance marketing','Weekly from launch','Clicks to the Luma page and tickets from social','If engagement doesn\'t turn into clicks, lead with speaker posts over brand posts.','Awareness'),
  ROW('Paid & sponsored media','Target titles and accounts','LinkedIn by title and account; newsletter sponsorships','Performance marketing','From T-8 wks · weekly','Cost per paid ticket vs the ceiling','If cost per ticket is above the ceiling after two weeks, move budget to the best campaign.','Acquisition'),
- ROW('"New to PlatformCon" ABM','ICP companies that aren\'t in HubSpot yet','1:1 outreach for top accounts; Hunter.io lists for the rest','Me + Performance marketing','From T-10 wks · weekly','Net-new accounts with a paid ticket','If replies are low, open with a speaker from a similar company.','Acquisition'),
+ ROW('"New to PlatformCon" ABM','ICP companies that aren\'t in HubSpot yet','1:1 outreach for top accounts; Hunter.io lists for the rest','Ricardo Castro + Performance marketing','From T-10 wks · weekly','Net-new accounts with a paid ticket','If replies are low, open with a speaker from a similar company.','Acquisition'),
  ROW('FOMO push, 2 weeks out','Contacts with 1–2 touchpoints who haven\'t registered','"Who\'s in the room" with real numbers, then a real deadline','Lifecycle & CRM','T-2 wks','Purchases from this segment','No broad discounts: they train the audience to wait.','Re-engagement')];
 function blankState(){return{v:6,sc:'blank',event:'',city:'',date:'',whyCity:'',ttype:'room',target:'',sold:'',psu:85,comp:'',csu:60,mtype:'first',mix:MIX.first.map(r=>r.slice()),
  qCards:QDEF(),customOrgs:[],persList:clone(PERS),rows:MUSTROWS(),t2049:false,tOverlap:'',tPartners:'',tWhy:'',tEvidence:'',assigned:'',reconf:'',ride:false,
- orgs:[],pers:['lead','prac'],titles:[...PERS[0].titles,...PERS[3].titles],tl:null,tests:clone(TESTS0),wfs:WF0(),tail:null,must:null,owners:null,curve:18,leadT:'',prevAtt:'',hsUrl:'',lumaUrl:'',pageMode:'brief',lumaChk:{},actReg:'',actIn:'',actLead:'',retroS:'',retroW:'',retroC:'',etype:'pc',tix:'paid',conv:10,budget:'',cur:'€',price:'',cacPct:30,paidView:null,dirty:false,saved:''}}
+ orgs:[],pers:['lead','prac'],titles:[...PERS[0].titles,...PERS[3].titles],tl:null,tests:clone(TESTS0),wfs:WF0(),tail:null,must:null,owners:null,curve:18,leadT:'',prevAtt:'',hsUrl:'',lumaUrl:'',pageMode:'brief',launchOff:null,lumaChk:{},actReg:'',actIn:'',actLead:'',retroS:'',retroW:'',retroC:'',etype:'pc',tix:'paid',conv:10,budget:'',cur:'€',price:'',cacPct:30,paidView:null,dirty:false,saved:''}}
 const SC={
  sf:{label:'San Francisco · First edition',s:{event:'PlatformCon San Francisco',city:'San Francisco',date:'2027-02-24',ttype:'room',target:250,sold:60,psu:85,comp:30,csu:60,mtype:'first',
   qAtt:'Platform engineers, SREs and Heads of Platform at Bay Area software, fintech and AI companies. First time in the city, so most have never been to a Live Day.',
@@ -1525,13 +1516,13 @@ function renderReuse(){if(!st.must)st.must=MUST.map(()=>true);$('#ru-tk').innerH
 /* ---------------- paid media ---------------- */
 const CHARM=(c,b)=>['E · Charm · S&P 500 leaders',`Company list: S&P 500 companies with engineering teams in or near ${c} · Seniority: Director, VP, CXO · Functions: Engineering, IT`,'An invitation, not an ad: the leaders track, a VIP dinner seat and speakers from peer S&P 500 companies. Followed by a 1:1 note from the events lead to those who engage',b];
 function pv(){return st.paidView||(st.mtype==='est'?'rec':'new')}
-function paidRows(v){const c=st.city||'[City]';const est=(v||pv())==='rec';
+function paidRows(v){const c=st.city||'[City]';const est=(v||pv())==='rec';if(resKey()==='ber')return BERPAID();
  return est?[['A · Predictive',`Predictive Audiences seeded with ${c} attendees`,'Highlights and quotes from last year','30%'],['B · New accounts',`Company list of ${c}-area ICP accounts that have never attended · Director+`,`Thought leader ads from ${c} speakers`,'30%'],['C · Retargeting','Visitors and engaged non-buyers, buyers excluded','"Who\'s in the room", then price deadline','20%'],['D · 1:1 leader messages','Leaders at represented accounts, and past attendees now Director+','Personal LinkedIn note from a speaker or the events lead, not an ad: team upgrade, leaders track and a VIP dinner invite','Time, not spend'],CHARM(c,'20%')]
  :[['A · ABM Leaders',`Company list (~1,000 ${c} accounts) · Job functions: Engineering, IT, Product Management · Seniority: Director, VP, CXO · 501+ employees`,`"Meet the platform leaders of ${c}": leaders track and VIP dinner. Thought leader ads from speakers`,'35%'],['B · Mid/Senior influencers','Job functions: Engineering, IT, QA · Seniority: Senior, Entry (3+ years) · Skills: Kubernetes, platform engineering, SRE, DevOps · Tech, fintech, banking, telco, public sector · Director+ excluded','"Convince your manager": the agenda plus a ready-made note to get the team ticket approved (20% for 3+ seats)','25%'],['C · Look-alike (Hunter.io)',`Predictive Audience seeded with the Hunter contact list of ${c} ICP contacts · ${c} · the seed list itself excluded, to reach new people`,'The best-performing creative from A and B, A/B tested','20%'],['D · 1:1 leader messages',`Heads of Platform, VPs Engineering and CTOs at the top ~50 ${c} target accounts (from A and Hunter.io)`,'Personal LinkedIn message from a speaker or the events lead, not an ad: one session for their team, the leaders track and a VIP dinner invite','Time, not spend'],CHARM(c,'20%')]}
 function renderPaid(){const v=pv(),est=v==='rec';const R=paidRows(v);const P=paidPool();const pct=r=>{const v=parseFloat(r[3]);return isFinite(v)?v/100:0};
  $('#c-ads').innerHTML=`<div class="pmh"><div class="seg2 pv" role="group" aria-label="City type"><button type="button" data-pv="new" aria-pressed="${!est}">New city</button><button type="button" data-pv="rec" aria-pressed="${est}">Recurring city</button></div><span class="note">LinkedIn · four paid campaigns, including a charm campaign for S&P 500 leaders, plus 1:1 messages${est?': the audience already exists, so less spend and more precision':': build the audience from zero'}. All exclude ticket buyers.</span></div><div style="overflow-x:auto"><table class="pmt"><thead><tr><th>Campaign</th><th>Audience</th><th>Message &amp; creative</th><th style="text-align:right">Budget</th><th></th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="bd">${r[3]}${P.amt&&pct(r)?`<small>${money(P.amt*pct(r))}</small>`:''}</td><td><button class="addpb" type="button" data-addrow="${rowAttr({t:'Acquisition',c:'LinkedIn '+r[0],a:r[1],o:r[2]+' · budget '+r[3]+(P.amt&&pct(r)?' ('+money(P.amt*pct(r))+')':''),w:pct(r)?'Performance marketing':'Events growth + speakers',d:'Live T-8 wks · review weekly',m:'Cost per '+LBL().one+'; share of decision makers',x:'If cost per '+LBL().one+' is above the ceiling after two weeks, move budget to the best-performing campaign and refresh the creative.'})}">+ Playbook</button></td></tr>`).join('')}</tbody></table></div><p class="note">${num(st.budget,0)>0?(P.amt?`Paid media budget: ${money(P.amt)}, from ${P.names.map(esc).join(', ')} in step 1.`:'No paid source in step 1, so no budget for LinkedIn yet. Add a source with "paid" or "ABM" in its name.'):'Add a budget in step 1 to see amounts per campaign.'}</p>`}
 /* ---------------- measure ---------------- */
-function startOff(){return st.mtype==='est'?-98:(st.mtype==='pilot'?-56:-112)}
+function startOff(){if(st.launchOff)return +st.launchOff;return st.mtype==='est'?-98:(st.mtype==='pilot'?-56:-112)}
 function curveShare(off,k){const s0=startOff();if(off<=s0)return 0;if(off>=0)return 1;const x=(off-s0)/(-s0);return Math.pow(x,k)}
 function pace(){const m=maths(),d=eventDate();const k=num(st.curve,18)/10;const off=d?Math.round((TODAY-d)/864e5):null;
  const expT=off!=null?Math.round(m.req*curveShare(off,k)):null;const wl=d?Math.max(1,Math.ceil((d-TODAY)/(7*864e5))):null;
@@ -1566,10 +1557,10 @@ function thlItems(){const c=ctx();return[
  ['Press releases',`${c.ev} announced with headline speakers and partners, to local tech media and partner newsletters; a second release with the agenda.`,'Launch, then agenda release','Comms']]}
 function renderThought(){$('#c-thl').innerHTML=`<div class="intro3"><b>Thought leadership · blogs, reports, videos, interviews and press releases.</b> This is what builds credibility with an audience that does its homework before buying.</div><div class="thl">`+thlItems().map(t=>`<div class="th"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])} · ${esc(t[3])}</small><div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Awareness',c:'Thought leadership · '+t[0],a:'Platform teams and leaders in '+ctx().city,o:t[1],w:t[3],d:t[2],m:'Reach, engaged accounts and visits to the Luma page',x:'If it gets reach but no visits, add a clear next step to every piece: a session, a speaker or the report.'})}">+ Playbook</button></div></div>`).join('')+'</div>'}
 function lgItems(){const c=ctx();return[
- ['University conversion',`Turn Platform Engineering University students into attendees: an invite to students based in and around ${c.city}, a student code, and a session or meetup slot for course graduates. They already learn from us; the event is the next step.`,'From T-10 wks','Me + University team','Students registered and checked in; course graduates who come back',''],
+ ['University conversion',`Turn Platform Engineering University students into attendees: an invite to students based in and around ${c.city}, a student code, and a session or meetup slot for course graduates. They already learn from us; the event is the next step.`,'From T-10 wks','Ricardo Castro + University team','Students registered and checked in; course graduates who come back',''],
  ['"Convince your manager" kit','A resource for Staff Engineers and SREs: an editable email to ask for approval, an agenda summary, and costs for one person or for the team. Promoted in speakers\' posts and on session pages, with optional delivery by email.','From launch','Content + Lifecycle & CRM','Kit downloads, then Team Pack purchases from those accounts',''],
- ['Platform Clinic with a local partner','A small, free meetup: "Bring one platform adoption problem." Registration asks for role, company and the problem they want to discuss. The partner promotes it to its community, and the form lets people opt in to PlatformCon content and news.','T-8 → T-4 wks','Me + local partner','Qualified registrations, opt-ins, then tickets bought within 14 days',''],
- ['Platform Investment Planner','An interactive planner for platform leaders: what a platform team costs and returns. It captures role and company, so qualified users are invited to the event and enter the Nurturing workflow.','Always on','Me + Lifecycle & CRM','Qualified leads, then purchases','https://ricardojcastro.pt/investmentplanner']]}
+ ['Platform Clinic with a local partner','A small, free meetup: "Bring one platform adoption problem." Registration asks for role, company and the problem they want to discuss. The partner promotes it to its community, and the form lets people opt in to PlatformCon content and news.','T-8 → T-4 wks','Ricardo Castro + local partner','Qualified registrations, opt-ins, then tickets bought within 14 days',''],
+ ['Platform Investment Planner','An interactive planner for platform leaders: what a platform team costs and returns. It captures role and company, so qualified users are invited to the event and enter the Nurturing workflow.','Always on','Ricardo Castro + Lifecycle & CRM','Qualified leads, then purchases','https://ricardojcastro.pt/investmentplanner']]}
 function renderLG(){$('#c-lg').innerHTML=`<div class="intro3"><b>Lead generation.</b> Ways to capture the right people before they're ready to buy, and hand them to the email workflows.</div><div class="thl lg">`+lgItems().map(t=>`<div class="th"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])} · ${esc(t[3])}</small>${t[5]?`<a href="${t[5]}" target="_blank" rel="noopener">Open the planner ↗</a>`:''}<div class="row"><button class="addpb" type="button" data-addrow="${rowAttr({t:'Acquisition',c:t[0],a:'Platform engineers, SREs and leaders in '+ctx().city,o:t[1],w:t[3],d:t[2],m:t[4],x:'If it captures leads but they don\'t buy, check lead quality by role and send them to the Nurturing workflow before any offer.'})}">+ Playbook</button></div></div>`).join('')+'</div>'}
 /* ---------------- event page ---------------- */
 const LCHK=()=>{const free=st.tix==='free';return[
@@ -1579,7 +1570,7 @@ const LCHK=()=>{const free=st.tix==='free';return[
  ['Show-up',[['Calendar invite and reminders','At registration, T-7, T-1 and the morning of'],['Named attendee for every seat','Group bookings assign seats'],['Check-in on the Luma app','Synced to HubSpot the same day']]],
  ['Tracking',[['UTM per channel and campaign','Paid, email, partners, social, newsletter'],['Registrations and check-ins synced to HubSpot','Event status and attendance stage properties']]]]};
 function renderPage(){renderPMode();const c=ctx(),d=eventDate(),free=st.tix==='free',sf=resKey()==='sf';const b=budg();
- const tiers=free?[['Registration · approval required','Free']]:[['Early Bird',b.pr?money(b.pr*0.75):'€ —'],['Regular',b.pr?money(b.pr):'€ —'],['Late',b.pr?money(b.pr*1.2):'€ —']];
+ const tiers=free?[['Registration · approval required','Free']]:resKey()==='ber'?(()=>{const d=eventDate();const at=w=>d?fmt(add(d,w*7)):'';return[['Super early bird · until '+at(-18),'€149'],['Early bird · until '+at(-12),'€299'],['Regular · until '+at(-4),'€399'],['Last tier','€499']]})():[['Early Bird',b.pr?money(b.pr*0.75):'€ —'],['Regular',b.pr?money(b.pr):'€ —'],['Late',b.pr?money(b.pr*1.2):'€ —']];
  $('#pg-mock').innerHTML=`<div class="lm"><div class="cov"><small>${esc(ETN[st.etype]||'Event')} · ${esc(c.city)}</small><b>${esc(c.ev)}</b></div><div class="lb"><div class="meta"><div><i>When</i>${d?esc(fmtW(d)+' '+d.getFullYear()):'Date to be set'}</div><div><i>Where</i>${sf?'Convene 100 Stockton, San Francisco':esc(c.city)}</div><div><i>Hosted by</i>Platform Engineering</div></div><div class="tix">${tiers.map(t=>`<div><span>${esc(t[0])}</span><b>${esc(t[1])}</b></div>`).join('')}${free?'':`<div class="new"><span>Team Pack · 3+ seats <em>NEW</em></span><b>−20%</b></div>`}</div><div class="reg">${free?'Request to join':'Get tickets'}</div><div class="ab"><b>About</b>${sf?'PlatformCon (Day 1) and AgenticCon (Day 2) · focus areas · speakers · who\'s in the room':'Why it matters · what you\'ll learn by role · speakers · who\'s in the room · FAQ'}</div></div></div><p class="note">Mockup of the page structure, not the live page.</p>`;
  $('#pg-live').innerHTML=sf?`<div class="live"><b>Live example · PlatformCon Live Day San Francisco on Luma</b> (<a href="https://luma.com/platformcon-sf27" target="_blank" rel="noopener">open ↗</a>, read on 8 Dec 2026). Already there: a two-day bundle (PlatformCon + AgenticCon), four price tiers, headline numbers, focus areas, speakers and "What teams are in the room". What I'd add:<ul><li>Team Pack as a ticket type: today groups have to email for a discount</li><li>Qualifying questions at registration: none are visible</li><li>Codes per partner, sponsor and speaker, so every ticket has a source</li><li>A FAQ on travel and getting the team approved, linked to the "Convince your manager" kit</li></ul></div>`:'';
  const L=LCHK();let n=0,tot=0;$('#pg-chk').innerHTML=L.map(([g,items])=>`<h3>${esc(g)}</h3>`+items.map(it=>{const id=g+'|'+it[0];tot++;const on=!!st.lumaChk[id];if(on)n++;return `<label><input type="checkbox" data-lchk="${esc(id)}" ${on?'checked':''}><span>${esc(it[0])}<small>${esc(it[1])}</small></span></label>`}).join('')).join('');
@@ -1606,6 +1597,7 @@ const CITYGEO={
  sf:{cities:['San Francisco','Oakland','San Jose','Palo Alto','Mountain View','Sunnyvale','Santa Clara','Redwood City','San Mateo'],country:'United States',state:'California',extra:['For AgenticCon (Day 2), add a filter group with Job title contains any of: AI, ML, LLM, inference, agents']},
  ldn:{cities:['London','Greater London','Croydon','Reading','Cambridge'],country:'United Kingdom',state:'',extra:[]},
  ny:{cities:['New York','Brooklyn','Jersey City','Hoboken','Stamford','White Plains'],country:'United States',state:'New York, New Jersey, Connecticut',extra:[]},
+ ber:{cities:['Berlin','Potsdam'],country:'Germany',state:'',extra:['Europe alumni (London, Amsterdam, virtual) go in a second segment: many of them travel to Berlin']},
  sg:{cities:['Singapore'],country:'Singapore',state:'',extra:['Regional prospects (Johor Bahru, Kuala Lumpur, Jakarta, Bangkok) go in a separate segment, labelled by city']}};
 const TITLES=['Platform','SRE','Site Reliability','DevOps','Infrastructure','Developer Experience','Cloud'];
 function citySeg(){const k=resKey(),c=st.city.trim()||'[City]';const G=CITYGEO[k]||{cities:[c],country:'',state:'',extra:[]};
@@ -1625,7 +1617,9 @@ function renderRetro(){const R0=retro(),tgt=Math.round(maths().psu*100),prev=num
  $('#r-res').innerHTML=`<div class="kpi"><b>${R0.att!=null?R0.att+'%':'–'}</b><span>attendance rate · target ${tgt}%</span></div><div class="kpi"><b>${R0.att!=null&&isFinite(prev)?(R0.att-prev>=0?'+':'')+(R0.att-prev)+' pts':'–'}</b><span>vs last edition${isFinite(prev)?' ('+prev+'%)':''}</span></div><div class="kpi"><b>${R0.leaders!=null?R0.leaders:'–'}</b><span>leaders present${isFinite(lt)?' · target '+lt:''}</span></div>`;
  $('#b-mem').textContent=`Save learnings for ${st.city.trim()||'this city'}`}
 
-function renderCamp(){renderLG();renderReuse();renderTail();renderTests();renderWF();renderAdsSoc();renderThought()}
+function msgRows(){const c=ctx();const ev=(ETN[st.etype]||'PlatformCon');return[['1 · Launch',`"${ev} comes to ${c.city}"`,'Leaders and practitioners in the region','Early access for alumni'],['2 · Speakers','"Who\'s on stage"','Speaker ads','A speaker a week'],['3 · The problem','"Your problem is on the agenda"','Agenda by persona','Nurturing starts'],['4 · Teams','"Bring the team"','Team Pack','"Convince your manager" kit'],['5 · Social proof','"Who\'s in the room"','Retargeting','New names before the tier change'],['6 · Last call','Last seats; a personal note to leaders','Engaged non-buyers only','Last call, then reconfirmation']]}
+function renderMsgM(){$('#c-msgm').innerHTML=`<div class="intro3"><b>The message, month by month.</b> Paid and email say the same thing, in the same weeks. Every CTA goes to the event page.</div><div style="overflow-x:auto"><table class="pmt"><thead><tr><th>Month</th><th>Hook</th><th>Paid</th><th>Email</th></tr></thead><tbody>${msgRows().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`}
+function renderCamp(){renderMsgM();renderLG();renderReuse();renderTail();renderTests();renderWF();renderAdsSoc();renderThought()}
 
 /* ---------------- render: attendance ---------------- */
 function actions(){const m=maths(),as=num(st.assigned,NaN),rc=num(st.reconf,NaN);const unas=isFinite(as)?Math.max(0,m.sold-as):null,unrc=isFinite(rc)&&isFinite(as)?Math.max(0,as-rc):null;
@@ -1666,6 +1660,7 @@ function playbook(){const m=maths(),d=eventDate(),c=ctx();const L=[];const P=(..
  P('','CITY SEGMENT (HubSpot)',`- Linked segment: ${st.hsUrl||'not linked yet'}`,...segText().split('\n').map(x=>'  '+x));
  {const R0=retro();if(R0.att!=null||st.retroW||st.retroC)P('','RETRO',`- Attendance rate: ${R0.att!=null?R0.att+'%':'—'} · leaders present: ${R0.leaders!=null?R0.leaders:'—'}`,`- Best sources: ${st.retroS||'—'}`,`- Worked: ${st.retroW||'—'}`,`- Change: ${st.retroC||'—'}`)}
  P('','WHO OWNS WHAT',...owners().map(o=>`- ${o[0]}: ${o[1]} · ${o[3]}`));
+ P('','MESSAGE BY MONTH',...msgRows().map(r=>`- ${r[0]}: ${r[1]} · paid: ${r[2]} · email: ${r[3]}`));
  P('','LEAD GENERATION',...lgItems().map(t=>`- ${t[0]}: ${t[1]} (${t[2]} · ${t[3]})`));
  P('','THOUGHT LEADERSHIP',...thlItems().map(t=>`- ${t[0]}: ${t[1]} (${t[2]} · ${t[3]})`));
  P('','RE-USE · THE SAME TOOLKIT',...TOOLKIT.map(t=>'- '+t),'Must-have channels for this event:',...MUST.filter((m,i)=>!st.must||st.must[i]).map(m=>`- ${m[0]}: ${m[1]}`));
@@ -1675,16 +1670,16 @@ function playbook(){const m=maths(),d=eventDate(),c=ctx();const L=[];const P=(..
  {const Pc=pace();P('','MEASURE',`- Pacing today: ${Pc.st}${Pc.expT!=null?` · ${Pc.m.sold} sold vs ${Pc.expT} expected (assumed curve, ~${Pc.last4}% of sales in the last 4 weeks)`:''}`,`- Needed per week from now: ${Pc.perWeek==null?'—':Pc.perWeek}`,`- Weekly: ${w.u} vs the curve by source · cost per ${w.one} by channel vs the ceiling · share of decision makers`,'- If behind: diagnose the gap by source and persona, then warmest audiences first; no broad discounts.')}
  P('',`ATTENDANCE: ${w.lo} → assigned → reconfirmed → checked in`);actions().filter(a=>!a[3]).forEach(a=>P(`- ${a[0]}: ${a[1]}. ${a[2]}`));
  return L.join('\n')}
-const OWN0=()=>[['Brief, targets and pacing','Me · Events growth','Targets, source mix, budget, weekly pacing report','From launch · weekly'],
- ['Luma page','Me · Events growth','Page, qualifying questions, partner and sponsor codes','Before launch'],
+const OWN0=()=>[['Brief, targets and pacing','Ricardo Castro','Targets, source mix, budget, weekly pacing report','From launch · weekly'],
+ ['Luma page','Ricardo Castro','Page, qualifying questions, partner and sponsor codes','Before launch'],
  ['Design','Design team','Luma visuals, ad creative, "I\'m attending" cards, Wall of Fame','2 weeks before launch'],
  ['LinkedIn & growth campaigns','Performance marketing','Paid campaigns A–C and the S&P 500 charm campaign, growth tests, retargeting','From T-8 wks'],
- ['1:1 leader messages','Me + speakers','Personal messages to Director+ at target accounts','T-8 → T-2 wks'],
+ ['1:1 leader messages','Ricardo Castro + speakers','Personal messages to Director+ at target accounts','T-8 → T-2 wks'],
  ['Email workflows & nurturing','Lifecycle & CRM','Pre-register, Nurturing and Post-register in HubSpot','From launch'],
- ['Partners & communities','Me + Partnerships','Co-marketing, tracked codes, pre-warm meetups','From T-12 wks'],
+ ['Partners & communities','Ricardo Castro + Partnerships','Co-marketing, tracked codes, pre-warm meetups','From T-12 wks'],
  ['Sponsor invite codes','Sponsorship','Codes per sponsor, follow-up on usage','From launch'],
  ['Thought leadership','Content & comms','Blogs, report, videos, interviews, press releases','From T-12 wks'],
- ['Hunter.io prospect lists','Me · Events growth','Buyer and champion lists, synced to HubSpot','Before launch'],
+ ['Hunter.io prospect lists','Ricardo Castro','Buyer and champion lists, synced to HubSpot','Before launch'],
  ['Attendance & on site','Events team','Reconfirmation, calls, check-in, Wall of Fame','T-14 → T'],
  ['Follow-up & growth loop','Lifecycle & CRM','Attendee and no-show tracks, referrals, retro','T+2 → T+14']];
 const STG=[['aw','Awareness','They hear about us'],['acq','Acquisition','They become a known lead'],['conv','Conversion','They buy or register'],['att','Attendance','They show up'],['adv','Advocacy & retention','They bring the next ones']];
@@ -1692,10 +1687,10 @@ function funnel(){const m=maths(),w=LBL(),out={aw:[],acq:[],conv:[],att:[],adv:[
  const RT={'Awareness':'aw','Acquisition':'acq','Partner':'aw','Test':'acq','Re-engagement':'conv','Push attendance':'att','Follow-up':'adv'};
  st.rows.filter(r=>F.some(f=>(r[f]||'').trim())).forEach(r=>add(RT[r.t]||'acq',r.c||'(untitled)'));
  const MS=['aw','acq','aw','aw','aw','acq','acq','conv'];if(!st.must)st.must=MUST.map(()=>true);const rowNames=new Set(st.rows.map(r=>(r.c||'').trim()));MUST.forEach((x,i)=>{if(st.must[i]&&!rowNames.has(x[0]))add(MS[i],x[0])});
- const pr=paidRows(),rec=pv()==='rec';pr.forEach((r,i)=>add(i===0?'aw':i===1?'acq':i===2?(rec?'conv':'acq'):i===3?'conv':'acq','LinkedIn '+r[0]));
+ const pr=paidRows(),rec=pv()==='rec';const rn=[...rowNames].map(x=>x.toLowerCase());pr.forEach((r,i)=>{const nm=r[0];if(/Reserve/.test(nm))return;if(/1:1/.test(nm)&&rn.some(x=>x.includes('1:1')))return;const stg=/Retargeting/.test(nm)?'conv':/Newsletter/.test(nm)?'aw':/1:1/.test(nm)?'conv':i===0?'aw':i===2&&rec?'conv':'acq';add(stg,(/Newsletter|1:1/.test(nm)?'':'LinkedIn ')+nm)});
  add('aw','Thought leadership');
  const WK={'Acquisition':'conv','Push attendance':'att','Follow-up':'adv','Re-engagement':'conv','Partner':'aw','Test':'acq'};
- st.wfs.forEach(x=>add(x.id==='pre'||x.id==='nur'?'conv':x.id==='post'?'att':(WK[x.kind]||'conv'),'Email: '+x.name));
+ st.wfs.forEach(x=>rn.includes(x.name.toLowerCase())?0:add(x.id==='pre'||x.id==='nur'?'conv':x.id==='post'?'att':(WK[x.kind]||'conv'),'Email: '+x.name));
  add('adv','Growth loop: advocate & refer');
  const met={aw:'Reach and net-new accounts',acq:'Net-new contacts in HubSpot',conv:`${m.sold} of ${m.req||'–'} ${w.u}`,att:`~${Math.round(m.atIn)} check-ins at target`,adv:st.tix==='free'?`~${Math.round(m.atIn*num(st.conv,10)/100)} main-event tickets`:'Referrals and repeat attendees'};
  return STG.map(sg=>({k:sg[0],n:sg[1],d:sg[2],m:met[sg[0]],items:out[sg[0]]}))}
@@ -1772,11 +1767,55 @@ function apply(k,noSave,extra){const b=blankState();if(k==='blank'||!SC[k]){st=b
  if(extra)Object.assign(st,extra);
  {const M=cityMem();if(M){if(M.att!=null&&!st.prevAtt)st.prevAtt=M.att;if(M.audience)Object.keys(M.audience).forEach(k=>{if(!st[k])st[k]=M.audience[k]})}}
  if(!st.orgs||!st.orgs.length){const rk=resKey();if(rk)st.orgs=[...new Set(RES[rk].orgs.flatMap(g=>g.items.filter(i=>i[3]).map(i=>i[0])))]}
- st.tl=defTL(st.mtype);st.paidView=st.paidView||null;st.dirty=!!extra;tlEdit=false;wfEdit=false;selTest=null;HUNTER.rows=[];renderHunter();renderAll(true);if(!noSave)save();
+ st.tl=(extra&&extra.tl)?clone(extra.tl):defTL(st.mtype);st.paidView=st.paidView||null;st.dirty=!!extra;tlEdit=false;wfEdit=false;selTest=null;HUNTER.rows=[];renderHunter();renderAll(true);if(!noSave)save();
  const tm=st._t;delete st._t;toast(tm?tm:extra?`${st.city}: brief started from the opportunity`:k==='blank'?'Blank brief ready':`${SC[k].label} loaded · fictional figures`);if(k==='blank'&&!extra)$('#f-event').focus()}
 function ask(k,label,extra){if(!hasWork()){apply(k,false,extra);return}pendingSc={k,extra};$('#confirm-t').textContent=`${label} replaces your current brief, answers and ${st.rows.length} campaign row${st.rows.length>1?'s':''}. Copy the playbook first if you want to keep it.`;$('#confirm').classList.add('on');$('#c-no').focus()}
 $('#c-yes').onclick=()=>{$('#confirm').classList.remove('on');if(pendingSc==='reset'){try{localStorage.removeItem(KEY)}catch(e){}apply('blank',true);$('#savedl').textContent='Draft cleared from this browser'}else apply(pendingSc.k,false,pendingSc.extra);pendingSc=null};
 $('#c-no').onclick=()=>{$('#confirm').classList.remove('on');pendingSc=null};
+
+const RC='Ricardo Castro';
+function BERPAID(){return[
+ ['A · DACH leaders','Company list of DACH accounts with AI platform teams · Seniority: Director, VP, CXO · Functions: Engineering, IT','"AgenticCon comes to Berlin": the leaders track and the dinner; thought-leader ads from speakers','30%'],
+ ['B · Europe practitioners','Platform, SRE, ML and infrastructure engineers in Europe · Skills: Kubernetes, platform engineering, MLOps · Director+ excluded','"Bring the team": the agenda plus the "Convince your manager" kit','25%'],
+ ['C · Charm · S&P 500 leaders','Director+ at S&P 500 companies with engineering teams in Europe','An invitation, not an ad: leaders track, dinner seat, speakers from peer companies','10%'],
+ ['D · Retargeting','Page visitors and engaged non-buyers, buyers excluded','"Who\'s in the room", then the next price deadline','10%'],
+ ['E · Newsletters & communities','Sponsored slots in European DevOps and AI newsletters and community events','The headline speakers and the Berlin date','15%'],
+ ['F · Reserve','Released at gate 1','To whatever converts best','10%'],
+ ['G · 1:1 leader messages','Heads of Platform and AI platform at the top DACH accounts (from A and Hunter.io)','Personal LinkedIn note from a speaker or Ricardo Castro: their problem on the agenda, seats for the team, the dinner','Time, not spend']]}
+const BERROWS=()=>[
+ ROW('Newsletter','Platform Engineering newsletter readers in DACH and Europe','A Berlin block in the newsletter and a dedicated send to readers in DACH','Content + Buse','From launch (T-21) · every 2 wks','Tickets from the newsletter code','If clicks don\'t turn into tickets, lead with one speaker and one session.','Awareness'),
+ ROW('Database invites','DACH leaders, DACH practitioners and Europe alumni segments','Segmented invites from HubSpot; early access for Europe alumni','Buse','Launch (T-21) · weekly','Tickets by segment','If opens are fine but purchases low, lead with the Team Pack.','Acquisition'),
+ ROW('Partner co-marketing','Platform Engineers Berlin, Cloud Native Berlin, Agentic Engineering Berlin, Berlin MLOps Community, sponsors','Each partner promotes with a tracked code: a co-branded post and a newsletter block','Karolina',"From T-22 · review every 2 wks",'Tickets per partner code','If a code isn\'t used after two sends, swap the asset or move effort to partners that sell.','Partner'),
+ ROW('Pre-warm events','Berlin platform, cloud native and AI agent communities','Two co-hosted meetups with local communities and a host such as STACKIT or JetBrains','Karolina + Ricardo Castro','T-18 and T-10','Tickets bought by meetup attendees within 14 days','If attendees come but don\'t buy, change the follow-up offer before the next one.','Partner'),
+ ROW('House of Kube at KubeCon EU','European platform and AI leaders in Barcelona, 15–18 March','Invite leaders met at House of Kube to Berlin, with a personal note within 48h','Ricardo Castro + Karolina','15–18 Mar · follow-up within 48h','Berlin tickets from KubeCon contacts','If they engage but don\'t buy, offer seats for the team and the dinner.','Awareness'),
+ ROW('Paid & sponsored media','DACH leaders, Europe practitioners, S&P 500 leaders, retargeting','Campaigns A–F in Paid media: €50,000, with a reserve released at gate 1','Mariana','From T-20 · read at T-16','Cost per paid ticket vs the €83 ceiling; ICP share of buyers','At each gate, budget moves to the best campaign; creative refreshed every 3–4 weeks.','Acquisition'),
+ ROW('1:1 with DACH leaders','Heads of Platform and AI platform at the top DACH accounts','Personal LinkedIn note from a personal profile: a peer speaker, their problem, seats for the team, the dinner','Karolina + Ricardo Castro','From T-18 · weekly','Leaders registered and in the room (target 200+)','If replies are low, open with a speaker from a similar company.','Acquisition'),
+ ROW('Social media','Followers and speakers\' networks','One speaker drop a week; "I\'m speaking" and "I\'m attending" cards','Content + Design','From launch · weekly','Clicks and tickets from social','If engagement doesn\'t turn into clicks, lead with speaker posts.','Awareness'),
+ ROW('Nurturing','Engaged contacts who haven\'t bought','Problem → authority → solution → invitation','Buse','From T-12','Tickets from nurtured contacts','If they stall, change the step where they drop.','Re-engagement'),
+ ROW('Team Pack and "Convince your manager"','Practitioners and companies with one buyer','A team ticket type and the kit for the approver','Buse + Content','From T-10','Seats per order; Team Packs sold','If teams don\'t convert, send the approver note directly to the leader.','Re-engagement'),
+ ROW('FOMO push, 2 weeks out','Engaged non-buyers; leaders','"Who\'s in the room", new names, the leaders\' dinner','Buse + Ricardo Castro','T-2 wks','Tickets in the last two weeks','No broad discounts: they train the audience to wait.','Re-engagement'),
+ ROW('Attendance: seats, reconfirmation, calls','Every buyer and named attendee','Named seats, reconfirm at T-7, calls at T-1 for groups and leaders, transfers instead of no-shows','Buse + Karolina','T-14 → T','Attendance rate vs 85%','If reconfirmations lag, start calls earlier.','Push attendance'),
+ ROW('Follow-up and referral','Attendees and no-shows','Separate tracks within 48h; referral codes for the next event; retro','Buse + Ricardo Castro','T+2 → T+14','Repeat attendance; referrals','If follow-ups don\'t convert, test a personal note from a speaker.','Follow-up')];
+const BERSP=()=>ROW('Sponsor codes and guests','The sponsors\' customers and prospects; their guest seats','A code and a copy kit per sponsor; guests named by T-2','Partnerships team + Karolina','From launch · weekly','Tickets per sponsor code; sponsor guests checked in','If a sponsor\'s code isn\'t used, send their team the speaker their customers care about.','Partner');
+const BERTL=()=>[[-168,'b','Brief & audience','Targets, segments, Hunter.io lists, partner map, pages briefed'],[-147,'b','Launch','Pages live, launch email, super early bird, paid live'],[-140,'b','Build demand','Pre-warms, speakers, nurturing, 1:1, teams, paid tests (T-20 → T-4)'],[-14,'a','Last push','"Who\'s in the room", leaders\' dinner invites, FOMO'],[-7,'a','Reconfirm','Named seats, reconfirmation, calls, transfers'],[0,'a','Event day','Check-in synced, leaders\' dinner the night before, Wall of Fame'],[2,'z','Follow-up & retro','Attendees and no-shows, leaders, scorecard, referrals (T+2 → T+14)']].map(r=>({id:uid(),off:r[0],ph:r[1],h:r[2],t:r[3]}));
+const BEROWN=()=>[['Plan and pacing',RC,'The plan, Monday pacing, gate decisions · with everyone','From kick-off · weekly'],
+ ['Pages',RC,'Luma and website pages, codes per partner · with design, content, ops','Before launch (T-21)'],
+ ['Audience and email','Buse','Segments; Pre-register, Nurturing, Post-register · with Ricardo Castro','From kick-off'],
+ ['Paid media','Mariana','Campaigns, cost per ticket, budget at the gates · with Ricardo Castro, design','From T-20'],
+ ['Community and 1:1','Karolina','Co-hosts, meetups, leader outreach, referrals · with Ricardo Castro','From T-22'],
+ ['Content and speakers','Content','Speaker drops, videos, "who\'s in the room" · with design','From launch'],
+ ['Attendance','Buse','Named seats, reconfirmation, calls, check-in · with the events team','T-14 → T'],
+ ['Sponsors','Partnerships team','Sponsor codes and seats, co-promotion, meetings, the sponsor report · with Ricardo Castro and Karolina','From kick-off'],
+ ['Venue and on-site','Events team','Venue, agenda, check-in, leaders\' dinner, Wall of Fame · with Ricardo Castro','T-8 → T']];
+function berlinExtra(){const x=wizExtra('ag','Berlin','first',{});
+ Object.assign(x,{event:'AgenticCon Berlin',date:'2027-06-04',ttype:'paid',target:600,sold:0,comp:80,csu:90,psu:85,budget:50000,cur:'€',price:299,cacPct:30,leadT:200,tix:'paid',curve:20,launchOff:-147,
+  whyCity:'First AgenticCon in Berlin, with no local database. Goal: 500 ICP attendees in the room (about 600 ticket sales at 85% show-up); 80 sponsor seats come on top.',
+  mix:[['Berlin communities and partners',25,'0'],['ABM and paid',25,'50000'],['1:1 with leaders and Team Packs',15,'0'],['Europe alumni and database',15,'0'],['Newsletter and University',10,'0'],['Speakers and referrals',10,'0']],
+  rows:(()=>{const r=BERROWS();r.splice(3,0,BERSP());return r})(),must:[true,true,true,true,true,true,false,true],tl:BERTL(),owners:BEROWN(),pers:['lead','ai','cxo','prac'],titles:[...PERS[0].titles,...PERS[2].titles,...PERS[1].titles.slice(0,3),...PERS[3].titles.slice(0,4)],
+  qCards:[{t:'Who attends?',v:'Platform, AI platform, ML and infrastructure engineers, SREs and DevEx leads, plus their leaders, from DACH and the rest of Europe.',p:'Roles, seniority, companies'},
+   {t:'Who approves the purchase?',v:'Heads of Platform and AI platform, Directors of Engineering and DevEx, VPs and CTOs who own platform or agent infrastructure.',p:'Who signs off the ticket or the Team Pack'},
+   {t:'What gives each of them a reason to act?',v:'Attendee: agents in production, from speakers they already follow, with peers who have done it.\nApprover: the whole team learns in one day, a clear cost per head with a Team Pack, and a seat at the leaders\' dinner.',p:'Attendee: … / Approver: …'}]});
+ x._t='AgenticCon Berlin: loaded from the brief';return x}
 let wizEt=null,wizCity='';
 function wizExtra(et,city,mtype,more){const free=et==='side'||et==='hok';const ev=et==='pc'?`PlatformCon ${city}`:et==='ag'?`AgenticCon ${city}`:et==='side'?`Side event · ${city}`:`House of Kube · ${city}`;
  const x={etype:et,event:ev,city,mtype,mix:MIX[free?et:mtype].map(r=>r.slice()),tix:free?'free':'paid',conv:free?(et==='hok'?5:15):10,ttype:'room',_t:`${ev}: planner ready`};if(et==='ag')x.rows=[...MUSTROWS(),...agRows()];return Object.assign(x,more||{})}
@@ -1792,7 +1831,7 @@ $$('#wiz .chip').forEach(b=>b.onclick=()=>{wizCity=b.dataset.wc;$('#wz-city').va
 $('#wz-city').addEventListener('input',e=>{wizCity=e.target.value;$$('#wiz .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wc===wizCity));wizDefM()});
 $('#wz-city').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wz-go').click()}});
 $('#wz-opps').onclick=()=>{$('#wiz').hidden=true;$('#b-blank').setAttribute('aria-expanded','false');$('#b-opps').click()};
-$('#wz-go').onclick=()=>{const c=wizCity.trim();if(!c){$('#wz-city').focus();toast('Pick or type a city');return}const x=wizExtra(wizEt,c,$('#wz-m').value);wizClose();wizEt=null;ask('blank',`Starting ${x.event}`,x)};
+$('#wz-go').onclick=()=>{const c=wizCity.trim();if(!c){$('#wz-city').focus();toast('Pick or type a city');return}const x=(wizEt==='ag'&&c.toLowerCase()==='berlin')?berlinExtra():wizExtra(wizEt,c,$('#wz-m').value);wizClose();wizEt=null;ask('blank',`Starting ${x.event}`,x)};
 function askOpp(label,ex){if(wizEt){ex=wizExtra(wizEt,ex.city,(wizEt==='pc'||wizEt==='ag')?'first':'pilot',{date:ex.date,whyCity:ex.whyCity});wizEt=null}ask('blank',label,ex)}
 $('#b-reset').onclick=()=>{if(!hasWork()){try{localStorage.removeItem(KEY)}catch(e){}apply('blank',true);$('#savedl').textContent='Draft cleared from this browser';return}pendingSc='reset';$('#confirm-t').textContent='Reset clears your saved draft in this browser. Copy the playbook first if you want to keep it.';$('#confirm').classList.add('on');$('#c-no').focus()};
 $('#b-opps').onclick=()=>{const o=$('#opps');o.hidden=!o.hidden;$('#b-opps').setAttribute('aria-expanded',!o.hidden);if(!o.hidden){renderOpps();o.scrollIntoView({behavior:'smooth',block:'start'});if(!liveRes.length)liveSearch()}};
@@ -1879,7 +1918,7 @@ let smT=[];function sumLoad(){smT.forEach(clearTimeout);smT=[];const L=$('#sm-lo
 function go(p,top){$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='exp'){renderExp();sumLoad()}if(p==='page')renderPage();if(p==='meas')renderMeasure();requestAnimationFrame(()=>{growAll();$$('#pb tbody tr').forEach(eqRow)});window.scrollTo({top:top?0:$('.steps').offsetTop-4,behavior:'smooth'})}
 $$('.steps button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,true));
-$$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tail','tests','lg','wf','ads','thl','hunter'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c)});
+$$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tail','tests','lg','msgm','wf','ads','thl','hunter'].forEach(k=>$('#c-'+k).hidden=k!==b.dataset.c)});
 document.addEventListener('change',e=>{if(e.target.id!=='imp-f')return;const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#imp-t').value=String(rd.result);$('#b-imp').click()};rd.readAsText(f)});
 $('#cpb').onclick=()=>copyTxt(summaryText(),'Summary copied');
 $('#dlb').onclick=()=>{dl(`event_playbook_${slug()}.txt`,playbook(),'text/plain');toast('Playbook downloaded')};
@@ -1892,6 +1931,13 @@ window.addEventListener('resize',()=>$$('#pb tbody tr').forEach(eqRow));
 $('#lbx').addEventListener('click',e=>{if(e.target.id==='lbx')$('#lbx').hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lbx').hidden)$('#lbx').hidden=true});
 const restored=load();renderAll(true);
 if(restored){$('#savedl').textContent=`Restored your draft from this browser${st.saved?' (saved '+st.saved+')':''}`}
+(function(){let q;try{q=new URLSearchParams(location.search)}catch(e){q=new URLSearchParams('')}
+ const isBer=q.get('case')==='berlin'||(q.get('city')||'').toLowerCase()==='berlin';
+ const hs=(location.hash||'').slice(1);const goH=()=>{if(['setup','aud','page','camp','att','meas','loop','exp'].includes(hs))go(hs)};
+ if(isBer||!restored){apply('blank',false,berlinExtra());$('#savedl').textContent='Loaded: the AgenticCon Berlin brief';goH();return}goH();
+ if(!q.has('city'))return;const g=(k,d)=>q.has(k)&&q.get(k)!==''?q.get(k):d;const et=g('et','ag'),city=g('city','Berlin');
+ const x=wizExtra(et,city,g('m','first'),{date:g('date',''),target:g('target',''),comp:g('comp',''),csu:+g('csu',60),psu:+g('psu',85),budget:g('budget',''),cur:g('cur','€'),leadT:g('leaders',''),whyCity:g('why',''),ttype:g('tt','room')});
+ x._t=`${x.event}: loaded from your link`;apply('blank',false,x);$('#savedl').textContent='Loaded from the link'})();
 })();
 </script>
 
