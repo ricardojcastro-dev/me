@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collateral Desk</title>
+<meta name="claude:search" content="An institutional borrowing and risk simulator for stablecoin loans backed by Bitcoin and tokenized real-world assets such as treasuries, gold and equity ETFs. Users build a collateral portfolio, set loan terms and see health factor, liquidation price and stress-test scenarios on a chart. Minimal light grey and white look with Bitcoin-orange accents. Also known as a crypto lending calculator, LTV calculator or liquidation simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F4F6,#121316);--ink:light-dark(#15171B,#ECEDEF);--mut:light-dark(#697079,#8C929B);--line:light-dark(#DADCE1,#2A2D33);--pan:light-dark(#FFFFFF,#1A1C20);--ac:#F7931A;--acs:light-dark(#FEF1E1,#2B2116);--ok:light-dark(#1f8f4e,#3ccf7c);--el:#E0A800;--ap:light-dark(#d9480f,#ff7a45);--rd:light-dark(#c42121,#f05252)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-weight:500;letter-spacing:-.04em;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:17px;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.sm{font-size:14px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.pri{background:var(--ac);border-color:var(--ac);color:#15171B}.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}button:not(.pri):hover,.btn:not(.pri):hover{box-shadow:inset 0 0 0 1px var(--ac);border-color:var(--ac)}
+::selection{background:var(--ac);color:#15171B}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.logo{font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo small{font-weight:500;color:var(--mut);font-size:14px;margin-left:8px;letter-spacing:0}.j{color:var(--ac)}
+header nav{display:flex;gap:18px;font-size:15px}
+header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:.35em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--pan)}
+.seg button{background:transparent;border:0;color:var(--mut);min-height:36px;padding:6px 14px;font-weight:500}
+.seg button:hover{box-shadow:none;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+header .cta{min-height:40px}
+@media(max-width:720px){header nav{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Collateral Desk<small>by ricardo<span class="j">j</span>castro</small></a>
+    <nav aria-label="Sections"><a href="#borrow">Borrow</a><a href="#risk">Risk</a><a href="#call">Work with me</a></nav>
+    <div class="seg" role="group" aria-label="Audience mode">
+      <button id="mR" type="button" aria-pressed="false">Retail</button>
+      <button id="mI" type="button" aria-pressed="true">Institutional</button>
+    </div>
+    <a class="btn cta pri" href="#call">Book a call</a>
+  </div>
+</header>
+
+<style>
+.hero{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:34em}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.hero .note{font-size:13px;color:var(--mut)}
+.flow{width:100%;height:auto;display:block}
+.flow{background:var(--pan);border-radius:20px}.flow text{font-family:"Inter Tight",sans-serif;fill:var(--ink)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Unlock liquidity without selling your Bitcoin.</h1>
+      <p class="lead">Model how BTC and tokenized real-world assets can back stablecoin loans, and how lenders supply the liquidity behind them. Every parameter is hypothetical and yours to change.</p>
+      <div class="row"><a class="btn pri" href="#borrow">Simulate a loan</a><a class="btn" href="#risk">Stress-test a position</a></div>
+      <p class="note">Unlock liquidity. Stay invested. Educational simulator only: not an offer, not financial advice, not affiliated with any protocol.</p>
+    </div>
+    <svg class="flow" viewBox="0 0 560 360" role="img" aria-labelledby="flowT">
+      <title id="flowT">Collateral flows into a lending vault, which issues a stablecoin loan to the borrower; lenders supply stablecoins to the vault.</title>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F7931A"/></marker></defs>
+      <rect x="10" y="40" width="170" height="150" rx="14" fill="var(--bg)" stroke="var(--line)"/>
+      <circle cx="52" cy="82" r="20" fill="#f7931a"/><text x="52" y="88" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">₿</text>
+      <rect x="82" y="66" width="30" height="30" rx="6" fill="var(--line)"/><rect x="118" y="66" width="30" height="30" rx="6" fill="var(--mut)" fill-opacity=".5"/>
+      <text x="22" y="130" font-size="13" fill-opacity=".7">Collateral</text>
+      <text id="fColl" x="22" y="156" font-size="22" font-weight="600">$0</text>
+      <text id="fMix" x="22" y="178" font-size="12" fill-opacity=".7">BTC + tokenized RWAs</text>
+      <rect x="210" y="70" width="140" height="120" rx="60" fill="var(--acs)" stroke="#F7931A" stroke-width="1.5"/>
+      <text x="280" y="118" text-anchor="middle" font-size="13" fill-opacity=".8">Lending vault</text>
+      <text id="fHF" x="280" y="146" text-anchor="middle" font-size="20" font-weight="600">HF —</text>
+      <text x="280" y="166" text-anchor="middle" font-size="11" fill-opacity=".7">health factor</text>
+      <rect x="380" y="40" width="170" height="150" rx="14" fill="var(--bg)" stroke="var(--line)"/>
+      <circle cx="420" cy="82" r="20" fill="#2775ca"/><text x="420" y="87" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">$</text>
+      <text x="392" y="130" font-size="13" fill-opacity=".7">Stablecoin loan</text>
+      <text id="fLoan" x="392" y="156" font-size="22" font-weight="600">$0</text>
+      <text id="fLtv" x="392" y="178" font-size="12" fill-opacity=".7">LTV —</text>
+      <path d="M182 115H206" stroke="#F7931A" stroke-width="2.5" marker-end="url(#ar)"/>
+      <path d="M352 115H376" stroke="#F7931A" stroke-width="2.5" marker-end="url(#ar)"/>
+      <rect x="190" y="262" width="180" height="76" rx="14" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="280" y="292" text-anchor="middle" font-size="13" fill-opacity=".8">Lenders</text>
+      <text x="280" y="316" text-anchor="middle" font-size="12" fill-opacity=".65">supply stablecoin liquidity</text>
+      <path d="M262 258V196" stroke="#F7931A" stroke-width="2.5" marker-end="url(#ar)"/>
+      <path d="M298 194V254" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+      <text x="306" y="232" font-size="11" fill-opacity=".65">hypothetical yield</text>
+      <text x="22" y="22" font-size="12" fill-opacity=".55">Live from the simulator below</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+@media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--pan);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;font-weight:500;color:var(--mut)}
+td input,td select{min-height:40px;padding:6px 8px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+#pf table{min-width:780px}#pf td:first-child{width:200px}#pf td input{min-width:70px}
+@media(max-width:600px){#pf table{min-width:0}#pf td.num{text-align:start}#pf td:first-child{width:auto}}
+.x{min-height:40px;padding:6px 12px;color:var(--mut);border-color:var(--line);font-weight:500}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.quick button{min-height:36px;padding:4px 14px;font-size:14px;font-weight:500;border-color:var(--line)}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;margin:6px 0}
+.chk input{width:20px;min-height:20px;height:20px}
+.warn{border-left:3px solid var(--rd);padding:8px 12px;background:color-mix(in srgb,var(--rd) 9%,transparent);border-radius:6px;font-size:14px;margin:10px 0}
+.res{position:sticky;top:80px}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big .v{font-size:clamp(40px,5vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;color:#fff}
+.ok{background:var(--ok)}.el{background:var(--el);color:#15171B}.ap{background:var(--ap)}.rd{background:var(--rd)}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:16px 0 0;font-size:15px}
+dt,dd{padding:8px 0;border-top:1px solid var(--line);margin:0}
+dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+dt.hd{grid-column:1/-1;font-weight:600;padding-top:16px;color:var(--ink);border-top:0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.conc div.r{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+@media(max-width:960px){.res{position:static}}
+</style>
+<section class="band" id="borrow">
+  <div class="wrap">
+    <h2>Borrowing simulator</h2>
+    <p class="mut" style="max-width:62ch">Build a collateral position, set hypothetical loan terms and see borrowing capacity, health factor and the price at which liquidation would start. Assets and prices are illustrative, not confirmed collateral or live quotes.</p>
+<div class="card" style="margin-top:24px">
+          <h3 id="pfTitle">Collateral portfolio</h3>
+          <div id="pf"></div>
+          <button id="add" type="button" class="" style="margin-top:10px">Add collateral asset</button>
+          <p class="sm mut" style="margin:10px 0 0">Sensitivity: how much an asset moves when the market scenario moves 100%. BTC is 1.0; treasuries 0. Hypothetical, edit freely.</p>
+        </div>
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <h3>Loan terms</h3>
+          <label for="loan">Stablecoin loan (USD)</label>
+          <input id="loan" type="number" min="0" step="1000" inputmode="decimal">
+          <div class="quick" role="group" aria-label="Set loan as share of capacity"><span class="sm mut" style="align-self:center">Of capacity:</span><button type="button" data-q=".25">25%</button><button type="button" data-q=".5">50%</button><button type="button" data-q=".75">75%</button><button type="button" data-q="1">Max</button></div>
+          <div id="capWarn"></div>
+          <div class="f3" style="margin-top:10px">
+            <div><label for="apr">Borrowing APR %</label><input id="apr" type="number" min="0" step="0.25"></div>
+            <div><label for="months">Duration (months)</label><input id="months" type="number" min="1" max="120" step="1"></div>
+            <div><label for="fee">Origination fee %</label><input id="fee" type="number" min="0" step="0.1"></div>
+            <div><label for="pen">Liquidation penalty %</label><input id="pen" type="number" min="0" step="0.5"></div>
+          </div>
+          <label class="chk"><input id="incFee" type="checkbox"> Add origination fee to outstanding debt</label>
+          <label class="chk"><input id="incInt" type="checkbox"> Include interest accrued to maturity in debt</label>
+        </div>
+      </div>
+      <aside class="card res" aria-live="polite">
+        <h3>Position overview</h3>
+        <div class="big"><span class="v" id="oHF">—</span><span class="chip" id="oSt">—</span></div>
+        <p class="sm mut" style="margin:6px 0 0">Health factor = collateral × liquidation threshold ÷ outstanding debt. Below 1.0, liquidation can start.</p>
+        <dl id="out"></dl>
+        <div id="concBox" class="conc" style="margin-top:18px"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+#risk{border-top:1px solid var(--line)}
+.scn{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+.scn button{min-height:40px;padding:6px 14px;border-color:var(--line);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.scn button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:12px;align-items:center;max-width:560px}
+.sl input{padding:0;border:0;accent-color:var(--ac)}
+.rgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+@media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+#chart{width:100%;height:320px;display:block;background:var(--pan);border-radius:14px}
+#chart text{font:12px "Inter Tight",sans-serif;fill:var(--mut)}
+.rd-box{background:var(--pan);border-radius:14px;padding:20px}
+.rd-box .v{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+tr.sel td{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 28px;margin-top:28px;font-size:15px}
+.facts p{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="risk">
+  <div class="wrap">
+    <h2>Risk simulator</h2>
+    <p class="mut" style="max-width:62ch">Move the market and watch the same position. The scenario moves BTC one for one; other assets move by their sensitivity. Debt follows the fee and interest settings above.</p>
+    <div class="scn" id="scn" role="group" aria-label="Preset scenarios"></div>
+    <div class="sl"><label for="sc" style="margin:0">Custom move</label><input id="sc" type="range" min="-90" max="50" step="1"><output id="scO" for="sc" style="font-weight:600;font-variant-numeric:tabular-nums">0%</output></div>
+    <div class="rgrid">
+      <div><svg id="chart" role="img" aria-label="Collateral value, liquidation-weighted collateral and outstanding debt across market scenarios"></svg>
+        <p class="sm mut" style="margin-top:8px">Liquidation starts where collateral × liquidation threshold falls below debt.</p></div>
+      <div class="rd-box" aria-live="polite">
+        <div class="sm mut" id="rLbl">Scenario</div>
+        <div class="big" style="margin:6px 0 14px"><span class="v" id="rHF">—</span><span class="chip" id="rSt">—</span></div>
+        <dl id="rOut" style="margin-top:0"></dl>
+        <h3 style="margin-top:18px">Risk bands</h3>
+        <div class="th">
+          <div><label for="thH">Healthy at HF ≥</label><input id="thH" type="number" min="1" step="0.05"></div>
+          <div><label for="thE">Elevated at HF ≥</label><input id="thE" type="number" min="1" step="0.05"></div>
+        </div>
+        <p class="sm mut" style="margin:8px 0 0">Between 1.0 and the elevated band: approaching liquidation. Below 1.0: threshold reached.</p>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:28px">
+      <table class="stack" id="rTab"><thead><tr><th>Scenario</th><th class="num">BTC price</th><th class="num">Collateral</th><th class="num">LTV</th><th class="num">Health factor</th><th class="num">Buffer</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="facts">
+      <p><b>Market hours.</b> BTC trades 24/7; tokenized equities may follow exchange hours, so prices can gap at the open.</p>
+      <p><b>Oracles.</b> Liquidations depend on price feeds that can lag, deviate or fail.</p>
+      <p><b>Liquidity.</b> Selling collateral in a fast market can fetch less than the quoted price.</p>
+      <p><b>Tokenization structure.</b> Custody, redemption rights and issuer risk sit behind every RWA token.</p>
+      <p><b>Smart contracts.</b> Bugs, upgrades and admin keys add risk the formulas here ignore.</p>
+      <p><b>Liquidation execution.</b> Real protocols may liquidate partially, in auctions or with different penalties.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#call{border-top:1px solid var(--line)}
+#call .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+#call p{color:var(--mut);max-width:56ch}
+#call .mail{font-size:14px;color:var(--mut);margin-top:10px}
+#call h2 a{text-decoration:none;border-bottom:2px solid var(--ac)}
+@media(max-width:860px){#call .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13px;color:var(--mut)}
+footer .wrap p{max-width:90ch}
+</style>
+<section class="band" id="call">
+  <div class="wrap">
+    <div>
+      <h2>Building BTC-backed or RWA lending?</h2>
+      <p>This simulator is a portfolio piece by <a href="https://ricardojcastro.pt" style="color:var(--ink)">ricardo<span class="j">j</span>castro</a>, growth and GTM operator, formerly at RootstockLabs. I help lending and RWA teams with go-to-market, institutional lead generation, events and CRM operations.</p>
+    </div>
+    <div>
+      <a class="btn pri" href="mailto:me@ricardojcastro.pt?subject=Collateral%20Desk%20-%20GTM%20call">Book a call</a>
+      <div class="mail">me@ricardojcastro.pt</div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <p>Hypothetical simulator for education. Asset prices, loan-to-value ratios, liquidation thresholds, sensitivities, rates and fees are illustrative assumptions, not live data or the terms of any protocol. Listed assets are examples, not confirmed collateral. Formulas are simplified: actual liquidation mechanics, interest accrual and fees differ between protocols. Tax effects are excluded. Nothing here is an offer or financial advice.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const A={
+ BTC:{n:'Bitcoin (BTC)',p:90000,ltv:50,lt:65,s:1},
+ TBILL:{n:'Tokenized T-bill fund',p:100,ltv:85,lt:90,s:0},
+ GOLD:{n:'Tokenized gold (oz)',p:2600,ltv:60,lt:75,s:.15},
+ SPY:{n:'S&P 500 ETF (tokenized)',p:600,ltv:50,lt:65,s:.4},
+ QQQ:{n:'Nasdaq 100 ETF (tokenized)',p:520,ltv:50,lt:65,s:.45},
+ AAPL:{n:'Apple (tokenized)',p:230,ltv:40,lt:55,s:.5},
+ NVDA:{n:'Nvidia (tokenized)',p:180,ltv:40,lt:55,s:.6},
+ TSLA:{n:'Tesla (tokenized)',p:400,ltv:35,lt:50,s:.7},
+ MSFT:{n:'Microsoft (tokenized)',p:480,ltv:40,lt:55,s:.45},
+ AMZN:{n:'Amazon (tokenized)',p:220,ltv:40,lt:55,s:.5},
+ GOOGL:{n:'Alphabet (tokenized)',p:250,ltv:40,lt:55,s:.5},
+ META:{n:'Meta (tokenized)',p:650,ltv:40,lt:55,s:.55}
+};
+const mk=(a,q)=>({a,q,p:A[a].p,ltv:A[a].ltv,lt:A[a].lt,s:A[a].s});
+const DEF=()=>({mode:'i',r:{rows:[mk("BTC",2)],loan:60000},i:{rows:[mk('BTC',120),mk('QQQ',8000),mk('TBILL',30000),mk("GOLD",1000)],loan:9000000},apr:8,months:12,fee:.5,pen:5,incFee:true,incInt:true,th:{h:1.5,e:1.2},sc:-20});
+let S;
+const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const m=v=>isFinite(v)?fmt.format(v):'—';
+const pc=(v,d=1)=>isFinite(v)?(v*100).toFixed(d)+'%':'—';
+const cmp=v=>Math.abs(v)>=1e6?'$'+(v/1e6).toFixed(v>=1e7?0:1)+'M':Math.abs(v)>=1e3?'$'+Math.round(v/1e3)+'k':'$'+Math.round(v);
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>=0?n:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=()=>S[S.mode];
+const rows=()=>S.mode==='r'?cur().rows.slice(0,1).map(r=>({...r,s:1})):cur().rows;
+const SC=[30,20,10,0,-10,-20,-30,-40,-50];
+
+function model(x){let V=0,cap=0,lw=0;for(const r of rows()){const v=Math.max(0,r.q*r.p*(1+x*r.s));V+=v;cap+=v*r.ltv/100;lw+=v*r.lt/100}return{V,cap,lw}}
+function debt(){const L=num(cur().loan),fee=L*S.fee/100,int=L*S.apr/100*S.months/12;return{L,fee,int,D:L+(S.incFee?fee:0)+(S.incInt?int:0)}}
+function driver(){const R=rows();return R.find(r=>r.a==='BTC')||R.reduce((b,r)=>r.q*r.p*r.s>(b?b.q*b.p*b.s:-1)?r:b,null)}
+function liq(D){
+ const R=rows();if(!R.length)return{k:'empty'};if(D<=0)return{k:'nodebt'};
+ let L0=0,Ls=0,mx=0;for(const r of R){const v=r.q*r.p*r.lt/100;L0+=v;Ls+=v*r.s;mx=Math.max(mx,r.s)}
+ if(L0<D)return{k:'now',x:0};if(Ls<=0)return{k:'insens'};
+ const x=(D-L0)/Ls;if(mx>0&&x<-1/mx)return{k:'range'};
+ const d=driver();return{k:'ok',x,d,price:d.p*(1+x*d.s),move:x*d.s}
+}
+function st(hf){if(!isFinite(hf)||hf>=S.th.h)return['Healthy','ok'];if(hf>=S.th.e)return['Elevated risk','el'];if(hf>=1)return['Approaching liquidation','ap'];return['Liquidation threshold reached','rd']}
+const hfTxt=hf=>isFinite(hf)?hf.toFixed(2):'∞';
+
+function renderPF(){
+ const R=cur().rows,opts=a=>Object.keys(A).map(k=>`<option value="${k}"${k===a?' selected':''}>${esc(A[k].n)}</option>`).join('');
+ $('add').hidden=S.mode==='r';
+ $('pfTitle').textContent=S.mode==='r'?'Collateral asset':'Collateral portfolio';
+ if(S.mode==='r'){const r=R[0];
+  $('pf').innerHTML=`<div class="f3"><div><label for="r_a">Asset</label><select id="r_a" data-i="0" data-f="a">${opts(r.a)}</select></div>
+  <div><label for="r_q">Quantity</label><input id="r_q" type="number" min="0" step="any" data-i="0" data-f="q" value="${r.q}"></div>
+  <div><label for="r_p">Illustrative price (USD)</label><input id="r_p" type="number" min="0" step="any" data-i="0" data-f="p" value="${r.p}"></div>
+  <div><label for="r_l">Max LTV %</label><input id="r_l" type="number" min="0" max="100" step="1" data-i="0" data-f="ltv" value="${r.ltv}"></div>
+  <div><label for="r_t">Liquidation threshold %</label><input id="r_t" type="number" min="0" max="100" step="1" data-i="0" data-f="lt" value="${r.lt}"></div></div>`;return}
+ $('pf').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Asset</th><th>Quantity</th><th>Price</th><th class="num">Value</th><th>Max LTV %</th><th>Liq. thr. %</th><th>Sensitivity</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr>
+ <td><select id="a${i}" aria-label="Asset ${i+1}" data-i="${i}" data-f="a">${opts(r.a)}</select></td>
+ <td><input id="q${i}" aria-label="Quantity" type="number" min="0" step="any" data-i="${i}" data-f="q" value="${r.q}"></td>
+ <td><input id="p${i}" aria-label="Price" type="number" min="0" step="any" data-i="${i}" data-f="p" value="${r.p}"></td>
+ <td class="num" id="v${i}"></td>
+ <td><input id="l${i}" aria-label="Max LTV" type="number" min="0" max="100" data-i="${i}" data-f="ltv" value="${r.ltv}"></td>
+ <td><input id="t${i}" aria-label="Liquidation threshold" type="number" min="0" max="100" data-i="${i}" data-f="lt" value="${r.lt}"></td>
+ <td><input id="s${i}" aria-label="Sensitivity" type="number" min="0" max="2" step="0.05" data-i="${i}" data-f="s" value="${r.s}"></td>
+ <td><button class="x" type="button" data-del="${i}" aria-label="Remove ${esc(A[r.a].n)}"${R.length<2?' disabled':''}>Remove</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function calc(){
+ const M=model(0),{L,fee,int,D}=debt(),hf=D>0?M.lw/D:Infinity,lq=liq(D),[sn,sc]=st(hf),ltw=M.V?M.lw/M.V:0,liqV=ltw?D/ltw:NaN;
+ if(S.mode==='i')cur().rows.forEach((r,i)=>{const c=$('v'+i);if(c)c.textContent=m(r.q*r.p)});
+ $('oHF').textContent=hfTxt(hf);$('oSt').textContent=sn;$('oSt').className='chip '+sc;
+ const over=L-M.cap;
+ $('capWarn').innerHTML=M.V<=0?'<div class="warn">Add a collateral quantity and price to start.</div>':over>0.5?`<div class="warn">This loan exceeds the hypothetical maximum LTV by ${m(over)}. A lender would normally refuse it or ask for more collateral.</div>`:'';
+ const lqTxt=lq.k==='ok'?[m(lq.price),pc(lq.move)]:lq.k==='now'?['At current prices','Already reached']:lq.k==='nodebt'?['No debt','—']:lq.k==='insens'?['Not price-driven','—']:['Beyond modelled range','—'];
+ const dn=lq.d?lq.d.a:'BTC';
+ const rowsOut=[['hd','Collateral'],['Total collateral value',m(M.V)],['Max hypothetical borrowing capacity',m(M.cap)],['Weighted liquidation threshold',pc(ltw)],
+ ['hd','Loan'],['Stablecoin loan',m(L)],['Initial LTV',pc(M.V?L/M.V:NaN)],['Origination fee',m(fee)],['Monthly interest',m(L*S.apr/100/12)],['Total interest ('+S.months+' mo)',m(int)],['Total repayment',m(L+fee+int)],['Outstanding debt (per settings)',m(D)],
+ ['hd','Liquidation'],['Liquidation collateral value',m(liqV)],[dn+' liquidation price',lqTxt[0]],[dn+' move to liquidation',lqTxt[1]],['Remaining collateral buffer',isFinite(liqV)?m(M.V-liqV)+' · '+pc(M.V?(M.V-liqV)/M.V:NaN):'—'],['Est. liquidation penalty',m(D*S.pen/100)]];
+ $('out').innerHTML=rowsOut.map(([a,b])=>a==='hd'?`<dt class="hd">${b}</dt>`:`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+ // concentration
+ if(S.mode==='i'&&M.V>0){const g={};cur().rows.forEach(r=>{g[r.a]=(g[r.a]||0)+r.q*r.p});const e=Object.entries(g).sort((a,b)=>b[1]-a[1]),top=e[0][1]/M.V;
+  $('concBox').innerHTML=`<h3>Concentration and capital efficiency</h3>${e.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><div class="bar"><i style="width:${(v/M.V*100).toFixed(1)}%"></i></div><span class="num" style="text-align:right">${pc(v/M.V,0)}</span></div>`).join('')}
+  <div class="r"><span>Capacity used</span><div class="bar"><i style="width:${Math.min(100,M.cap?L/M.cap*100:0).toFixed(1)}%;background:${L>M.cap?'var(--rd)':'var(--ac)'}"></i></div><span style="text-align:right">${pc(M.cap?L/M.cap:NaN,0)}</span></div>
+  <p class="sm mut" style="margin-top:8px">${top>.5?`${esc(e[0][0])} is ${pc(top,0)} of collateral: a single-asset shock drives most of the risk.`:'No single asset is above half of the collateral.'}</p>`}else $('concBox').innerHTML='';
+ // hero
+ $('fColl').textContent=cmp(M.V);$('fLoan').textContent=cmp(L);$('fHF').textContent='HF '+hfTxt(hf);$('fLtv').textContent='LTV '+pc(M.V?L/M.V:NaN,0);
+ $('fMix').textContent=S.mode==='r'?A[cur().rows[0].a].n:cur().rows.length+' collateral assets';
+ risk(D,lq);
+ snap();
+}
+
+function risk(D,lq){
+ const d=driver(),x=S.sc/100;
+ $('sc').value=S.sc;$('scO').textContent=(S.sc>0?'+':'')+S.sc+'%';
+ $('scn').innerHTML=SC.map(v=>`<button type="button" data-sc="${v}" aria-pressed="${v===S.sc}">${v>0?'+':''}${v===0?'No change':v+'%'}</button>`).join('');
+ const row=v=>{const M=model(v/100),hf=D>0?M.lw/D:Infinity,ltw=M.V?M.lw/M.V:0,lv=ltw?D/ltw:NaN;return{v,M,hf,ltv:M.V?D/M.V:NaN,buf:M.V-lv,bp:M.V?(M.V-lv)/M.V:NaN,s:st(hf),pr:d?d.p*(1+v/100*d.s):NaN}};
+ const c=row(S.sc);
+ $('rLbl').textContent='Scenario: '+(S.sc>0?'+':'')+S.sc+'% market move'+(d?` · ${d.a} at ${m(c.pr)}`:'');
+ $('rHF').textContent=hfTxt(c.hf);$('rSt').textContent=c.s[0];$('rSt').className='chip '+c.s[1];
+ $('rOut').innerHTML=[['Collateral value',m(c.M.V)],['Outstanding debt',m(D)],['Updated LTV',pc(c.ltv)],['Remaining buffer',isFinite(c.buf)?m(c.buf)+' · '+pc(c.bp):'—'],['Liquidation reached',c.hf<1?'Yes':'No']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ const list=[...new Set([...SC,S.sc])].sort((a,b)=>b-a);
+ $('rTab').tBodies[0].innerHTML=list.map(v=>{const r=row(v);return`<tr${v===S.sc?' class="sel"':''}><td>${v>0?'+':''}${v}%</td><td class="num">${m(r.pr)}</td><td class="num">${m(r.M.V)}</td><td class="num">${pc(r.ltv)}</td><td class="num">${hfTxt(r.hf)}</td><td class="num">${isFinite(r.buf)?m(r.buf):'—'}</td><td><span class="chip ${r.s[1]}">${r.s[0]}</span></td></tr>`}).join('');
+ draw(D,lq,d);
+}
+
+function draw(D,lq,d){
+ const svg=$('chart'),w=svg.clientWidth||640,h=320,pl=58,pr=16,pt=18,pb=48,x0=-90,x1=50;
+ const X=v=>pl+(v-x0)/(x1-x0)*(w-pl-pr);
+ const pts=[];for(let v=x0;v<=x1;v+=2){const M=model(v/100);pts.push([v,M.V,M.lw])}
+ const ymax=Math.max(D,...pts.map(p=>p[1]))*1.08||1,Y=v=>pt+(1-v/ymax)*(h-pt-pb);
+ const path=k=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('');
+ let g='';
+ for(let i=0;i<=4;i++){const v=ymax*i/4;g+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${cmp(v)}</text>`}
+ for(let v=-80;v<=40;v+=20){const xx=X(v);g+=`<text x="${xx}" y="${h-pb+18}" text-anchor="middle">${v>0?'+':''}${v}%</text>`;if(d&&w>460)g+=`<text x="${xx}" y="${h-pb+34}" text-anchor="middle" style="font-size:11px">${cmp(d.p*(1+v/100*d.s))}</text>`}
+ if(lq.k==='ok'||lq.k==='now'){const lx=lq.k==='ok'?Math.max(X(x0),Math.min(X(x1),X(lq.x*100))):X(x1);g+=`<rect x="${pl}" y="${pt}" width="${Math.max(0,lx-pl)}" height="${h-pt-pb}" fill="var(--rd)" fill-opacity=".08"/><line x1="${lx}" x2="${lx}" y1="${pt}" y2="${h-pb}" stroke="var(--rd)" stroke-dasharray="4 4"/>${lx-pl>110?`<text x="${pl+8}" y="${pt+16}" style="fill:var(--rd)">Liquidation zone</text>`:''}`}
+ g+=`<path d="${path(1)}" fill="none" stroke="var(--ac)" stroke-width="2.5"/><path d="${path(2)}" fill="none" stroke="var(--ac)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ if(D>0)g+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(D)}" y2="${Y(D)}" stroke="var(--ink)" stroke-width="1.5"/><text x="${w-pr}" y="${Y(D)-6}" text-anchor="end" style="fill:var(--ink)">Outstanding debt</text>`;
+ const e=pts[pts.length-1];g+=`<text x="${X(e[0])-4}" y="${Y(e[1])-8}" text-anchor="end" style="fill:var(--ac)">Collateral value</text><text x="${X(e[0])-4}" y="${Y(e[2])+16}" text-anchor="end" style="fill:var(--ac)">× liq. threshold</text>`;
+ const M=model(S.sc/100),sx=X(S.sc);g+=`<line x1="${sx}" x2="${sx}" y1="${pt}" y2="${h-pb}" stroke="var(--mut)" stroke-opacity=".5"/><circle cx="${sx}" cy="${Y(M.V)}" r="5" fill="var(--ac)" stroke="var(--bg)" stroke-width="2"/>`;
+ g+=`<text x="${pl}" y="${h-4}" style="font-size:11px">Market move${d?' · '+esc(d.a)+' price':''}</text>`;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
+}
+
+function setInputs(){$('loan').value=cur().loan;['apr','months','fee','pen'].forEach(k=>$(k).value=S[k]);$('incFee').checked=S.incFee;$('incInt').checked=S.incInt;$('thH').value=S.th.h;$('thE').value=S.th.e;
+ $('mR').setAttribute('aria-pressed',S.mode==='r');$('mI').setAttribute('aria-pressed',S.mode==='i')}
+function all(){renderPF();setInputs();calc()}
+let snap=()=>{};
+
+$('pf').addEventListener('input',e=>{const t=e.target,i=t.dataset.i,f=t.dataset.f;if(i==null)return;const r=cur().rows[+i];
+ if(f==='a'){cur().rows[+i]=mk(t.value,r.q);renderPF();calc();return}
+ r[f]=num(t.value);calc()});
+$('pf').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur().rows.splice(+b.dataset.del,1);renderPF();calc()});
+$('add').addEventListener('click',()=>{const used=new Set(cur().rows.map(r=>r.a)),k=Object.keys(A).find(k=>!used.has(k))||'SPY';cur().rows.push(mk(k,0));renderPF();calc();const n=cur().rows.length-1;$('q'+n)?.focus()});
+$('loan').addEventListener('input',e=>{cur().loan=num(e.target.value);calc()});
+['apr','months','fee','pen'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=k==='months'?Math.max(1,Math.round(num(e.target.value))||1):num(e.target.value);calc()}));
+['incFee','incInt'].forEach(k=>$(k).addEventListener('change',e=>{S[k]=e.target.checked;calc()}));
+$('thH').addEventListener('input',e=>{S.th.h=Math.max(1,num(e.target.value));calc()});
+$('thE').addEventListener('input',e=>{S.th.e=Math.max(1,num(e.target.value));calc()});
+document.querySelector('.quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(!q)return;cur().loan=Math.floor(model(0).cap*+q/100)*100;$('loan').value=cur().loan;calc()});
+$('scn').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.sc=+b.dataset.sc;calc();document.querySelector('#scn [data-sc="'+S.sc+'"]')?.focus()});
+$('sc').addEventListener('input',e=>{S.sc=+e.target.value;calc()});
+$('mR').addEventListener('click',()=>{S.mode='r';all()});
+$('mI').addEventListener('click',()=>{S.mode='i';all()});
+const ro=new ResizeObserver(()=>calc());
+
+function start(d){
+ S=d&&d.S&&d.S.i?d.S:DEF();
+ const hot=window.claude?.hot;if(hot?.snapshot)snap=()=>hot.snapshot(()=>({S}));
+ all();ro.observe($('chart'));
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
