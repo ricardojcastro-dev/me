@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growth Planner · Ricardo Castro × Stellaxius</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="An interview concept by Ricardo Castro: a pipeline, audience and ABM campaign planner for a Salesforce consultancy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%23011321%22/%3E%3Ccircle cx=%2240%22 cy=%2215%22 r=%225.5%22 fill=%22%23F7931A%22/%3E%3Cpath d=%22M40 28v15a11 11 0 0 1-11 11h-5%22 fill=%22none%22 stroke=%22%23F7931A%22 stroke-width=%228.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#011321;--navy2:#0A2338;--bg:#F4F6F9;--ink:#011321;--mute:#5B6878;--line:#DCE2EA;--card:#FFFFFF;--soft:#EBEFF4;--accent:#F7931A;--blue:#0B6BCB;--sky:#38B6FF;--bsoft:#E4F1FC;--ok:#1E7A43;--oksoft:#DDF3E5;--bad:#B42828;--badsoft:#FADADA;--amber:#B45309;--asoft:#FEF3C7;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#011321;--ink:#E8EEF5;--mute:#8FA0B3;--line:#1C3349;--card:#0A2338;--soft:#11304A;--blue:#5CC3FF;--bsoft:#0E3150;--oksoft:#16321F;--ok:#6FD39A;--badsoft:#3A1616;--bad:#F08A8A;--amber:#F5B544;--asoft:#3A2C10}}
+html{color-scheme:light dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.band{background:var(--navy);color:#E8EEF5}
+.band nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;gap:1rem;font-size:.92rem}
+.sig{font-weight:600;letter-spacing:-.02em;text-decoration:none;color:#fff}.sig b{color:var(--accent);font-weight:inherit}
+.navr{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;padding:.38rem .85rem;border:1px solid #2A4763;border-radius:999px;font-size:.85rem;color:#B9C8D8;text-decoration:none;background:none;cursor:pointer}
+.pill:hover{color:#fff;border-color:var(--sky)}
+.band header{padding:1.5rem 0 2rem}
+.band h1{margin:0;font-weight:500;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.045em;line-height:1.05}.band h1 span{color:var(--sky)}
+.band p.lede{margin:.9rem 0 0;color:#9DB0C4;max-width:44rem;font-size:1.05rem}
+.disc{display:inline-block;margin-top:1rem;font-size:.8rem;color:#F5B544;background:#3A2C10;border-radius:8px;padding:.3rem .6rem}
+.steps{position:sticky;top:0;z-index:20;background:var(--navy);border-top:1px solid #1F3A55}
+.steps .wrap{display:flex;gap:.35rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:none}
+.steps button{white-space:nowrap;border:1px solid #2A4763;background:none;color:#B9C8D8;border-radius:999px;padding:.42rem .9rem;font-size:.86rem;cursor:pointer}
+.steps button em{font-style:normal;color:var(--sky);font-weight:600;margin-right:.35rem}
+.steps button[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}.steps button[aria-selected="true"] em{color:var(--blue)}
+.steps button.sum{border-color:var(--sky);color:var(--sky)}
+main{padding:2rem 0 5rem}
+.panel{display:none}.panel.on{display:block}
+.sech h2{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:500;letter-spacing:-.03em}
+.sech p{margin:.5rem 0 1.5rem;color:var(--mute);max-width:46rem}
+.card{background:var(--card);border-radius:18px;padding:1.25rem 1.35rem;margin-bottom:1rem}
+.card h3{margin:0 0 .3rem;font-size:1.05rem;font-weight:600}
+.card p.sub{margin:0 0 1rem;color:var(--mute);font-size:.9rem}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media (max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:.3rem;font-size:.8rem;color:var(--mute)}
+input[type=number],input[type=text],input[type=search],select,textarea{width:100%;min-width:0;padding:.5rem .65rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.92rem}
+textarea{resize:vertical;line-height:1.4}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--soft);border-radius:14px;padding:.85rem 1rem}.kpi b{display:block;font-size:1.6rem;font-weight:600;letter-spacing:-.03em;line-height:1.1}.kpi span{font-size:.78rem;color:var(--mute)}
+.kpi.hl{background:var(--bsoft)}.kpi.hl b{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1px solid var(--line);border-radius:999px;padding:.32rem .75rem;font-size:.84rem;background:none;cursor:pointer;color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--bsoft);border-color:var(--blue);color:var(--blue);font-weight:600}
+.addin{display:flex;gap:.4rem;margin-top:.6rem;max-width:26rem}.addin input{flex:1}
+.btn{border:1px solid var(--ink);background:none;border-radius:999px;padding:.5rem 1rem;font-size:.88rem;cursor:pointer;font-weight:500}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{padding:.32rem .75rem;font-size:.8rem}
+.lnk{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:0;font-size:.85rem}
+.lbl{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .5rem;border-radius:6px;background:var(--soft);color:var(--mute)}
+.lbl.v{background:var(--bsoft);color:var(--blue)}.lbl.h{background:var(--asoft);color:var(--amber)}
+.note{font-size:.82rem;color:var(--mute);margin:.75rem 0 0}
+.nextp{display:flex;justify-content:flex-end;margin-top:1.5rem}
+.def{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}@media (max-width:760px){.def{grid-template-columns:1fr}}
+.def div{background:var(--soft);border-radius:14px;padding:.9rem}.def b{display:block;font-size:.95rem;margin-bottom:.35rem}.def textarea{background:var(--card)}
+.calc{font-size:.9rem;color:var(--mute);margin:.9rem 0 0}.calc b{color:var(--ink)}
+
+/* segments + accounts */
+.seg{background:var(--card);border-radius:16px;padding:1rem 1.1rem;border:1px solid transparent;border-top:3px solid var(--blue);cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.seg:hover{border-color:var(--line);border-top-color:var(--blue)}.seg[aria-pressed="true"]{background:var(--bsoft);border-color:var(--blue)}
+.sacc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.8rem}@media (max-width:900px){.sacc{grid-template-columns:1fr 1fr}}@media (max-width:560px){.sacc{grid-template-columns:1fr}}
+.sa{background:var(--soft);border-radius:12px;padding:.75rem .85rem;cursor:pointer;border:1px solid transparent;text-align:left;font:inherit;color:inherit}.sa:hover{border-color:var(--blue)}.sa b{display:block;font-size:.95rem}.sa span{display:block;font-size:.8rem;color:var(--mute)}.sa .tg{display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap}
+.trg{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}.trg span{font-size:.78rem;background:var(--asoft);color:var(--amber);border-radius:999px;padding:.2rem .6rem}
+.seg b{display:block;margin:.35rem 0 .5rem;font-size:1rem}.seg p{margin:.3rem 0;font-size:.85rem;color:var(--mute)}.seg p strong{color:var(--ink);font-weight:600}
+.wts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem;margin-bottom:1rem}
+.wts label{font-size:.78rem;color:var(--mute);display:flex;flex-direction:column;gap:.25rem}.wts b{color:var(--ink)}.wts input{accent-color:var(--blue)}
+@media (max-width:760px){.wts{grid-template-columns:1fr 1fr}}
+.filt{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}.filt select,.filt input{width:auto;flex:1 1 10rem}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem}
+table.t th{text-align:left;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:.5rem;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+table.t td{padding:.55rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+#acc tbody tr{cursor:pointer}#acc tbody tr:hover{background:var(--soft)}#acc tbody tr.on{background:var(--bsoft)}
+.sb{display:inline-block;min-width:2.3rem;text-align:center;font-weight:700;border-radius:8px;padding:.1rem .35rem}
+.t1{background:var(--oksoft);color:var(--ok)}.t2{background:var(--bsoft);color:var(--blue)}.t3{background:var(--soft);color:var(--mute)}
+.src{font-size:.75rem;color:var(--blue);text-decoration:none;font-weight:600}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1rem}@media (max-width:860px){.prof{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:14px;padding:1rem}.box h4{margin:0 0 .5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.box ul{margin:0;padding-left:1.1rem;font-size:.88rem}.box li{margin:.25rem 0}
+.msg{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem;font-size:.86rem;line-height:1.5}
+.og{display:flex;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap}.og select{width:auto;flex:1}
+.adda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:.5rem;margin-top:.8rem}@media (max-width:860px){.adda{grid-template-columns:1fr 1fr}}
+
+/* playbook */
+.pbg{margin-bottom:1.25rem}
+.pbg h4{display:flex;align-items:center;gap:.5rem;margin:0 0 .4rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.pbg h4 i{width:.6rem;height:.6rem;border-radius:50%;display:block}
+.pbg h4 small{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute)}
+table.pb{width:100%;border-collapse:separate;border-spacing:0 .35rem;font-size:.86rem;table-layout:fixed}
+table.pb th{text-align:left;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:0 .45rem;font-weight:600}
+table.pb td{background:var(--card);padding:.45rem;vertical-align:top}
+table.pb td:first-child{border-radius:12px 0 0 12px;width:2rem;cursor:grab;color:var(--mute);text-align:center;padding-top:.75rem}
+table.pb td:last-child{border-radius:0 12px 12px 0;width:2.4rem;text-align:center}
+table.pb textarea{border:0;background:transparent;padding:.25rem .3rem;font-size:.86rem;resize:none;overflow:hidden;min-height:2.2rem}
+table.pb textarea:focus{background:var(--bg)}
+table.pb textarea.c{font-weight:600}
+table.pb tbody.drop td{outline:2px dashed var(--blue);outline-offset:-2px}
+table.pb tbody:empty::after{content:"Drag a campaign here";display:block;padding:.8rem;color:var(--mute);font-size:.82rem;border:1px dashed var(--line);border-radius:12px}
+tr.dragging{opacity:.4}
+.rm{border:0;background:none;color:var(--mute);cursor:pointer;font-size:1.1rem}
+.ty{width:100%;font-size:.75rem;padding:.25rem;margin-top:.3rem}
+@media (max-width:760px){table.pb,table.pb tbody,table.pb tr,table.pb td{display:block;width:100%!important}table.pb thead{display:none}table.pb tr{margin-bottom:.5rem;background:var(--card);border-radius:12px;padding:.4rem}table.pb td{background:none;border-radius:0!important;padding:.15rem .3rem}table.pb td:first-child{display:none}table.pb td:last-child{text-align:right}table.pb td[data-h]::before{content:attr(data-h);display:block;font-size:.66rem;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}}
+.ct{display:flex;gap:.35rem;flex-wrap:wrap;margin:1rem 0}
+.ct button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.4rem .85rem;font-size:.85rem;cursor:pointer}
+.ct button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cpan{display:none}.cpan.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.ic{background:var(--card);border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.ic h4{margin:0;font-size:1rem}.ic .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);font-weight:700}
+.ic p{margin:0;font-size:.87rem;color:var(--mute)}.ic p b{color:var(--ink);font-weight:600}
+.ic ul{margin:.2rem 0 0;padding-left:1.1rem;font-size:.87rem}
+.ic .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.5rem;gap:.5rem}
+.seq{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.seq li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.6rem;font-size:.86rem;background:var(--soft);border-radius:10px;padding:.5rem .6rem}
+.seq li span{font-weight:700;color:var(--blue);font-size:.78rem}
+.prompt{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:.9rem;font-size:.84rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* measure */
+.bars{display:flex;flex-direction:column;gap:.6rem}
+.bar{display:grid;grid-template-columns:7rem minmax(0,1fr) 8rem 5.5rem;gap:.75rem;align-items:center;font-size:.88rem}
+@media (max-width:640px){.bar{grid-template-columns:5rem minmax(0,1fr) 5rem}.bar .st{grid-column:1/-1}}
+.bar .tr{height:.7rem;background:var(--soft);border-radius:999px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:999px}
+.bar .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.st{font-size:.72rem;font-weight:700;padding:.2rem .5rem;border-radius:999px;text-align:center}
+.st.ok{background:var(--oksoft);color:var(--ok)}.st.bad{background:var(--badsoft);color:var(--bad)}.st.pre{background:var(--soft);color:var(--mute)}
+
+/* loop */
+.loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;counter-reset:l}
+@media (max-width:900px){.loop{grid-template-columns:1fr 1fr}}
+.loop .ls{background:var(--card);border-radius:16px;padding:1rem;border-top:3px solid var(--sky)}
+.loop .ls small{color:var(--blue);font-weight:700;font-size:.75rem}.loop .ls b{display:block;margin:.3rem 0}.loop .ls p{margin:0;font-size:.85rem;color:var(--mute)}.loop .ls em{display:block;font-style:normal;font-size:.78rem;margin-top:.5rem;color:var(--ink)}
+.back{text-align:center;font-size:.82rem;color:var(--mute);margin-top:.6rem}
+
+/* okrs */
+.okr{background:var(--card);border-radius:16px;padding:1.1rem;margin-bottom:1rem}
+.okr input.o{font-weight:600;font-size:1rem;border:0;background:transparent;padding:.2rem 0}
+.okr table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.5rem}
+.okr td{padding:.35rem .3rem;border-top:1px solid var(--line);vertical-align:middle}
+.okr td input{border:0;background:transparent;padding:.2rem}
+.okr td.pct{width:7rem}
+.pr{height:.45rem;background:var(--soft);border-radius:999px;overflow:hidden}.pr i{display:block;height:100%;background:var(--blue)}
+
+/* summary */
+.fun{display:flex;flex-direction:column;gap:.5rem}
+.fs{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:center}
+@media (max-width:640px){.fs{grid-template-columns:1fr}}
+.fb{border-radius:12px;padding:.6rem .9rem;color:#fff}.fb b{display:block;font-size:.95rem}.fb small{opacity:.85}
+.fc{display:flex;flex-wrap:wrap;gap:.35rem}.fc span{background:var(--card);border-radius:999px;padding:.25rem .65rem;font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:999px;font-size:.88rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.toast.on{opacity:1}
+
+.stf{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.25rem}
+.stf button{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.38rem .8rem;font-size:.84rem;cursor:pointer}
+.stf button i{width:.6rem;height:.6rem;border-radius:50%;display:block}
+.stf button em{font-style:normal;color:var(--mute);font-size:.78rem}
+.stf button[aria-pressed="true"]{border-color:var(--c,var(--ink));box-shadow:inset 0 0 0 1px var(--c,var(--ink));font-weight:600}
+.pbg{border-radius:18px;padding:.9rem 1rem .6rem;background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.pbg h4{color:var(--c)}.pbg h4 small{color:var(--mute)}
+.pbg h4 .dsc{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute);margin-left:.25rem}
+table.pb td{border-top:1px solid color-mix(in srgb,var(--c) 18%,transparent);border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+table.pb td:first-child{border-left:4px solid var(--c);color:var(--c)}
+table.pb td:last-child{border-right:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+@media (max-width:760px){table.pb tr{border-left:4px solid var(--c)}}
+.re{display:inline-flex;gap:.35rem;align-items:center;font-size:.76rem;flex-wrap:wrap}
+.re span{background:var(--soft);border-radius:999px;padding:.15rem .5rem}.re b{border-radius:999px;padding:.15rem .55rem;font-weight:700}
+.re b.hi{background:var(--oksoft);color:var(--ok)}.re b.md{background:var(--bsoft);color:var(--blue)}.re b.lo{background:var(--soft);color:var(--mute)}
+.rehd{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.gl{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1.5rem;align-items:start}@media (max-width:860px){.gl{grid-template-columns:1fr}}
+.gl svg{width:100%;max-width:21rem;height:auto;display:block;margin:0 auto}
+.gl .nd{cursor:pointer}.gl .nd:focus{outline:none}.gl .nd circle{fill:var(--card);stroke:var(--line);stroke-width:2}.gl .nd:hover circle,.gl .nd:focus-visible circle{stroke:var(--blue)}.gl .nd.on circle{fill:var(--blue);stroke:var(--blue)}
+.gl .nd text{font-size:13px;font-weight:600;fill:var(--ink);text-anchor:middle;pointer-events:none}.gl .nd text.n{font-size:15px}.gl .nd.on text.n{fill:#fff}
+.glp{background:var(--card);border-radius:18px;padding:1.3rem 1.4rem}.glp h4{margin:0;font-size:1.2rem}.glp .k{font-size:.78rem;color:var(--blue);font-weight:600}
+.glp ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.92rem}.glp li{margin:.25rem 0}
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1rem}@media (max-width:560px){.own{grid-template-columns:1fr}}
+.own div{background:var(--soft);border-radius:12px;padding:.65rem .8rem}.own small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}.own b{font-size:.9rem}
+
+.fx{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem}
+.fx .lb{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;margin-bottom:.35rem}.fx .lb span{text-transform:none;letter-spacing:0;font-weight:400}
+.fx .ck{display:flex;flex-wrap:wrap;gap:.35rem}.fx .ck button{font:inherit;font-size:.8rem;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:.28rem .65rem;cursor:pointer}
+.fx .ck button[aria-pressed="true"]{background:var(--bsoft);border-color:var(--blue);color:var(--blue);font-weight:600}
+.fx .ck i{font-style:normal;font-size:.7rem;color:var(--mute);align-self:center;margin:0 .2rem 0 .4rem;text-transform:uppercase;letter-spacing:.04em}
+.hpw{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.hpw .card h3{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="wrap">
+    <nav><a class="sig" href="/">ricardo<b>j</b>castro</a><div class="navr"><a class="pill" href="/stellaxiusen">The presentation</a><button class="pill" id="reset" type="button">Reset</button></div></nav>
+    <header>
+      <h1>Growth <span>Planner</span></h1>
+      <p class="lede">From pipeline targets to accounts, campaigns and OKRs: the plan I'd run with sales, BDRs and practice teams.</p>
+    </header>
+  </div>
+  <div class="steps" role="tablist" aria-label="Planner steps"><div class="wrap" id="steps"></div></div>
+</div>
+
+<main class="wrap">
+
+<section class="panel on" id="p-setup">
+  <div class="sech"><h2>Pipeline setup</h2><p>Start from the target and work back: how many MQLs, SALs and SQLs it takes, who we go after, and with which services.</p></div>
+  <div class="card">
+    <h3>Targets for the quarter <span class="lbl">Illustrative</span></h3>
+    <p class="sub">Change any number: the funnel recalculates.</p>
+    <div class="g4" id="tg"></div>
+    <div class="kpis" id="k" style="margin-top:1rem"></div>
+    <p class="calc" id="calc"></p>
+  </div>
+  <div class="card">
+    <h3>Definitions agreed with sales</h3>
+    <p class="sub">Written down before the first campaign, so marketing and sales count the same thing.</p>
+    <div class="def" id="defs"></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>ICP · industries</h3><p class="sub">Core: the sectors of Stellaxius' published clients. Adjacent: new markets to test.</p><div class="chips" data-list="ind"></div><div class="addin"><input type="text" placeholder="Add an industry" data-add="ind" aria-label="Add an industry"><button class="btn sm" data-addb="ind" type="button">Add</button></div></div>
+    <div class="card"><h3>ICP · markets and size</h3><p class="sub">Where and how big.</p><div class="chips" data-list="geo"></div><div class="chips" data-list="size" style="margin-top:.6rem"></div><div class="addin"><input type="text" placeholder="Add a market" data-add="geo" aria-label="Add a market"><button class="btn sm" data-addb="geo" type="button">Add</button></div></div>
+    <div class="card"><h3>Type of business</h3><p class="sub">The four buying situations. Each one gets its own message and workflow.</p><div class="chips" data-list="biz"></div></div>
+    <div class="card"><h3>Services in focus</h3><p class="sub">Stellaxius' four service areas, as on stellaxius.com.</p><div class="chips" data-list="svc"></div></div>
+  </div>
+  <div class="card"><h3>Personas to go after</h3><p class="sub">The buying committee: who signs, who influences, who uses it.</p><div class="chips" data-list="pers"></div><div class="addin"><input type="text" placeholder="Add a persona" data-add="pers" aria-label="Add a persona"><button class="btn sm" data-addb="pers" type="button">Add</button></div></div>
+  <div class="nextp"><button class="btn solid" data-go="aud" type="button">Next: audience →</button></div>
+</section>
+
+<section class="panel" id="p-aud">
+  <div class="sech"><h2>Audience</h2><p>Four buying situations, then the accounts: companies like Stellaxius' published clients, and in adjacent markets, scored and tiered for 1:1, 1:few or 1:many.</p></div>
+  <p class="note" style="margin:-.75rem 0 .75rem">Click a buying situation to see the accounts to go after, and the triggers to watch.</p><div class="g4" id="segs"></div>
+  <div class="card" id="segacc" style="margin-top:1rem"></div>
+  <div class="card" style="margin-top:1rem">
+    <h3>Target accounts</h3>
+    <p class="sub">Public companies chosen because they resemble Stellaxius' published clients, or sit in adjacent markets. <span class="lbl h">Hypothesis</span> Signals with a source link were found in public news; the rest are still to research. No personal contacts are stored.</p>
+    <div class="wts" id="wts"></div>
+    <div class="fx" id="fx"></div>
+    <div class="filt"><select id="f-tier" aria-label="Tier"><option value="">All tiers</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select><input type="search" id="f-q" placeholder="Search" aria-label="Search accounts"><button class="btn sm" id="csv" type="button">Export CSV</button></div>
+    <div class="scroll"><table class="t" id="acc"></table></div>
+    <div class="prof" id="pr"></div>
+    <details style="margin-top:1rem"><summary class="lnk" style="cursor:pointer">+ Add an account</summary>
+      <div class="adda"><input type="text" id="na-n" placeholder="Company" aria-label="Company"><input type="text" id="na-i" placeholder="Industry" aria-label="Industry"><input type="text" id="na-c" placeholder="Country" aria-label="Country"><select id="na-s" aria-label="Segment"></select><input type="text" id="na-g" placeholder="Signal (optional)" aria-label="Signal"><button class="btn sm solid" id="na-b" type="button">Add</button></div>
+    </details>
+  </div>
+  <div class="nextp"><button class="btn solid" data-go="camp" type="button">Next: campaigns →</button></div>
+</section>
+
+<section class="panel" id="p-camp">
+  <div class="sech"><h2>Campaign playbook</h2><p>Each stage has its own colour. Show one stage at a time, drag a campaign between stages, edit any cell, add your own. Every campaign has an audience, an offer and channel, an owner and one success metric.</p></div>
+  <div id="pb"></div>
+  <div class="row" style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="addrow" type="button">+ Add campaign</button><button class="btn sm" id="pbcsv" type="button">Export playbook (CSV)</button></div>
+
+  <h3 style="margin:2.5rem 0 .2rem;font-size:1.3rem;font-weight:500;letter-spacing:-.02em">Growth campaigns</h3>
+  <p class="note" style="margin:0">Ideas ready to use, ranked by reward ÷ effort (each scored 1–5, my estimate). "+ Add to playbook" puts one in the table above.</p>
+  <div class="ct" role="tablist" id="ct"></div>
+  <div id="cpans"></div>
+  <div class="nextp"><button class="btn solid" data-go="meas" type="button">Next: measure →</button></div>
+</section>
+
+<section class="panel" id="p-meas">
+  <div class="sech"><h2>Measure</h2><p>Every Monday: actuals against the plan, by stage. Enter the numbers to date; each line says if we're on pace.</p></div>
+  <div class="card"><h3>This quarter, to date</h3><div class="g4" id="act"></div></div>
+  <div class="card"><h3>Pacing against the plan</h3><p class="sub" id="pace-sub"></p><div class="bars" id="bars"></div></div>
+  <div class="g2">
+    <div class="card"><h3>Conversion, actual vs plan</h3><div class="scroll"><table class="t" id="conv"></table></div></div>
+    <div class="card"><h3>Pipeline and cost</h3><div class="kpis" id="pk" style="grid-template-columns:1fr 1fr"></div><p class="note"><b>Sourced:</b> the first touch was marketing. <b>Influenced:</b> marketing touched an open opportunity. Reported separately, never added up.</p></div>
+  </div>
+  <div class="card"><h3>What we look at, and when</h3><div class="scroll"><table class="t"><thead><tr><th>Rhythm</th><th>What</th><th>With</th><th>Decision</th></tr></thead><tbody>
+    <tr><td>Weekly · Monday</td><td>MQL → SAL → SQL pace; signals worked; BDR follow-up time</td><td>BDRs, sales</td><td>Where the BDR time goes this week</td></tr>
+    <tr><td>Every 2 weeks</td><td>Campaign results: cost per SAL, reply rate, meetings</td><td>Growth marketing</td><td>Move budget to what converts</td></tr>
+    <tr><td>Monthly</td><td>Pipeline sourced and influenced, by segment and service</td><td>Sales leadership, practice leads</td><td>Which segment and service get more focus</td></tr>
+    <tr><td>Quarterly</td><td>OKRs, win rate, sales cycle, lost reasons</td><td>Leadership</td><td>Next quarter's targets and plan</td></tr>
+  </tbody></table></div></div>
+  <div class="nextp"><button class="btn solid" data-go="loop" type="button">Next: growth loop →</button></div>
+</section>
+
+<section class="panel" id="p-loop">
+  <div class="sech"><h2>Growth loop</h2><p>Every client won makes the next one easier to win: proof, references and lookalike accounts.</p></div>
+  <p class="note" style="margin:-.75rem 0 1rem">Click a step to see what we do and who leads it.</p><div class="gl"><div id="glsvg"></div><div class="glp" id="glp"></div></div>
+  <div class="g2" style="margin-top:1.5rem">
+    <div class="card"><h3>Retention and expansion</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>Quarterly value review with each client, led by the account owner</li><li>Cross-sell by practice: CRM clients to Data and AI, integration clients to architecture</li><li>Salesforce release notes turned into a short "what's new for you" note</li><li>Health signals in the CRM: low adoption, new stakeholders, renewal dates</li></ul></div>
+    <div class="card"><h3>Advocacy and referrals</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>A case study after each go-live, with the client's approval</li><li>Clients as speakers at roundtables and webinars</li><li>Reference calls offered to Tier 1 accounts in the same industry</li><li>Partner referrals: joint account plans with Salesforce, MuleSoft and Tableau AEs</li></ul></div>
+  </div>
+  <div class="nextp"><button class="btn solid" data-go="okr" type="button">Next: OKRs →</button></div>
+</section>
+
+<section class="panel" id="p-okr">
+  <div class="sech"><h2>OKRs</h2><p>Three objectives for the quarter. The key results come from the targets in step 1 and the actuals in Measure; edit any line.</p></div>
+  <div id="okrs"></div>
+  <div class="nextp"><button class="btn solid" data-go="sum" type="button">See the campaign summary →</button></div>
+</section>
+
+<section class="panel" id="p-sum">
+  <div class="sech"><h2>Campaign summary</h2><p id="sum-sub"></p></div>
+  <div class="kpis" id="sk"></div>
+  <div class="card" style="margin-top:1rem"><h3>Campaigns by funnel stage</h3><div class="fun" id="sf"></div></div>
+  <div class="g2">
+    <div class="card"><h3>Audience</h3><div id="sa"></div></div>
+    <div class="card"><h3>OKRs</h3><div id="so"></div></div>
+  </div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn solid" id="md" type="button">Download summary (.md)</button><button class="btn" id="print" type="button">Print / PDF</button></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+const KEY='stx-planner-v3';
+
+/* ---------- data ---------- */
+const SEG=[
+ {n:'First Salesforce or a new CRM',tr:'Growth, a new CRO or CIO, a CRM selection or migration',msg:'A roadmap and governance, so the investment pays back',svc:'CRM & Digital Transformation Strategy',p:'CIO, CRO, Head of Sales Operations'},
+ {n:'On Salesforce, not getting full value',tr:'Hiring Salesforce admins, low adoption, messy data, many customisations',msg:'"Unlocking Salesforce\'s full potential"',svc:'Technology & Architecture Advisory',p:'Head of CRM, Salesforce owner, RevOps'},
+ {n:'Disconnected systems',tr:'M&A, an ERP change, integration roles open, new channels',msg:'One view of the customer, fewer manual steps',svc:'Data Strategy, Insight & Activation · MuleSoft',p:'CIO, Enterprise Architect, Head of Data'},
+ {n:'Ready for AI and agents',tr:'Agentforce news, AI roles, a board-level AI push',msg:'AI that works on clean data and real processes',svc:'AI Advisory & Enablement',p:'CDO, Head of AI, CIO, Head of CX'}];
+const SVC=['AI Advisory & Enablement','CRM & Digital Transformation Strategy','Data Strategy, Insight & Activation','Technology & Architecture Advisory'];
+const ACC0=[{"n": "NOS", "d": "nos.pt", "chk": 0, "g": "tc", "ind": "Telecommunications", "grp": "Telecommunications", "c": "Portugal", "like": "MEO, Vodafone", "seg": 1, "fit": 88, "int": 45, "svc": 88, "tim": 50, "eng": 0, "sig": []}, {"n": "DIGI Portugal", "d": "digi.pt", "chk": 1, "g": "tc", "ind": "Telecommunications", "grp": "Telecommunications", "c": "Portugal", "like": "MEO, Vodafone", "seg": 0, "fit": 76, "int": 45, "svc": 76, "tim": 50, "eng": 0, "sig": []}, {"n": "Jurassic Fibre", "d": "jurassicfibre.com", "chk": 0, "g": "fb", "ind": "Fibre broadband", "grp": "Fibre broadband", "c": "United Kingdom", "like": "Gigaclear", "seg": 1, "fit": 82, "int": 80, "svc": 82, "tim": 50, "eng": 0, "sig": [["On Sales, Service, Marketing and Communications Cloud since 2025, with another partner", "https://salesforce.com/uk/resources/customer-stories/jurassic-fibre"]]}, {"n": "G.Network", "d": "g.network", "chk": 0, "g": "fb", "ind": "Fibre broadband", "grp": "Fibre broadband", "c": "United Kingdom", "like": "Gigaclear", "seg": 3, "fit": 80, "int": 80, "svc": 80, "tim": 50, "eng": 0, "sig": [["Launched an Agentforce sales agent in Nov 2026, with another partner", "https://www.ispreview.co.uk/index.php/2026/11/london-full-fibre-broadband-isp-g-network-make-first-sales-using-ai-agent.html"]]}, {"n": "Community Fibre", "d": "communityfibre.co.uk", "chk": 0, "g": "fb", "ind": "Fibre broadband", "grp": "Fibre broadband", "c": "United Kingdom", "like": "Gigaclear, euNetworks", "seg": 1, "fit": 76, "int": 45, "svc": 76, "tim": 50, "eng": 0, "sig": []}, {"n": "CityFibre", "d": "cityfibre.com", "chk": 0, "g": "fb", "ind": "Fibre broadband", "grp": "Fibre broadband", "c": "United Kingdom", "like": "Gigaclear", "seg": 1, "fit": 68, "int": 80, "svc": 68, "tim": 50, "eng": 0, "sig": [["Multi-year Salesforce contract with another partner (makepositive)", "https://sabiogroup.com/nl/node/203205"]]}, {"n": "Hyperoptic", "d": "hyperoptic.com", "chk": 0, "g": "fb", "ind": "Fibre broadband", "grp": "Fibre broadband", "c": "United Kingdom", "like": "Gigaclear", "seg": 1, "fit": 74, "int": 45, "svc": 74, "tim": 50, "eng": 0, "sig": []}, {"n": "Colt Technology Services", "d": "colt.net", "chk": 0, "g": "di", "ind": "Digital infrastructure", "grp": "Digital infrastructure", "c": "United Kingdom", "like": "euNetworks, Eutelsat OneWeb", "seg": 2, "fit": 72, "int": 45, "svc": 72, "tim": 50, "eng": 0, "sig": []}, {"n": "Cellnex", "d": "cellnex.com", "chk": 0, "g": "di", "ind": "Digital infrastructure", "grp": "Digital infrastructure", "c": "Spain", "like": "euNetworks", "seg": 2, "fit": 72, "int": 45, "svc": 72, "tim": 50, "eng": 0, "sig": []}, {"n": "Eurofiber", "d": "eurofiber.com", "chk": 0, "g": "di", "ind": "Digital infrastructure", "grp": "Digital infrastructure", "c": "Netherlands", "like": "euNetworks", "seg": 2, "fit": 68, "int": 45, "svc": 68, "tim": 50, "eng": 0, "sig": []}, {"n": "Telenet", "d": "telenet.be", "chk": 0, "g": "tc", "ind": "Telecommunications", "grp": "Telecommunications", "c": "Belgium", "like": "MEO, Vodafone", "seg": 1, "fit": 66, "int": 45, "svc": 66, "tim": 50, "eng": 0, "sig": []}, {"n": "eir", "d": "eir.ie", "chk": 0, "g": "tc", "ind": "Telecommunications", "grp": "Telecommunications", "c": "Ireland", "like": "Vodafone (Ireland)", "seg": 1, "fit": 68, "int": 45, "svc": 68, "tim": 50, "eng": 0, "sig": []}, {"n": "EDP", "d": "edp.com", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Portugal", "like": "Brisa, euNetworks", "seg": 3, "fit": 75, "int": 45, "svc": 75, "tim": 50, "eng": 0, "sig": []}, {"n": "Galp", "d": "galp.com", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Portugal", "like": "Brisa, euNetworks", "seg": 2, "fit": 70, "int": 45, "svc": 70, "tim": 50, "eng": 0, "sig": []}, {"n": "REN", "d": "ren.pt", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Portugal", "like": "Brisa", "seg": 2, "fit": 72, "int": 45, "svc": 72, "tim": 50, "eng": 0, "sig": []}, {"n": "Floene", "d": "floene.pt", "chk": 1, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Portugal", "like": "Brisa", "seg": 0, "fit": 66, "int": 45, "svc": 66, "tim": 50, "eng": 0, "sig": []}, {"n": "Goldenergy", "d": "goldenergy.pt", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Portugal", "like": "MEO, Vodafone", "seg": 1, "fit": 64, "int": 45, "svc": 64, "tim": 50, "eng": 0, "sig": []}, {"n": "Iberdrola", "d": "iberdrola.com", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Spain", "like": "Brisa, euNetworks", "seg": 2, "fit": 66, "int": 45, "svc": 66, "tim": 50, "eng": 0, "sig": []}, {"n": "National Grid", "d": "nationalgrid.com", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "United Kingdom", "like": "Brisa", "seg": 2, "fit": 66, "int": 45, "svc": 66, "tim": 50, "eng": 0, "sig": []}, {"n": "E.ON", "d": "eon.com", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "Germany", "like": "euNetworks", "seg": 3, "fit": 62, "int": 45, "svc": 62, "tim": 50, "eng": 0, "sig": []}, {"n": "ENGIE", "d": "engie.com", "chk": 0, "g": "ene", "ind": "Energy & utilities", "grp": "Energy & utilities", "c": "France", "like": "euNetworks", "seg": 3, "fit": 62, "int": 45, "svc": 62, "tim": 50, "eng": 0, "sig": []}, {"n": "CTT", "d": "ctt.pt", "chk": 0, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "Portugal", "like": "Brisa", "seg": 2, "fit": 70, "int": 45, "svc": 70, "tim": 50, "eng": 0, "sig": []}, {"n": "Luís Simões", "d": "luis-simoes.com", "chk": 1, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "Portugal", "like": "Brisa", "seg": 0, "fit": 66, "int": 45, "svc": 66, "tim": 50, "eng": 0, "sig": []}, {"n": "Ascendi", "d": "ascendi.pt", "chk": 0, "g": "tr", "ind": "Transportation infrastructure", "grp": "Transportation infrastructure", "c": "Portugal", "like": "Brisa", "seg": 2, "fit": 80, "int": 45, "svc": 80, "tim": 50, "eng": 0, "sig": []}, {"n": "Grupo Barraqueiro", "d": "barraqueiro.com", "chk": 1, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "Portugal", "like": "Brisa", "seg": 0, "fit": 64, "int": 45, "svc": 64, "tim": 50, "eng": 0, "sig": []}, {"n": "DHL", "d": "dhl.com", "chk": 0, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "Germany", "like": "Vodafone (CPQ)", "seg": 1, "fit": 58, "int": 45, "svc": 58, "tim": 50, "eng": 0, "sig": []}, {"n": "DSV", "d": "dsv.com", "chk": 0, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "Denmark", "like": "Vodafone (CPQ)", "seg": 2, "fit": 58, "int": 45, "svc": 58, "tim": 50, "eng": 0, "sig": []}, {"n": "Maersk", "d": "maersk.com", "chk": 0, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "Denmark", "like": "Vodafone (CPQ)", "seg": 3, "fit": 58, "int": 45, "svc": 58, "tim": 50, "eng": 0, "sig": []}, {"n": "GXO Logistics", "d": "gxo.com", "chk": 0, "g": "log", "ind": "Logistics & mobility", "grp": "Logistics & mobility", "c": "United States", "like": "Brisa", "seg": 2, "fit": 56, "int": 45, "svc": 56, "tim": 50, "eng": 0, "sig": []}, {"n": "Millennium BCP", "d": "millenniumbcp.pt", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Portugal", "like": "Vodafone", "seg": 3, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}, {"n": "Banco BPI", "d": "bancobpi.pt", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Portugal", "like": "Vodafone", "seg": 1, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}, {"n": "Fidelidade", "d": "fidelidade.pt", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Portugal", "like": "Vodafone", "seg": 2, "fit": 64, "int": 45, "svc": 64, "tim": 50, "eng": 0, "sig": []}, {"n": "Ageas Portugal", "d": "ageas.pt", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Portugal", "like": "Vodafone", "seg": 1, "fit": 64, "int": 45, "svc": 64, "tim": 50, "eng": 0, "sig": []}, {"n": "Banco CTT", "d": "bancoctt.pt", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Portugal", "like": "Quintela + Penalva", "seg": 0, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}, {"n": "Revolut", "d": "revolut.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "United Kingdom", "like": "Eutelsat OneWeb", "seg": 1, "fit": 50, "int": 45, "svc": 50, "tim": 50, "eng": 0, "sig": []}, {"n": "Wise", "d": "wise.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "United Kingdom", "like": "Eutelsat OneWeb", "seg": 1, "fit": 50, "int": 45, "svc": 50, "tim": 50, "eng": 0, "sig": []}, {"n": "N26", "d": "n26.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Germany", "like": "Eutelsat OneWeb", "seg": 1, "fit": 46, "int": 45, "svc": 46, "tim": 50, "eng": 0, "sig": []}, {"n": "Monzo", "d": "monzo.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "United Kingdom", "like": "Eutelsat OneWeb", "seg": 1, "fit": 50, "int": 45, "svc": 50, "tim": 50, "eng": 0, "sig": []}, {"n": "Adyen", "d": "adyen.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Netherlands", "like": "Eutelsat OneWeb", "seg": 2, "fit": 54, "int": 45, "svc": 54, "tim": 50, "eng": 0, "sig": []}, {"n": "Mollie", "d": "mollie.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "Netherlands", "like": "Eutelsat OneWeb", "seg": 1, "fit": 54, "int": 45, "svc": 54, "tim": 50, "eng": 0, "sig": []}, {"n": "Qonto", "d": "qonto.com", "chk": 0, "g": "fin", "ind": "Banking, insurance & fintech", "grp": "Banking, insurance & fintech", "c": "France", "like": "Quintela + Penalva", "seg": 0, "fit": 50, "int": 45, "svc": 50, "tim": 50, "eng": 0, "sig": []}, {"n": "The Navigator Company", "d": "thenavigatorcompany.com", "chk": 1, "g": "man", "ind": "Manufacturing", "grp": "Manufacturing", "c": "Portugal", "like": "Sony, Vodafone (CPQ)", "seg": 2, "fit": 64, "int": 45, "svc": 64, "tim": 50, "eng": 0, "sig": []}, {"n": "Corticeira Amorim", "d": "amorim.com", "chk": 0, "g": "man", "ind": "Manufacturing", "grp": "Manufacturing", "c": "Portugal", "like": "Falua, Sony", "seg": 0, "fit": 62, "int": 45, "svc": 62, "tim": 50, "eng": 0, "sig": []}, {"n": "Simoldes", "d": "simoldes.com", "chk": 0, "g": "man", "ind": "Manufacturing", "grp": "Manufacturing", "c": "Portugal", "like": "Sony", "seg": 0, "fit": 58, "int": 45, "svc": 58, "tim": 50, "eng": 0, "sig": []}, {"n": "Feedzai", "d": "feedzai.com", "chk": 0, "g": "ai", "ind": "AI & tech scale-ups", "grp": "AI & tech scale-ups", "c": "Portugal", "like": "Eutelsat OneWeb", "seg": 1, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}, {"n": "OutSystems", "d": "outsystems.com", "chk": 0, "g": "ai", "ind": "AI & tech scale-ups", "grp": "AI & tech scale-ups", "c": "Portugal", "like": "Sony", "seg": 1, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}, {"n": "Talkdesk", "d": "talkdesk.com", "chk": 0, "g": "ai", "ind": "AI & tech scale-ups", "grp": "AI & tech scale-ups", "c": "United States", "like": "Vodafone (service)", "seg": 1, "fit": 56, "int": 45, "svc": 56, "tim": 50, "eng": 0, "sig": []}, {"n": "Unbabel", "d": "unbabel.com", "chk": 0, "g": "ai", "ind": "AI & tech scale-ups", "grp": "AI & tech scale-ups", "c": "Portugal", "like": "Eutelsat OneWeb", "seg": 1, "fit": 54, "int": 45, "svc": 54, "tim": 50, "eng": 0, "sig": []}, {"n": "Sword Health", "d": "swordhealth.com", "chk": 0, "g": "ai", "ind": "AI & tech scale-ups", "grp": "AI & tech scale-ups", "c": "Portugal", "like": "Eutelsat OneWeb", "seg": 1, "fit": 56, "int": 45, "svc": 56, "tim": 50, "eng": 0, "sig": []}, {"n": "Abertis", "d": "abertis.com", "chk": 0, "g": "tr", "ind": "Transportation infrastructure", "grp": "Transportation infrastructure", "c": "Spain", "like": "Brisa", "seg": 2, "fit": 68, "int": 45, "svc": 68, "tim": 50, "eng": 0, "sig": []}, {"n": "Ferrovial", "d": "ferrovial.com", "chk": 0, "g": "tr", "ind": "Transportation infrastructure", "grp": "Transportation infrastructure", "c": "Spain", "like": "Brisa", "seg": 2, "fit": 62, "int": 45, "svc": 62, "tim": 50, "eng": 0, "sig": []}, {"n": "Philips", "d": "philips.com", "chk": 0, "g": "ce", "ind": "Consumer electronics & technology", "grp": "Consumer electronics & technology", "c": "Netherlands", "like": "Sony", "seg": 1, "fit": 58, "int": 45, "svc": 58, "tim": 50, "eng": 0, "sig": []}, {"n": "Logitech", "d": "logitech.com", "chk": 0, "g": "ce", "ind": "Consumer electronics & technology", "grp": "Consumer electronics & technology", "c": "Switzerland", "like": "Sony", "seg": 1, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}, {"n": "Bang & Olufsen", "d": "bang-olufsen.com", "chk": 0, "g": "ce", "ind": "Consumer electronics & technology", "grp": "Consumer electronics & technology", "c": "Denmark", "like": "Sony", "seg": 1, "fit": 62, "int": 45, "svc": 62, "tim": 50, "eng": 0, "sig": []}, {"n": "TomTom", "d": "tomtom.com", "chk": 0, "g": "ce", "ind": "Consumer electronics & technology", "grp": "Consumer electronics & technology", "c": "Netherlands", "like": "Sony", "seg": 1, "fit": 58, "int": 45, "svc": 58, "tim": 50, "eng": 0, "sig": []}, {"n": "Sumol+Compal", "d": "sumolcompal.pt", "chk": 1, "g": "cg", "ind": "Consumer goods & distribution", "grp": "Consumer goods & distribution", "c": "Portugal", "like": "Falua", "seg": 0, "fit": 70, "int": 45, "svc": 70, "tim": 50, "eng": 0, "sig": []}, {"n": "Super Bock Group", "d": "superbockgroup.com", "chk": 1, "g": "cg", "ind": "Consumer goods & distribution", "grp": "Consumer goods & distribution", "c": "Portugal", "like": "Falua", "seg": 1, "fit": 70, "int": 45, "svc": 70, "tim": 50, "eng": 0, "sig": []}, {"n": "Delta Cafés", "d": "deltacafes.pt", "chk": 1, "g": "cg", "ind": "Consumer goods & distribution", "grp": "Consumer goods & distribution", "c": "Portugal", "like": "Falua", "seg": 0, "fit": 66, "int": 45, "svc": 66, "tim": 50, "eng": 0, "sig": []}, {"n": "ERA Portugal", "d": "era.pt", "chk": 1, "g": "re", "ind": "Real estate & property", "grp": "Real estate & property", "c": "Portugal", "like": "Quintela + Penalva", "seg": 0, "fit": 60, "int": 45, "svc": 60, "tim": 50, "eng": 0, "sig": []}];
+const TYL={"tc": "Telecommunications", "fb": "Fibre broadband", "di": "Digital infrastructure", "ene": "Energy & utilities", "log": "Logistics & mobility", "fin": "Banking, insurance & fintech", "man": "Manufacturing", "ai": "AI & tech scale-ups", "tr": "Transportation infrastructure", "ce": "Consumer electronics & technology", "cg": "Consumer goods & distribution", "re": "Real estate & property"};
+const CORE=['tc','fb','di','tr','ce','cg','re'],ADJ=['ene','log','fin','man','ai'];
+const WATCH=['New CRM selection; a new CRO or CIO; growth into new markets','Salesforce admin or developer job posts; low adoption; CRM in leadership posts','M&A; an ERP change; integration or data roles open','Agentforce or AI announcements; AI and data leadership roles'];
+const W=[['fit','ICP fit',35],['int','Intent signals',30],['svc','Service relevance',20],['tim','Timing',10],['eng','Engagement',5]];
+const TYPES=[['aw','Awareness','#0EA5E9','Get known by the right accounts'],['acq','Acquisition','#2563EB','Turn accounts into contacts and MQLs'],['par','Partner','#7C3AED','Sell with the Salesforce ecosystem'],['conv','Conversion','#16A34A','Turn SALs into SQLs and opportunities'],['re','Re-engagement','#D97706','Bring back stalled and lost'],['ret','Retention','#DB2777','Grow and keep clients']];
+const R=(t,c,a,o,w,m)=>({id:uid(),t,c,a,o,w,m});
+const ROWS0=()=>[
+ R('aw','Practice-led thought leadership','Heads of CRM, CIOs, RevOps in target industries','A monthly point of view from each practice lead · LinkedIn, newsletter','Practice leads + Growth marketing','Engagement from Tier 1 and 2 accounts'),
+ R('aw','Agent-aware integration architecture','Architects and CIOs in Segments 3 and 4','Stellaxius\' existing white paper, promoted with a short summary · LinkedIn, email','Growth marketing','Downloads from ICP accounts'),
+ R('acq','Signal-based 1:1 outreach','Tier 1 accounts with a fresh signal','A note on the signal plus an account brief for the BDR · LinkedIn, email, call','BDRs + Growth marketing','Meetings from signals'),
+ R('acq','Segment ABM on LinkedIn','Tier 1 and 2 accounts, by segment','One message per buying situation · LinkedIn matched audiences','Growth marketing','Engaged accounts; cost per SAL'),
+ R('acq','Webinar: getting Salesforce ready for agents','Segments 2 and 4','Live session with a practice lead and a client · webinar + LinkedIn','Growth marketing + AI practice','Attendees from ICP accounts → SALs'),
+ R('par','Salesforce AE co-selling','Accounts shared with Salesforce, MuleSoft and Tableau AEs','Joint account plans and introductions · partner channel','Partnerships + Sales','Partner-sourced opportunities'),
+ R('par','Salesforce community events','Salesforce users and leaders in Portugal and the UK','A talk or a side meeting at World Tour and local user groups · events','Partnerships + Growth marketing','Meetings booked at the event'),
+ R('conv','Executive roundtable','15–25 decision makers from Tier 1 accounts','"CRM, AI and customer experience": a small, practical discussion · in person','Growth marketing + Sales','Meetings and SQLs within 30 days'),
+ R('conv','Assessment offer','Engaged SALs in Segments 2–4','A scoped assessment, e.g. AI Readiness or Integration Architecture · sales-led','Sales + Practice leads','SAL → SQL rate'),
+ R('re','Stalled and closed-lost nurture','Opportunities lost or stalled in the last 12 months','New proof by industry and a check-in at the next trigger · email','Growth marketing + Sales','Reopened opportunities'),
+ R('re','Webinar and content follow-up','Attendees and downloaders who didn\'t convert','A segment workflow with a soft CTA · email','Growth marketing','MQL → SAL rate'),
+ R('ret','Client value reviews and cross-sell','Existing clients, by practice','A quarterly review and a next-step proposal · account meeting','Account owners + Practice leads','Expansion pipeline'),
+ R('ret','Case studies and references','Clients after go-live','A case study, a quote, a reference call · website, sales deck','Growth marketing + Account owners','Case studies published; used in deals')];
+const TESTS=[
+ {k:'Outreach',n:'Signal vs static list',r:5,e:2,h:'Outreach tied to a fresh signal gets more meetings than outreach to a static list.',m:'Meetings per 100 contacts',d:'4 weeks'},
+ {k:'Offer',n:'Assessment vs webinar CTA',r:4,e:2,h:'A scoped assessment converts more SALs to SQLs than a webinar invite.',m:'SAL → SQL rate',d:'6 weeks'},
+ {k:'Paid',n:'Practice lead ads vs company ads',r:3,e:2,h:'Thought-leader ads from practice leads get a lower cost per engaged account.',m:'Cost per engaged account',d:'4 weeks'},
+ {k:'Speed',n:'BDR follow-up in 24h vs 72h',r:4,e:1,h:'Calling an MQL within 24 hours doubles the SAL rate.',m:'MQL → SAL rate',d:'4 weeks'},
+ {k:'Message',n:'Problem-first vs proof-first email',r:3,e:1,h:'Opening with the reader\'s problem beats opening with a client logo.',m:'Reply rate',d:'3 weeks'},
+ {k:'Page',n:'Industry page vs generic page',r:3,e:3,h:'An industry landing page converts more ICP visitors than the services page.',m:'Visitor → MQL rate',d:'6 weeks'}];
+const LG=[
+ {n:'Salesforce value check',r:5,e:3,seg:1,f:'Ten questions on adoption, data, automation, integration and reporting; a score and three next steps.',gate:'Email + company + role',next:'Segment 2 workflow; BDR call for Tier 1'},
+ {n:'Agentforce readiness checklist',r:4,e:2,seg:3,f:'What has to be true about data, processes and permissions before agents go live.',gate:'Email + company',next:'Segment 4 workflow; invite to the AI webinar'},
+ {n:'Integration readiness checklist',r:3,e:2,seg:2,f:'Where data is stuck, which systems matter, what to fix first.',gate:'Email + company',next:'Segment 3 workflow'},
+ {n:'CRM roadmap template',r:3,e:1,seg:0,f:'A one-page template to plan the first 12 months of a CRM programme.',gate:'Email + company + role',next:'Segment 1 workflow'}];
+const WF=[
+ {seg:0,r:3,e:3,n:'New CRM: plan it right',tr:'Downloaded the CRM roadmap template, or a "new CRM" signal on a Tier 1–2 account',goal:'Book a discovery call',steps:[['Day 0','The template, and the 3 mistakes most first CRM programmes make'],['Day 3','A client story: how a similar company planned its first year'],['Day 8','Governance: who owns the CRM after go-live'],['Day 12','BDR task: call, with the account brief'],['Day 15','Invite: a 30-minute roadmap session with a consultant']]},
+ {seg:1,r:5,e:3,n:'More from Salesforce',tr:'Completed the Salesforce value check, or visited optimisation pages twice in 14 days',goal:'Book a review of their org',steps:[['Day 0','Their score and the three next steps'],['Day 3','Adoption: what moved users in a similar org'],['Day 7','Data quality: the quick wins'],['Day 10','BDR task: call if score is low or the account is Tier 1'],['Day 14','Offer: an architecture review with a consultant']]},
+ {seg:2,r:4,e:3,n:'Connect your systems',tr:'Downloaded the integration checklist or the white paper; integration signal',goal:'Book an integration assessment',steps:[['Day 0','The checklist and where to start'],['Day 4','The white paper summary: agent-aware integration'],['Day 9','A client story: one view of the customer'],['Day 12','BDR task: call the architect or CIO'],['Day 16','Offer: integration architecture assessment']]},
+ {seg:3,r:4,e:3,n:'Ready for agents',tr:'Downloaded the Agentforce checklist, attended the AI webinar, or AI signal',goal:'Book an AI readiness conversation',steps:[['Day 0','The checklist, and what "ready" means'],['Day 3','The webinar recording, or the best 5 minutes of it'],['Day 7','Clean data first: why most AI pilots stall'],['Day 10','BDR task: call, with the account\'s AI signal'],['Day 14','Offer: AI Readiness Assessment']]}];
+const PAID=[
+ ['A · Tier 1 accounts','Matched company list of Tier 1 accounts · Director+ in IT, Sales, Marketing, Operations','The segment message, from a practice lead','30%',5,3],
+ ['B · Salesforce owners','Job titles: Salesforce admin, CRM manager, Head of CRM, RevOps · ICP industries and markets','"Unlocking Salesforce\'s full potential" + value check','25%',4,2],
+ ['C · AI and data leaders','CDO, Head of AI, Head of Data, CIO · ICP industries and markets','Agentforce readiness checklist + AI webinar','20%',4,2],
+ ['D · Retargeting','Site visitors and engaged non-converters from ICP companies','The next step: assessment or webinar','15%',3,1],
+ ['E · Reserve','Released at the first monthly review','Whatever converts best','10%',3,1]];
+const TL=[
+ ['AI practice','What has to be true before agents go live','LinkedIn post + webinar',5,3],
+ ['CRM practice','Getting full value from Salesforce after go-live','LinkedIn post + value check',4,2],
+ ['Data practice','One view of the customer: where to start','Article + checklist',3,2],
+ ['Architecture practice','Agent-aware integration architecture','White paper (existing) + summary post',4,1]];
+const TAIL=[
+ {n:'Executive roundtable',r:5,e:4,a:['15–25 decision makers from Tier 1 accounts','A practice lead and a client on the panel','Personal invites from the account owner; follow-up within 48h'],m:'Meetings and SQLs within 30 days'},
+ {n:'Practice clinic',r:4,e:2,a:['A 30-minute session with a consultant on one real problem','Offered to engaged SALs, by segment','Notes sent the same day, with a proposed next step'],m:'Clinic → SQL rate'},
+ {n:'Partner-led introduction',r:5,e:2,a:['Joint account plan with the Salesforce, MuleSoft or Tableau AE','A warm intro, with a reason to talk now','Shared follow-up and attribution'],m:'Partner-sourced opportunities'},
+ {n:'Reference call',r:4,e:1,a:['A client in the same industry, with their approval','For Tier 1 accounts late in the cycle','Thank-you and a case study ask afterwards'],m:'Win rate where a reference was used'},
+ {n:'Personal video from a practice lead',r:3,e:2,a:['90 seconds on the account\'s signal and what others did','Sent by the BDR, with the account brief','Only for Tier 1'],m:'Reply rate'}];
+const LOOP=[
+ {n:'Win',d:'A new client, in a segment and industry we chose',lead:'Account Executive',with:'BDRs, Growth marketing',m:'Wins by segment and service',a:['Close with a clear success plan, agreed with the client','Log segment, service, source and the reference used in the CRM','Hand over to delivery with the client\'s goals written down']},
+ {n:'Deliver',d:'A project that delivers what was promised',lead:'Practice lead',with:'Delivery team, Account owner',m:'On-time go-lives; client satisfaction',a:['Measure the before and after from day one','Share early wins with the client sponsor','Spot the next need: data, AI, integration']},
+ {n:'Prove',d:'A case study, a quote, a reference',lead:'Growth marketing',with:'Client, Practice lead',m:'Case studies published; references available',a:['Case study within 60 days of go-live, with the client\'s approval','Numbers first: what changed, by how much','Ask the client to speak at a roundtable or webinar']},
+ {n:'Reuse',d:'Proof in ads, emails, roundtables and sales decks',lead:'Growth marketing',with:'Sales, BDRs',m:'Deals where a case study or reference was used',a:['Case study in the segment workflow and LinkedIn ads','Reference calls for Tier 1 accounts in the same industry','A one-page version in every account brief']},
+ {n:'Find lookalikes',d:'More accounts like this client, scored and tiered',lead:'Growth marketing',with:'BDRs, Partnerships',m:'New Tier 1–2 accounts added',a:['Same industry, size and systems as the new client','Add them to the account list with the new reference','Ask Salesforce AEs for accounts with the same profile']}];
+
+/* ---------- state ---------- */
+const DEF=()=>({tgt:{rev:450000,deal:75000,win:25,sqlOpp:50,salSql:50,mqlSal:40,weeks:13,budget:30000},
+ defs:{mql:'An ICP contact (industry, market, size, role) who took a buying action: assessment, checklist, webinar attendance, or a reply to outreach.',sal:'Sales or a BDR accepted it within 2 working days and agreed to work it.',sql:'A discovery call confirmed a problem we solve, a timeframe, and access to the decision maker.'},
+ ind:["Telecommunications", "Fibre broadband", "Digital infrastructure", "Transportation infrastructure", "Consumer electronics & technology", "Consumer goods & distribution", "Real estate & property", "Energy & utilities", "Logistics & mobility", "Banking, insurance & fintech", "Manufacturing", "AI & tech scale-ups"],indOn:["Telecommunications", "Fibre broadband", "Digital infrastructure", "Transportation infrastructure", "Energy & utilities", "Logistics & mobility"],
+ geo:['United Kingdom','Portugal','Spain','Netherlands','Belgium','Germany','Ireland','Denmark','Sweden','Finland','Switzerland'],geoOn:['United Kingdom','Portugal','Spain','Netherlands','Ireland'],
+ size:['200–1,000 employees','1,000–5,000','5,000+'],sizeOn:['1,000–5,000','5,000+'],
+ biz:SEG.map(s=>s.n),bizOn:SEG.map(s=>s.n),svc:SVC.slice(),svcOn:SVC.slice(),
+ pers:['CIO','CTO','CRO','CMO','Chief Digital Officer','Head of CRM','Head of Sales Operations','RevOps Manager','Head of Customer Experience','Enterprise Architect','Head of Data','Head of AI'],persOn:['CIO','CRO','Head of CRM','Head of Sales Operations','Enterprise Architect','Head of AI'],
+ w:{fit:35,int:30,svc:20,tim:10,eng:5},accX:[],rows:ROWS0(),act:{week:0,mql:0,sal:0,sql:0,opp:0,won:0,sourced:0,influenced:0,spend:0},okr:null,sel:0});
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}
+if(!st||!st.tgt)st=DEF();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- maths ---------- */
+function plan(){const t=st.tgt;const wins=Math.ceil(t.rev/Math.max(1,t.deal));const opp=Math.ceil(wins/Math.max(.01,t.win/100));const sql=Math.ceil(opp/Math.max(.01,t.sqlOpp/100));const sal=Math.ceil(sql/Math.max(.01,t.salSql/100));const mql=Math.ceil(sal/Math.max(.01,t.mqlSal/100));return{wins,opp,sql,sal,mql,pipe:opp*t.deal,per:t.budget/Math.max(1,opp),cpm:t.budget/Math.max(1,mql)}}
+
+/* ---------- steps nav ---------- */
+const STEPS=[['setup','Pipeline setup'],['aud','Audience'],['camp','Campaigns'],['meas','Measure'],['loop','Growth loop'],['okr','OKRs'],['sum','Summary ↗']];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<button role="tab" data-p="${s[0]}" aria-selected="${i===0}" class="${s[0]==='sum'?'sum':''}">${s[0]==='sum'?'':`<em>${i+1}</em>`}${s[1]}</button>`).join('');
+function go(p){$$('#steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));render(p);window.scrollTo({top:$('.steps').offsetTop,behavior:'smooth'});try{history.replaceState(null,'','#'+p)}catch(e){}}
+$$('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* ---------- 1 setup ---------- */
+const TG=[['rev','Closed-won target (€)'],['deal','Average deal (€)'],['win','Win rate (%)'],['sqlOpp','SQL → opportunity (%)'],['salSql','SAL → SQL (%)'],['mqlSal','MQL → SAL (%)'],['weeks','Weeks in the quarter'],['budget','Campaign budget (€)']];
+$('#tg').innerHTML=TG.map(t=>`<label class="f">${t[1]}<input type="number" min="0" data-t="${t[0]}" value="${st.tgt[t[0]]}"></label>`).join('');
+$$('#tg input').forEach(i=>i.oninput=()=>{st.tgt[i.dataset.t]=Math.max(0,+i.value||0);save();rSetup()});
+$('#defs').innerHTML=[['mql','MQL · marketing qualified'],['sal','SAL · sales accepted'],['sql','SQL · sales qualified']].map(d=>`<div><b>${d[1]}</b><textarea rows="4" data-d="${d[0]}">${esc(st.defs[d[0]])}</textarea></div>`).join('');
+$$('#defs textarea').forEach(t=>t.oninput=()=>{st.defs[t.dataset.d]=t.value;save()});
+function chips(k){const el=$(`[data-list="${k}"]`);if(!el)return;const on=st[k+'On']||[];el.innerHTML=st[k].map(v=>`<button class="chip" type="button" aria-pressed="${on.includes(v)}" data-ck="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(c){const k=c.dataset.ck,v=c.dataset.v;const on=st[k+'On'];const i=on.indexOf(v);i>=0?on.splice(i,1):on.push(v);save();chips(k)}
+ const a=e.target.closest('[data-addb]');if(a){const k=a.dataset.addb;const inp=$(`[data-add="${k}"]`);const v=inp.value.trim();if(!v)return;if(!st[k].includes(v))st[k].push(v);if(!st[k+'On'].includes(v))st[k+'On'].push(v);inp.value='';save();chips(k)}});
+function rSetup(){const p=plan(),t=st.tgt;
+ $('#k').innerHTML=[[p.mql,'MQLs'],[p.sal,'SALs'],[p.sql,'SQLs'],[p.opp,'Opportunities',1],[p.wins,'Wins']].map(k=>`<div class="kpi${k[2]?' hl':''}"><b>${k[0]}</b><span>${k[1]} needed</span></div>`).join('');
+ $('#calc').innerHTML=`${eur(t.rev)} ÷ ${eur(t.deal)} = <b>${p.wins} wins</b> → at ${t.win}% win rate, <b>${p.opp} opportunities</b> (${eur(p.pipe)} pipeline) → ${p.sql} SQLs → ${p.sal} SALs → <b>${p.mql} MQLs</b>, about ${Math.ceil(p.mql/Math.max(1,t.weeks))} a week. Budget: ${eur(p.cpm)} per MQL, ${eur(p.per)} per opportunity.`;
+ ['ind','geo','size','biz','svc','pers'].forEach(chips)}
+
+/* ---------- 2 audience ---------- */
+const FXS=['New CRM, new CRO or CIO, expansion','Salesforce hiring, low adoption','M&A, ERP change, integration roles','AI and Agentforce moves'];
+function fx(){if(!st.fx)st.fx={ty:[],c:[],sg:[]};return st.fx}
+function rFx(){const F=fx();const pool=ACC().filter(a=>!F.ty.length||F.ty.includes(a.g));const cs=[...new Set(pool.map(a=>a.c))];F.c=F.c.filter(c=>cs.includes(c));
+ const ch=(k,v,n)=>`<button type="button" data-fk="${k}" data-fv="${esc(v)}" aria-pressed="${F[k].includes(v)}">${esc(n)}</button>`;
+ $('#fx').innerHTML=`<div><div class="lb">Business type <span>· all if none</span></div><div class="ck"><i>Core</i>${CORE.map(g=>ch('ty',g,TYL[g])).join('')}<i>Adjacent</i>${ADJ.map(g=>ch('ty',g,TYL[g])).join('')}</div></div><div><div class="lb">Countries <span>· any if none</span></div><div class="ck">${cs.map(c=>ch('c',c,c)).join('')}</div></div><div><div class="lb">Buying signals <span>· any if none</span></div><div class="ck">${FXS.map((n,i)=>ch('sg',String(i),n)).join('')}</div></div>`;
+ $$('#fx [data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv;const L=F[k];const i=L.indexOf(v);i>=0?L.splice(i,1):L.push(v);save();rAud()})}
+function rSegs(){const F=fx();const cur=F.sg.length===1?F.sg[0]:'';$('#segs').innerHTML=SEG.map((s,i)=>`<button type="button" class="seg" data-sg="${i}" aria-pressed="${cur===String(i)}"><span class="lbl h">Segment ${i+1}</span><b>${esc(s.n)}</b><p><strong>Trigger:</strong> ${esc(s.tr)}</p><p><strong>Message:</strong> ${esc(s.msg)}</p><p><strong>Service:</strong> ${esc(s.svc)}</p><p><strong>Personas:</strong> ${esc(s.p)}</p></button>`).join('');
+ $$('#segs .seg').forEach(b=>b.onclick=()=>{const F=fx();F.sg=(F.sg.length===1&&F.sg[0]===b.dataset.sg)?[]:[b.dataset.sg];save();rAud()});
+ const box=$('#segacc');if(cur===''){box.innerHTML='<h3>Accounts by buying situation</h3><p class="sub" style="margin:0">Pick a segment above: the accounts to go after appear here, best fit first, with the trigger to watch for each one.</p>';return}
+ const i=+cur,S=SEG[i];const L=ACC().map((a,k)=>({...a,k,sc:score(a)})).filter(a=>a.seg===i&&(!F.ty.length||F.ty.includes(a.g))&&(!F.c.length||F.c.includes(a.c))).sort((x,y)=>y.sc-x.sc);
+ box.innerHTML=`<h3>Segment ${i+1} · ${esc(S.n)} <span class="lbl">${L.length} accounts</span></h3><p class="sub" style="margin:0">Triggers to watch, then the accounts to go after. Click one to open its profile and draft the outreach.</p><div class="trg">${WATCH[i].split('; ').map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="sacc">${L.map(a=>`<button type="button" class="sa" data-k="${a.k}"><b>${esc(a.n)}</b><span>${esc(a.ind)} · ${esc(a.c)}</span><span>Reference: ${esc(a.like)}</span><span class="tg"><span class="sb ${tier(a.sc)==='Tier 1'?'t1':tier(a.sc)==='Tier 2'?'t2':'t3'}">${a.sc}</span>${a.sig.length?'<span class="lbl v">Signal found</span>':'<span class="lbl">Watch the triggers</span>'}</span></button>`).join('')}</div>`;
+ $$('#segacc .sa').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.k;save();rAud();$('#pr').scrollIntoView({behavior:'smooth',block:'nearest'})})}
+$('#wts').innerHTML=W.map(w=>`<label>${w[1]} <b id="wv-${w[0]}">${st.w[w[0]]}%</b><input type="range" min="0" max="60" step="5" value="${st.w[w[0]]}" data-w="${w[0]}"></label>`).join('');
+SEG.forEach((s,i)=>{$('#na-s').insertAdjacentHTML('beforeend',`<option value="${i}">Segment ${i+1}</option>`)});
+const ACC=()=>ACC0.concat(st.accX);
+const score=a=>{const t=W.reduce((s,w)=>s+st.w[w[0]],0)||1;return Math.round(W.reduce((s,w)=>s+a[w[0]]*st.w[w[0]],0)/t)};
+const tier=s=>s>=70?'Tier 1':s>=55?'Tier 2':'Tier 3';
+const act=t=>t==='Tier 1'?'1:1 · BDR outreach this week, with an account brief':t==='Tier 2'?'1:few · segment campaign and roundtable invite':'1:many · segment workflow and retargeting';
+function rows(){const F=fx(),ft=$('#f-tier').value,q=$('#f-q').value.toLowerCase();return ACC().map((a,i)=>({...a,i,sc:score(a)})).map(a=>({...a,tr:tier(a.sc)})).filter(a=>(!F.ty.length||F.ty.includes(a.g))&&(!F.c.length||F.c.includes(a.c))&&(!F.sg.length||F.sg.includes(String(a.seg)))&&(ft===''||a.tr===ft)&&(!q||(a.n+a.ind+a.c).toLowerCase().includes(q))).sort((x,y)=>y.sc-x.sc)}
+function rAud(){rFx();rSegs();const L=rows();
+ $('#acc').innerHTML='<thead><tr><th>Account</th><th>Industry</th><th>Country</th><th>Reference</th><th>Segment</th><th>Signal</th><th>Score</th><th>Tier</th></tr></thead><tbody>'+L.map(a=>`<tr data-i="${a.i}" tabindex="0" class="${a.i===st.sel?'on':''}"><td><b>${esc(a.n)}</b></td><td>${esc(a.ind)}</td><td>${esc(a.c)}</td><td>${esc(a.like||'—')}</td><td>${a.seg+1}</td><td>${a.sig.length?'<span class="lbl v">Found</span>':'<span class="lbl">To research</span>'}</td><td><span class="sb ${a.tr==='Tier 1'?'t1':a.tr==='Tier 2'?'t2':'t3'}">${a.sc}</span></td><td>${a.tr}</td></tr>`).join('')+'</tbody>';
+ $$('#acc tbody tr').forEach(r=>{const f=()=>{st.sel=+r.dataset.i;save();rAud()};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter')f()}});rProf()}
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+function msg(a,p,ch){const S=SEG[a.seg],sig=a.sig.length?a.sig[0][0]:'[the signal you found]';
+ if(ch==='li')return `Hi [Name], I saw that ${a.n} ${lc(sig)}. Teams at that point often ask how to ${a.seg===3?'get agents working on clean data and real processes':a.seg===2?'connect their systems without another big project':a.seg===1?'get more out of Salesforce without slowing the business down':'plan a CRM programme that pays back'}. We help companies in ${lc(a.ind.split(' · ')[0])} with exactly that. Happy to connect.`;
+ if(ch==='mail')return `Subject: ${a.n} · ${lc(S.n)}\n\nHi [Name],\n\n${sig}. That usually means ${a.seg===3?'AI is about to depend on the CRM and the data behind it':'the CRM is about to matter more'}.\n\nAs ${p}, you're probably weighing [their likely priority]. Stellaxius works with companies like ${a.like||'yours'} on ${S.svc}.\n\nWould 20 minutes next week be useful? I can share what others in ${lc(a.ind.split(' · ')[0])} did first.\n\n[Signature]`;
+ if(ch==='brief')return `Account brief · ${a.n}\nSegment ${a.seg+1}: ${S.n} · ${tier(score(a))}\nLooks like: ${a.like||'—'}\nSignal: ${a.sig.length?a.sig.map(s=>s[0]).join('; '):'to research (hiring, leadership, funding, Salesforce news)'}\nPersonas: ${S.p}\nService: ${S.svc}\nOpening angle: ${S.msg}\nLikely objection: "We already have a partner / an internal team" → a second opinion on one specific problem\nNext step: ${act(tier(score(a)))}`;
+ return `Invitation · A roundtable for ${p}s in ${lc(a.ind.split(' · ')[0])}: "CRM, AI and customer experience". 15–25 people, practical, no pitches. Would you like a seat?`}
+function rProf(){const A=ACC();const a=A[st.sel]||A[0];if(!a){$('#pr').innerHTML='';return}const sc=score(a),t=tier(sc),S=SEG[a.seg];
+ $('#pr').innerHTML=`<div class="box"><h4>Account profile</h4><p style="margin:0 0 .5rem"><b>${esc(a.n)}</b> · ${esc(a.ind)} · ${esc(a.c)}</p><ul><li><b>Score:</b> ${sc} · ${t}</li><li><b>Reference to use:</b> ${esc(a.like||'—')}</li><li><b>Trigger to watch:</b> ${esc(WATCH[a.seg])}</li><li><b>Segment:</b> ${a.seg+1} · ${esc(S.n)}</li><li><b>Signals:</b> ${a.sig.length?a.sig.map(s=>`${esc(s[0])} ${s[1]?`<a class="src" href="${esc(s[1])}" target="_blank" rel="noopener">source ↗</a>`:''}`).join('; '):'None found yet · watch the triggers below'}</li><li><b>Personas:</b> ${esc(S.p)}</li><li><b>Next action:</b> ${act(t)}</li></ul>${a.x?`<button class="lnk" data-rma="${a.i!=null?a.i:st.sel}" type="button" style="margin-top:.5rem">Remove account</button>`:''}</div>
+ <div class="box"><h4>Outreach draft · from templates, reviewed before sending</h4><div class="og"><select id="o-p" aria-label="Persona">${S.p.split(', ').map(x=>`<option>${esc(x)}</option>`).join('')}</select><select id="o-c" aria-label="Type"><option value="li">LinkedIn note</option><option value="mail">Email</option><option value="brief">Sales brief</option><option value="inv">Roundtable invite</option></select></div><div class="msg" id="o-m"></div></div>`;
+ const up=()=>$('#o-m').textContent=msg(a,$('#o-p').value,$('#o-c').value);$('#o-p').onchange=up;$('#o-c').onchange=up;up();
+ const rm=$('[data-rma]');if(rm)rm.onclick=()=>{const k=st.sel-ACC0.length;if(k>=0){st.accX.splice(k,1);st.sel=0;save();rAud()}}}
+$$('#wts input').forEach(r=>r.oninput=()=>{st.w[r.dataset.w]=+r.value;$('#wv-'+r.dataset.w).textContent=r.value+'%';save();rAud()});
+['#f-tier','#f-q'].forEach(s=>$(s).oninput=rAud);
+$('#na-b').onclick=()=>{const n=$('#na-n').value.trim();if(!n){$('#na-n').focus();return}const g=$('#na-g').value.trim();st.accX.push({n,g:'',d:'',ind:$('#na-i').value.trim()||'—',c:$('#na-c').value.trim()||'—',like:'',seg:+$('#na-s').value,fit:60,int:g?70:40,svc:60,tim:g?60:40,eng:0,sig:g?[[g,'']]:[],x:1});['#na-n','#na-i','#na-c','#na-g'].forEach(s=>$(s).value='');st.sel=ACC().length-1;save();rAud();toast('Account added')};
+const dl=(name,txt,type)=>{const u=URL.createObjectURL(new Blob([txt],{type}));const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),500)};
+const csvOf=L=>L.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+$('#csv').onclick=()=>dl('target-accounts.csv',csvOf([['account','industry','country','looks_like','segment','score','tier','signal','source','next_action']].concat(rows().map(a=>[a.n,a.ind,a.c,a.like||'',SEG[a.seg].n,a.sc,a.tr,a.sig.length?a.sig[0][0]:'to research',a.sig.length?a.sig[0][1]:'',act(a.tr)]))),'text/csv');
+
+/* ---------- 3 campaigns ---------- */
+let drag=null;
+let pbf='';
+function rPB(){
+ const F=`<div class="stf" role="group" aria-label="Show stage"><button type="button" data-pf="" aria-pressed="${pbf===''}">All stages <em>${st.rows.length}</em></button>${TYPES.map(t=>`<button type="button" data-pf="${t[0]}" aria-pressed="${pbf===t[0]}" style="--c:${t[2]}"><i style="background:${t[2]}"></i>${t[1]} <em>${st.rows.filter(r=>r.t===t[0]).length}</em></button>`).join('')}</div>`;
+ $('#pb').innerHTML=F+TYPES.filter(t=>!pbf||t[0]===pbf).map(t=>{const rs=st.rows.filter(r=>r.t===t[0]);return `<div class="pbg" style="--c:${t[2]}"><h4><i style="background:${t[2]}"></i>${t[1]} <span class="dsc">${t[3]}</span> <small>· ${rs.length} campaign${rs.length===1?'':'s'}</small></h4><div class="scroll"><table class="pb"><thead><tr><th style="width:2rem"></th><th style="width:20%">Campaign</th><th style="width:21%">Audience</th><th style="width:25%">Offer &amp; channel</th><th style="width:15%">Owner</th><th>Success metric</th><th style="width:2.4rem"></th></tr></thead><tbody data-ty="${t[0]}">${rs.map(r=>`<tr draggable="true" data-id="${r.id}"><td title="Drag to another stage" aria-hidden="true">⋮⋮</td><td data-h="Campaign"><textarea class="c" rows="1" data-f="c">${esc(r.c)}</textarea><select class="ty" data-f="t" aria-label="Stage">${TYPES.map(x=>`<option value="${x[0]}"${x[0]===r.t?' selected':''}>${x[1]}</option>`).join('')}</select></td><td data-h="Audience"><textarea rows="1" data-f="a">${esc(r.a)}</textarea></td><td data-h="Offer &amp; channel"><textarea rows="1" data-f="o">${esc(r.o)}</textarea></td><td data-h="Owner"><textarea rows="1" data-f="w">${esc(r.w)}</textarea></td><td data-h="Success metric"><textarea rows="1" data-f="m">${esc(r.m)}</textarea></td><td><button class="rm" type="button" data-rm="${r.id}" aria-label="Remove campaign">×</button></td></tr>`).join('')}</tbody></table></div></div>`}).join('');
+ $$('#pb [data-pf]').forEach(b=>b.onclick=()=>{pbf=b.dataset.pf;rPB()});
+ $$('#pb textarea').forEach(t=>{grow(t);t.oninput=()=>{const r=st.rows.find(x=>x.id===t.closest('tr').dataset.id);r[t.dataset.f]=t.value;grow(t);save()}});
+ $$('#pb select.ty').forEach(s=>s.onchange=()=>{const r=st.rows.find(x=>x.id===s.closest('tr').dataset.id);r.t=s.value;save();rPB()});
+ $$('#pb [data-rm]').forEach(b=>b.onclick=()=>{st.rows=st.rows.filter(r=>r.id!==b.dataset.rm);save();rPB()});
+ $$('#pb tr[draggable]').forEach(tr=>{tr.ondragstart=e=>{if(/TEXTAREA|SELECT/.test(document.activeElement.tagName)&&tr.contains(document.activeElement)){e.preventDefault();return}drag=tr.dataset.id;tr.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',drag)}catch(_){}};tr.ondragend=()=>{tr.classList.remove('dragging');$$('#pb tbody').forEach(b=>b.classList.remove('drop'))}});
+ $$('#pb tbody').forEach(tb=>{tb.ondragover=e=>{e.preventDefault();tb.classList.add('drop');const after=[...tb.querySelectorAll('tr:not(.dragging)')].find(r=>e.clientY<r.getBoundingClientRect().top+r.offsetHeight/2);tb._after=after?after.dataset.id:null};tb.ondragleave=()=>tb.classList.remove('drop');
+  tb.ondrop=e=>{e.preventDefault();tb.classList.remove('drop');if(!drag)return;const i=st.rows.findIndex(r=>r.id===drag);const r=st.rows.splice(i,1)[0];r.t=tb.dataset.ty;if(tb._after){const j=st.rows.findIndex(x=>x.id===tb._after);st.rows.splice(j,0,r)}else{const last=st.rows.map(x=>x.t).lastIndexOf(r.t);st.rows.splice(last+1,0,r)}drag=null;save();rPB()}})}
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+const addRow=r=>{st.rows.push(r);save();rPB();toast(`Added to ${TYPES.find(t=>t[0]===r.t)[1]}`)};
+$('#addrow').onclick=()=>{const r=R('acq','New campaign','','','Growth marketing','');addRow(r);const tr=$(`#pb tr[data-id="${r.id}"]`);if(tr){tr.scrollIntoView({block:'center'});tr.querySelector('textarea').select()}};
+$('#pbcsv').onclick=()=>dl('campaign-playbook.csv',csvOf([['stage','campaign','audience','offer_and_channel','owner','success_metric']].concat(st.rows.map(r=>[TYPES.find(t=>t[0]===r.t)[1],r.c,r.a,r.o,r.w,r.m]))),'text/csv');
+const ADD=(t,c,a,o,w,m)=>`<button class="btn sm" type="button" data-addpb='${esc(JSON.stringify({t,c,a,o,w,m})).replace(/'/g,'&#39;')}'>+ Add to playbook</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addpb]');if(b){const d=JSON.parse(b.dataset.addpb);addRow(R(d.t,d.c,d.a,d.o,d.w,d.m))}});
+const CT=[['tests','Growth tests'],['lg','Lead gen'],['wf','Email workflows'],['paid','Paid media'],['tl','Thought leadership'],['hunter','Hunter.io'],['tail','Tailored initiatives']];
+$('#ct').innerHTML=CT.map((c,i)=>`<button role="tab" type="button" data-c="${c[0]}" aria-selected="${i===0}">${c[1]}</button>`).join('');
+$$('#ct button').forEach(b=>b.onclick=()=>{$$('#ct button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.cpan').forEach(p=>p.classList.toggle('on',p.id==='c-'+b.dataset.c))});
+const REv=(r,e)=>{const x=r/e;return `<span class="re"><span>Reward ${r}</span><span>Effort ${e}</span><b class="${x>=2?'hi':x>=1.2?'md':'lo'}">R/E ${x.toFixed(1)}</b></span>`};
+const byRE=(L,r,e)=>L.slice().sort((a,b)=>(r(b)/e(b))-(r(a)/e(a)));
+ const P_REF={tc:['Vodafone and MEO — Telecommunications operators'],fb:['Gigaclear — Fibre broadband providers'],di:['Eutelsat OneWeb — Satellite communications','euNetworks — Digital infrastructure and connectivity'],tr:['Brisa — Transportation, mobility and infrastructure management'],ce:['Sony — Consumer electronics and global technology'],cg:['Falua — Consumer goods, beverage production and distribution'],re:['Quintela + Penalva | Knight Frank — Real estate and property services']};
+ const P_IND={tc:['Telecommunications'],fb:['Fibre broadband and internet services'],di:['Satellite communications','Digital infrastructure','Data centres and connectivity'],tr:['Transportation infrastructure'],ce:['Consumer electronics'],cg:['Consumer goods and distribution'],re:['Real estate and property management']};
+ const P_ADJ={ene:['Energy & Utilities',['Renewable energy','Electricity and gas providers','Energy distribution','Water utilities','EV charging infrastructure','Energy technology','Smart grid operators']],
+  log:['Logistics & Transportation',['Freight and shipping','Supply chain management','Third-party logistics','Warehousing and distribution','Fleet management','Mobility services','Transportation technology']],
+  fin:['Financial Services',['Banking','Insurance','Fintech','Digital banking','Payment providers','Lending platforms','Wealth management','Financial infrastructure']],
+  man:['Manufacturing & Industrial',['Industrial manufacturing','Automotive','Industrial equipment','Consumer goods manufacturing','Wholesale distribution','Industrial automation','Engineering services']],
+  ai:['AI & Technology',['Enterprise AI companies','B2B SaaS','AI infrastructure providers','Data and analytics platforms','Enterprise software companies','Cybersecurity companies','Cloud infrastructure providers','Fast-growing technology scaleups']]};
+ const P_GEO=['United Kingdom','Portugal','Spain','Netherlands','Belgium','Germany','Ireland','Denmark','Sweden','Finland','Switzerland'];
+ const P_GEO2=['United Kingdom','Netherlands','Belgium','Germany','Ireland','Switzerland','Denmark','Sweden','Finland','Portugal','Spain'];
+ const CEN={};
+ const S_CORE=[['CRM transformation initiatives','International expansion','New technology leadership'],['Salesforce adoption','Recruitment of Salesforce administrators, developers or architects','Investment in customer experience'],['Mergers and acquisitions','Enterprise automation initiatives'],['New technology leadership','Enterprise automation initiatives']];
+ const S_CORE_ALL=['Salesforce adoption','Recruitment of Salesforce administrators, developers or architects','CRM transformation initiatives','International expansion','Mergers and acquisitions','Investment in customer experience','New technology leadership','Enterprise automation initiatives'];
+ const S_ADJ=[['Appointment of a new CIO, CTO, CDO or Head of CRM','Recent funding rounds','International expansion','Rapid employee growth','CRM or ERP migration'],['Hiring Salesforce or CRM specialists','Hiring Revenue Operations professionals','Customer experience transformation','Expansion of sales or customer service operations'],['Mergers and acquisitions','CRM or ERP migration','New digital transformation programmes'],['Investment in enterprise AI','New digital transformation programmes','Appointment of a new CIO, CTO, CDO or Head of CRM']];
+ const S_ADJ_ALL=['Hiring Salesforce or CRM specialists','Hiring Revenue Operations professionals','Appointment of a new CIO, CTO, CDO or Head of CRM','Recent funding rounds','Mergers and acquisitions','International expansion','Rapid employee growth','New digital transformation programmes','CRM or ERP migration','Investment in enterprise AI','Customer experience transformation','Expansion of sales or customer service operations'];
+ const SVC_ALL=['CRM & Digital Transformation Advisory','Salesforce Implementation and Optimisation','Data Strategy, Insight & Activation','Technology & Architecture Advisory','Enterprise Systems Integration','Business Process Automation','Field Service Optimisation','AI Readiness and Enablement'];
+ const PR=['CIO, CRO, Head of Sales Operations','CIO, CRO, Head of CRM','CIO, Enterprise Architect, Head of Data','CDO, Head of AI, CIO'];
+ const uniq=a=>[...new Set(a)];const bl=a=>a.map(x=>'* '+x+'.').join('\n');
+ function sigList(core){const sg=new Set(fx().sg);const L=core?S_CORE:S_ADJ;return sg.size?uniq([...sg].flatMap(i=>L[+i])):(core?S_CORE_ALL:S_ADJ_ALL)}
+ function geoList(def){const ctry=new Set(fx().c);return ctry.size?[...ctry].map(c=>CEN[c]||c):def}
+ function corePrompt(single,types){const refs=single?[`${single.n} (${single.d})`]:uniq(types.flatMap(g=>P_REF[g]||[]));const inds=uniq(types.flatMap(g=>P_IND[g]||[]));
+  return `${single?`Find mid-market and enterprise companies that resemble ${single.n} (${single.d}), a company similar to the publicly referenced customers of Stellaxius, a Salesforce consulting, digital transformation, data strategy and technology advisory company.`:'Find mid-market and enterprise companies that resemble the existing publicly referenced customers of Stellaxius, a Salesforce consulting, digital transformation, data strategy and technology advisory company.'}
+Use the following companies as lookalike references:
+
+${bl(refs)}
+
+Target companies operating in:
+
+${bl(inds)}
+
+Geographic priorities:
+
+${bl(geoList(P_GEO))}
+
+Company characteristics:
+
+* 200–10,000+ employees.
+* Established mid-market or enterprise businesses.
+* Complex sales, customer service or operational processes.
+* Multiple business units, locations or international operations.
+* Existing CRM, ERP or enterprise technology infrastructure.
+* Salesforce users, where verifiable.
+* Potential requirements for CRM optimisation, systems integration, field service, automation, data strategy or digital transformation.
+
+Prioritise companies showing relevant technology or business signals, including:
+
+${bl(sigList(true))}
+
+For each company, find 2 business contacts: a decision maker (${single?PR[single.s]:uniq((fx().sg.length?fx().sg.map(Number):[0,1,2,3]).flatMap(i=>PR[i].split(', '))).join(', ')}) and a champion (Salesforce owner, CRM manager or RevOps). Verified emails only.`}
+ function adjPrompt(single,types){const ai=types.includes('ai');
+  return `${single?`Find high-potential B2B companies similar to ${single.n} (${single.d}) that could benefit from Salesforce consulting, CRM optimisation, technology advisory, systems integration, data strategy, AI implementation and digital transformation services.`:'Find high-potential B2B companies that could benefit from Salesforce consulting, CRM optimisation, technology advisory, systems integration, data strategy, AI implementation and digital transformation services.'}
+The objective is to identify new commercial opportunities for Stellaxius, an established European technology consulting company with experience in complex enterprise environments, telecommunications, digital infrastructure and Salesforce solutions.
+Target the following industries:
+${types.map(g=>`${P_ADJ[g][0]}\n\n${bl(P_ADJ[g][1])}`).join('\n\n')}
+
+Geographic priorities:
+
+${bl(geoList(P_GEO2))}
+
+Company size:
+
+* Established companies with 200–10,000+ employees.${ai?'\n* Technology and AI scaleups with 50–1,000 employees, particularly those experiencing rapid growth or international expansion.':''}
+
+Prioritise companies with:
+
+* Existing Salesforce implementations, where verifiable.
+* Complex B2B sales processes.
+* Large or growing customer service teams.
+* Multiple business units or international operations.
+* Fragmented technology infrastructure.
+* CRM and ERP integration requirements.
+* Field service or distributed operational teams.
+* Significant data management requirements.
+* Investment in AI, automation or digital transformation.
+
+Identify companies demonstrating relevant buying signals:
+
+${bl(sigList(false))}
+
+Match companies to potential Stellaxius service opportunities:
+
+${bl(SVC_ALL)}`}
+
+function rHunter(){const el=$('#hpw');if(!el)return;const F=fx();const ty=F.ty.length?F.ty:[...CORE,...ADJ];const c=ty.filter(g=>CORE.includes(g)),a=ty.filter(g=>ADJ.includes(g));
+ const box=(h,txt,id)=>`<div class="card" style="margin:0"><h3>${h}<button class="btn sm" type="button" data-hc="${id}">Copy</button></h3><div class="prompt" id="${id}">${esc(txt)}</div></div>`;
+ el.innerHTML=(c.length?box('Lookalikes of Stellaxius clients',corePrompt(null,c),'hc1'):'')+(a.length?box('New markets',adjPrompt(null,a),'hc2'):'');
+ $$('#hpw [data-hc]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText($('#'+b.dataset.hc).textContent).then(()=>toast('Prompt copied'),()=>{})}catch(e){}})}
+function rCTtabs(){const b=document.querySelector('#ct button[aria-selected="true"]');if(b)$$('.cpan').forEach(p=>p.classList.toggle('on',p.id==='c-'+b.dataset.c))}
+function rCT(){const p=plan();const B=st.tgt.budget;const TESTS_=byRE(TESTS,x=>x.r,x=>x.e),LG_=byRE(LG,x=>x.r,x=>x.e),WF_=byRE(WF,x=>x.r,x=>x.e),PAID_=byRE(PAID,x=>x[4],x=>x[5]),TL_=byRE(TL,x=>x[3],x=>x[4]),TAIL_=byRE(TAIL,x=>x.r,x=>x.e);
+ $('#cpans').innerHTML=
+ `<div class="cpan on" id="c-tests"><div class="cards">${TESTS_.map(t=>`<div class="ic"><div class="rehd"><span class="k">${esc(t.k)} test</span>${REv(t.r,t.e)}</div><h4>${esc(t.n)}</h4><p><b>Hypothesis:</b> ${esc(t.h)}</p><p><b>Metric:</b> ${esc(t.m)} · <b>Run for:</b> ${esc(t.d)}</p><div class="row"><span></span>${ADD('acq','Test: '+t.n,'A split of the same audience',t.h,'Growth marketing',t.m)}</div></div>`).join('')}</div><p class="note">One test at a time per audience; a result only counts with enough volume. Winners go into the workflows and the playbook.</p></div>`+
+ `<div class="cpan" id="c-lg"><div class="cards">${LG_.map(l=>`<div class="ic"><div class="rehd"><span class="k">Segment ${l.seg+1}</span>${REv(l.r,l.e)}</div><h4>${esc(l.n)}</h4><p>${esc(l.f)}</p><p><b>Gate:</b> ${esc(l.gate)}</p><p><b>Then:</b> ${esc(l.next)}</p><div class="row"><span class="lbl h">Concept</span>${ADD('acq',l.n,SEG[l.seg].p,l.f+' · landing page + LinkedIn','Growth marketing','MQLs from ICP accounts')}</div></div>`).join('')}</div><p class="note">Lead magnets are concepts for the interview, not existing Stellaxius assets. The white paper on agent-aware integration architecture does exist on stellaxius.com.</p></div>`+
+ `<div class="cpan" id="c-wf"><div class="cards">${WF_.map(w=>`<div class="ic"><div class="rehd"><span class="k">Segment ${w.seg+1} · ${esc(SEG[w.seg].n)}</span>${REv(w.r,w.e)}</div><h4>${esc(w.n)}</h4><p><b>Enrolment:</b> ${esc(w.tr)}</p><p><b>Goal (exit):</b> ${esc(w.goal)} · leaves the flow on reply or meeting</p><ol class="seq">${w.steps.map(s=>`<li><span>${esc(s[0])}</span>${esc(s[1])}</li>`).join('')}</ol><div class="row"><span class="note" style="margin:0">Suppressed: clients, open opportunities, competitors</span>${ADD('re','Workflow: '+w.n,'Segment '+(w.seg+1)+' · '+SEG[w.seg].n,w.tr+' → 5 steps, BDR task on day 10–12 · email','Growth marketing + BDRs',w.goal)}</div></div>`).join('')}</div></div>`+
+ `<div class="cpan" id="c-paid"><div class="card" style="margin:0"><div class="scroll"><table class="t"><thead><tr><th>Campaign</th><th>Audience</th><th>Message &amp; offer</th><th>Budget</th><th>Reward / effort</th><th></th></tr></thead><tbody>${PAID_.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]}<br><span class="note" style="margin:0">${eur(B*parseFloat(r[3])/100)}</span></td><td>${REv(r[4],r[5])}</td><td>${ADD('acq','LinkedIn '+r[0],r[1],r[2]+' · LinkedIn','Growth marketing','Cost per SAL')}</td></tr>`).join('')}</tbody></table></div><p class="note">LinkedIn, all excluding clients and open opportunities. Budget from step 1: ${eur(B)} this quarter. At the monthly review, budget moves to the campaign with the lowest cost per SAL.</p></div></div>`+
+ `<div class="cpan" id="c-tl"><div class="card" style="margin:0"><p class="sub">Each practice lead owns one point of view a month. Growth marketing turns it into posts, an email and an ad.</p><div class="scroll"><table class="t"><thead><tr><th>Practice</th><th>Topic</th><th>Format</th><th>Reward / effort</th><th></th></tr></thead><tbody>${TL_.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${REv(r[3],r[4])}</td><td>${ADD('aw','Thought leadership: '+r[1],'Leaders in ICP accounts',r[2],r[0]+' lead + Growth marketing','Engagement from Tier 1–2 accounts')}</td></tr>`).join('')}</tbody></table></div><p class="note">Practice names follow the four service areas on stellaxius.com; topics are proposals.</p></div></div>`+
+ `<div class="cpan" id="c-hunter"><p class="note" style="margin:0 0 .8rem">Built from the filters in step 2 (business type, countries, buying signals). Paste it into Hunter.io Discover to find these companies and their lookalikes.</p><div class="hpw" id="hpw"></div></div>`+
+ `<div class="cpan" id="c-tail"><div class="cards">${TAIL_.map(t=>`<div class="ic"><div class="rehd"><span class="k">Tailored initiative</span>${REv(t.r,t.e)}</div><h4>${esc(t.n)}</h4><ul>${t.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Metric:</b> ${esc(t.m)}</p><div class="row"><span></span>${ADD('conv',t.n,'Tier 1 accounts',t.a.join('; '),'Growth marketing + Sales',t.m)}</div></div>`).join('')}</div></div>`}
+
+/* ---------- 4 measure ---------- */
+const AC=[['week','Week of the quarter'],['mql','MQLs'],['sal','SALs'],['sql','SQLs'],['opp','Opportunities'],['won','Wins'],['sourced','Pipeline sourced (€)'],['influenced','Pipeline influenced (€)'],['spend','Spend to date (€)']];
+$('#act').innerHTML=AC.map(a=>`<label class="f">${a[1]}<input type="number" min="0" data-a="${a[0]}" value="${st.act[a[0]]}"></label>`).join('');
+$$('#act input').forEach(i=>i.oninput=()=>{st.act[i.dataset.a]=Math.max(0,+i.value||0);save();rMeas()});
+function rMeas(){const p=plan(),a=st.act,t=st.tgt;const wk=Math.min(a.week,t.weeks),f=t.weeks?wk/t.weeks:0;
+ $('#pace-sub').textContent=wk?`Week ${wk} of ${t.weeks}: ${Math.round(f*100)}% of the quarter. Expected-to-date assumes an even pace; the line marks it.`:'Enter the week of the quarter to see the pace.';
+ const L=[['MQLs',a.mql,p.mql],['SALs',a.sal,p.sal],['SQLs',a.sql,p.sql],['Opportunities',a.opp,p.opp],['Wins',a.won,p.wins]];
+ $('#bars').innerHTML=L.map(l=>{const exp=Math.round(l[2]*f);const s=!wk?['pre','Not started']:l[1]>=exp*1.1?['ok','Ahead']:l[1]>=exp*.9?['ok','On pace']:['bad','Behind'];return `<div class="bar"><span>${l[0]}</span><div class="tr"><i style="width:${Math.min(100,l[2]?l[1]/l[2]*100:0)}%"></i><u style="left:${Math.min(100,f*100)}%"></u></div><span>${l[1]} / ${l[2]}${wk?` · exp. ${exp}`:''}</span><span class="st ${s[0]}">${s[1]}</span></div>`}).join('');
+ const r=(x,y)=>y?Math.round(x/y*100)+'%':'–';
+ $('#conv').innerHTML='<thead><tr><th>Step</th><th>Plan</th><th>Actual</th></tr></thead><tbody>'+[['MQL → SAL',t.mqlSal+'%',r(a.sal,a.mql)],['SAL → SQL',t.salSql+'%',r(a.sql,a.sal)],['SQL → opportunity',t.sqlOpp+'%',r(a.opp,a.sql)],['Win rate',t.win+'%',r(a.won,a.opp)]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join('')+'</tbody>';
+ const d=(x,y)=>y?eur(x/y):'–';
+ $('#pk').innerHTML=[[eur(a.sourced),'pipeline sourced'],[eur(a.influenced),'pipeline influenced'],[d(a.spend,a.sal),'cost per SAL'],[d(a.spend,a.opp),'cost per opportunity'],[a.spend?(a.sourced/a.spend).toFixed(1)+'x':'–','sourced pipeline / spend'],[eur(p.pipe),'pipeline target']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}
+
+/* ---------- 5 loop ---------- */
+(function(){const cx=180,cy=180,Rr=125,N=LOOP.length;let g=`<svg viewBox="0 0 360 360" role="group" aria-label="Growth loop"><circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>`;
+ LOOP.forEach((l,i)=>{const an=-Math.PI/2+i*2*Math.PI/N;const x=cx+Rr*Math.cos(an),y=cy+Rr*Math.sin(an);const w=l.n.split(' ');g+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(l.n)}"><circle cx="${x}" cy="${y}" r="27"/><text class="n" x="${x}" y="${y+5}">${i+1}</text><text x="${x}" y="${y+44}">${esc(l.n)}</text></g>`});
+ g+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="13" fill="var(--mute)">Every client won</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="13" fill="var(--mute)">makes the next easier</text></svg>`;$('#glsvg').innerHTML=g;
+ function show(i){const l=LOOP[i];$$('#glsvg .nd').forEach((n,k)=>n.classList.toggle('on',k===i));$('#glp').innerHTML=`<span class="k">${i+1} / ${N}</span><h4>${esc(l.n)}</h4><p class="sub" style="margin:.2rem 0 0;color:var(--mute)">${esc(l.d)}</p><h5 style="margin:1rem 0 0;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)">What we do</h5><ul>${l.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="own"><div><small>Who leads</small><b>${esc(l.lead)}</b></div><div><small>With</small><b>${esc(l.with)}</b></div><div><small>Success metric</small><b>${esc(l.m)}</b></div></div>${i===N-1?'<p class="note">↺ Back to step 1, with a better ICP and more proof every quarter.</p>':''}`}
+ $$('#glsvg .nd').forEach(n=>{n.onclick=()=>show(+n.dataset.i);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+n.dataset.i)}}});show(0)})();
+
+/* ---------- 6 okrs ---------- */
+function okrDef(){const p=plan(),t=st.tgt;return[
+ {o:'Build a pipeline sales can rely on',kr:[[`${eur(p.pipe)} in pipeline from ICP accounts`,'pipe'],[`${p.opp} opportunities created`,'opp'],[`${p.sql} SQLs from target segments`,'sql']]},
+ {o:'Make marketing and sales one motion',kr:[['MQL, SAL and SQL definitions signed off in week 2','manual'],[`${t.mqlSal}% of MQLs accepted by sales`,'mqlsal'],['Every Tier 1 signal worked by a BDR within 48 hours','manual']]},
+ {o:'Prove which segment and service to scale',kr:[['A pilot campaign live in each of the 4 segments','manual'],['3 growth tests completed, with a decision each','manual'],['2 new client case studies published','manual']]}]}
+function krPct(k){const p=plan(),a=st.act,t=st.tgt;if(k[1]==='pipe')return p.pipe?a.sourced/p.pipe:0;if(k[1]==='opp')return p.opp?a.opp/p.opp:0;if(k[1]==='sql')return p.sql?a.sql/p.sql:0;if(k[1]==='mqlsal')return a.mql&&t.mqlSal?(a.sal/a.mql)/(t.mqlSal/100):0;return(k[2]||0)/100}
+function rOKR(){if(!st.okr)st.okr=okrDef();
+ $('#okrs').innerHTML=st.okr.map((o,i)=>`<div class="okr"><span class="lbl v">Objective ${i+1}</span><input class="o" type="text" data-o="${i}" value="${esc(o.o)}" aria-label="Objective ${i+1}"><table><tbody>${o.kr.map((k,j)=>{const pc=Math.max(0,Math.min(1,krPct(k)));return `<tr><td style="width:2.2rem;color:var(--mute);font-size:.78rem">KR${j+1}</td><td><input type="text" data-k="${i}-${j}" value="${esc(k[0])}" aria-label="Key result"></td><td class="pct">${k[1]==='manual'?`<input type="number" min="0" max="100" data-kp="${i}-${j}" value="${k[2]||0}" style="width:4.5rem" aria-label="Progress %"> %`:`<span class="note" style="margin:0">from Measure</span>`}<div class="pr"><i style="width:${pc*100}%"></i></div></td><td style="width:3rem;text-align:right;font-weight:600">${Math.round(pc*100)}%</td></tr>`}).join('')}</tbody></table></div>`).join('')+`<button class="lnk" id="okr-r" type="button">Reset OKRs to the targets in step 1</button>`;
+ $$('[data-o]').forEach(x=>x.oninput=()=>{st.okr[+x.dataset.o].o=x.value;save()});
+ $$('[data-k]').forEach(x=>x.oninput=()=>{const[i,j]=x.dataset.k.split('-');st.okr[i].kr[j][0]=x.value;save()});
+ $$('[data-kp]').forEach(x=>x.onchange=()=>{const[i,j]=x.dataset.kp.split('-');st.okr[i].kr[j][2]=Math.max(0,Math.min(100,+x.value||0));save();rOKR()});
+ $('#okr-r').onclick=()=>{st.okr=okrDef();save();rOKR()}}
+
+/* ---------- summary ---------- */
+const FUN=[['Awareness',['aw'],'#38B6FF'],['Acquisition',['acq','par'],'#0B6BCB'],['Conversion',['conv'],'#0A4E91'],['Re-engagement',['re'],'#B45309'],['Retention & advocacy',['ret'],'#011321']];
+function rSum(){const p=plan(),t=st.tgt;
+ $('#sum-sub').textContent=`${eur(t.rev)} closed-won target this quarter, ${st.rows.length} campaigns across ${new Set(st.rows.map(r=>r.t)).size} stages.`;
+ $('#sk').innerHTML=[[p.mql,'MQLs'],[p.sal,'SALs'],[p.sql,'SQLs'],[p.opp,'opportunities',1],[eur(p.pipe),'pipeline']].map(k=>`<div class="kpi${k[2]?' hl':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('#sf').innerHTML=FUN.map((f,i)=>`<div class="fs"><div class="fb" style="background:${f[2]};width:${100-i*8}%"><b>${f[0]}</b><small>${st.rows.filter(r=>f[1].includes(r.t)).length} campaigns</small></div><div class="fc">${st.rows.filter(r=>f[1].includes(r.t)).map(r=>`<span title="${esc(r.w)}">${esc(r.c)}</span>`).join('')}</div></div>`).join('');
+ const T1=ACC().map(a=>({...a,sc:score(a)})).filter(a=>tier(a.sc)==='Tier 1');
+ $('#sa').innerHTML=`<ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li><b>Industries:</b> ${esc(st.indOn.join(', ')||'—')}</li><li><b>Markets:</b> ${esc(st.geoOn.join(', ')||'—')} · ${esc(st.sizeOn.join(', ')||'—')}</li><li><b>Situations:</b> ${esc(st.bizOn.join('; ')||'—')}</li><li><b>Personas:</b> ${esc(st.persOn.join(', ')||'—')}</li><li><b>Tier 1 accounts:</b> ${esc(T1.map(a=>a.n).join(', ')||'—')}</li></ul>`;
+ if(!st.okr)st.okr=okrDef();
+ $('#so').innerHTML=st.okr.map((o,i)=>`<p style="margin:.2rem 0;font-size:.9rem"><b>O${i+1}. ${esc(o.o)}</b></p><ul style="margin:0 0 .5rem;padding-left:1.1rem;font-size:.86rem">${o.kr.map(k=>`<li>${esc(k[0])}</li>`).join('')}</ul>`).join('')}
+function md(){const p=plan(),t=st.tgt;const L=[`# Growth plan · ${eur(t.rev)} closed-won target`,'',`## Funnel`,`- ${p.mql} MQLs → ${p.sal} SALs → ${p.sql} SQLs → ${p.opp} opportunities (${eur(p.pipe)}) → ${p.wins} wins`,`- Budget ${eur(t.budget)}: ${eur(p.cpm)} per MQL, ${eur(p.per)} per opportunity`,'',`## Definitions`,`- MQL: ${st.defs.mql}`,`- SAL: ${st.defs.sal}`,`- SQL: ${st.defs.sql}`,'',`## ICP`,`- Industries: ${st.indOn.join(', ')}`,`- Markets: ${st.geoOn.join(', ')} · ${st.sizeOn.join(', ')}`,`- Situations: ${st.bizOn.join('; ')}`,`- Services: ${st.svcOn.join(', ')}`,`- Personas: ${st.persOn.join(', ')}`,'',`## Accounts`].concat(ACC().map(a=>({...a,sc:score(a)})).sort((x,y)=>y.sc-x.sc).map(a=>`- ${a.n} (${a.ind}, ${a.c}) · segment ${a.seg+1} · ${a.sc} · ${tier(a.sc)}${a.sig.length?' · '+a.sig[0][0]:''}`),['',`## Campaign playbook`]);
+ TYPES.forEach(ty=>{const rs=st.rows.filter(r=>r.t===ty[0]);if(!rs.length)return;L.push('',`### ${ty[1]}`);rs.forEach(r=>L.push(`- **${r.c}** · ${r.a} · ${r.o} · owner: ${r.w} · metric: ${r.m}`))});
+ L.push('',`## OKRs`);(st.okr||okrDef()).forEach((o,i)=>{L.push(`- O${i+1}. ${o.o}`);o.kr.forEach(k=>L.push(`  - ${k[0]}`))});return L.join('\n')}
+$('#md').onclick=()=>dl('growth-plan.md',md(),'text/markdown');
+$('#print').onclick=()=>window.print();
+$('#reset').onclick=()=>{if(!$('#reset').dataset.c){$('#reset').dataset.c=1;$('#reset').textContent='Click again to reset';setTimeout(()=>{delete $('#reset').dataset.c;$('#reset').textContent='Reset'},3000);return}st=DEF();save();location.reload()};
+
+/* ---------- render ---------- */
+function render(p){if(p==='setup')rSetup();if(p==='aud')rAud();if(p==='camp'){rPB();rCT();rHunter();rCTtabs()}if(p==='meas')rMeas();if(p==='okr')rOKR();if(p==='sum')rSum()}
+rSetup();rAud();rPB();rCT();rHunter();rMeas();rOKR();rSum();
+const h=(location.hash||'').slice(1);if(STEPS.some(s=>s[0]===h))go(h);
+})();
+</script>
+</body>
+</html>
