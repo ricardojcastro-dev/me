@@ -196,6 +196,76 @@ table.pb td:last-child{border-right:1px solid color-mix(in srgb,var(--c) 18%,tra
 .fx .ck i{font-style:normal;font-size:.7rem;color:var(--mute);align-self:center;margin:0 .2rem 0 .4rem;text-transform:uppercase;letter-spacing:.04em}
 .hpw{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .hpw .card h3{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+
+.mi-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}@media (max-width:900px){.mi-c{grid-template-columns:1fr 1fr}}@media (max-width:600px){.mi-c{grid-template-columns:1fr}}
+.cu{background:var(--card);border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;gap:.45rem;font-size:.88rem}
+.cu h4{margin:0;font-size:1.05rem;letter-spacing:-.01em}.cu .ind{font-size:.75rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.cu dl{margin:0}.cu dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;margin-top:.45rem}.cu dd{margin:.1rem 0 0}
+.cu .rs{background:var(--bsoft);border-radius:10px;padding:.5rem .65rem;margin-top:.3rem}
+.cu .ls{margin-top:auto;padding-top:.4rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.dist{display:flex;flex-direction:column;gap:.45rem;margin-top:.5rem}
+.dist div{display:grid;grid-template-columns:13rem minmax(0,1fr) 2rem;gap:.75rem;align-items:center;font-size:.88rem}
+@media (max-width:600px){.dist div{grid-template-columns:8.5rem minmax(0,1fr) 1.5rem}}
+.dist i{display:block;height:1.1rem;border-radius:6px;background:var(--blue)}.dist i.core{background:var(--sky)}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}@media (max-width:860px){.pil{grid-template-columns:1fr}}
+.pil div{background:var(--card);border-radius:16px;padding:1.1rem;border-top:3px solid var(--blue)}.pil b{display:block;font-size:1rem}.pil small{display:block;color:var(--blue);font-weight:600;margin:.25rem 0 .4rem;font-size:.8rem}.pil p{margin:0;font-size:.88rem;color:var(--mute)}
+.mxw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;margin-bottom:1rem}@media (max-width:900px){.mxw{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:520px){.mxw{grid-template-columns:1fr 1fr}}
+.mxw label{font-size:.74rem;color:var(--mute);display:flex;flex-direction:column;gap:.2rem}.mxw b{color:var(--ink)}.mxw input{accent-color:var(--blue)}
+.sc5{display:inline-block;min-width:1.7rem;text-align:center;border-radius:6px;padding:.1rem .3rem;font-weight:600;font-size:.82rem}
+.s5{background:#C9E6FF;color:#06345F}.s4{background:#DCEFFF;color:#0B4A84}.s3{background:var(--soft);color:var(--ink)}.s2{background:#FDEBD5;color:#7A3E06}.s1{background:#FAD9D9;color:#7A1414}
+@media (prefers-color-scheme:dark){.s5{background:#0E4C82;color:#E4F2FF}.s4{background:#0E3150;color:#CDE7FF}.s2{background:#4A2C0B;color:#FBD3A4}.s1{background:#4A1616;color:#F8B4B4}}
+.tb{display:flex;align-items:center;gap:.5rem}.tb i{display:block;height:.55rem;border-radius:999px;background:var(--blue);min-width:2px}
+.hm{border-collapse:separate;border-spacing:3px;width:100%;font-size:.82rem}
+.hm th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600;padding:.3rem;text-align:left}
+.hm td.c{text-align:center;border-radius:8px;cursor:pointer;font-weight:700;padding:.55rem .3rem;border:2px solid transparent}
+.hm td.c:hover,.hm td.c.on{border-color:var(--ink)}
+.hmp{margin-top:1rem;background:var(--card);border-radius:14px;padding:1rem 1.1rem;font-size:.9rem}
+.ex-f{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}.ex-f select,.ex-f input{font:inherit;font-size:.86rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 10rem}
+.cnt{font-size:.82rem;color:var(--mute);margin:.25rem 0 .6rem}
+
+.caps{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:860px){.caps{grid-template-columns:1fr 1fr}}@media (max-width:560px){.caps{grid-template-columns:1fr}}
+.caps li{background:var(--navy2);border-radius:16px;padding:1.1rem 1.2rem}.caps small{color:var(--sky);font-weight:700;font-size:.8rem}.caps b{display:block;color:#fff;font-weight:600;margin:.35rem 0 .35rem;font-size:1.02rem}.caps span{color:#9DB0C4;font-size:.88rem;line-height:1.45;display:block}
+.cus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}@media (max-width:860px){.cus{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cus{grid-template-columns:1fr}}
+.cus a{display:block;background:var(--card);border-radius:12px;padding:.75rem .9rem;text-decoration:none;border:1px solid transparent}.cus a:hover{border-color:var(--blue)}
+.cus b{display:block;font-size:.95rem}.cus small{display:block;font-size:.72rem;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:.15rem 0 .3rem}.cus span{display:block;font-size:.84rem;color:var(--mute)}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1.25rem}@media (max-width:860px){.live{grid-template-columns:minmax(0,1fr)}}
+.pbox{background:var(--soft);border-radius:12px;padding:.9rem}.pbox h5{margin:0 0 .5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.pbox pre{white-space:pre-wrap;margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.5;color:var(--ink)}
+.cpy{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.2rem .65rem;cursor:pointer;text-transform:none;letter-spacing:0}
+.rl{display:flex;gap:.35rem;flex-wrap:wrap}.rl a{font-size:.75rem;font-weight:600;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem;white-space:nowrap}.rl a:hover{border-color:var(--blue)}
+.lsel{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}.lsel select{font:inherit;font-size:.9rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:14rem}
+body.pm #journey.cur{min-height:0;padding-bottom:1rem}body.pm #applied.cur{display:block;min-height:0;padding-top:1rem;border-top:0}
+
+.pils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}@media (max-width:860px){.pils{grid-template-columns:1fr}}
+.pils button{background:var(--card);border-radius:16px;padding:1.1rem;border:1px solid var(--line);border-top:3px solid var(--blue);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pils button:hover{border-color:var(--blue)}.pils button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);border-top-color:var(--sky)}
+.pils b{display:block;font-size:1.02rem}.pils small{display:block;color:var(--blue);font-weight:600;margin-top:.3rem;font-size:.82rem}.pils button[aria-pressed="true"] small{color:var(--sky)}
+.pv{margin-top:1.25rem}
+.xf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1fr) auto;gap:1rem;align-items:end}@media (max-width:860px){.xf{grid-template-columns:minmax(0,1fr)}}
+.xf .lb{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;margin-bottom:.4rem}
+.xf select{font:inherit;font-size:.9rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.ck{display:flex;flex-wrap:wrap;gap:.35rem}.ck button{font:inherit;font-size:.8rem;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:.28rem .65rem;cursor:pointer}.ck button[aria-pressed="true"]{background:var(--bsoft);border-color:var(--blue);color:var(--blue);font-weight:600}
+.xbtn{font:inherit;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:.65rem 1.4rem;cursor:pointer}
+.core{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.core b{font-size:1.05rem}
+.fitb{display:inline-flex;align-items:center;gap:.4rem;font-weight:700}.fitb i{display:block;width:44px;height:.45rem;border-radius:999px;background:var(--soft);overflow:hidden}.fitb i u{display:block;height:100%;background:var(--blue)}
+#xr tbody tr{cursor:pointer}#xr tbody tr:hover{background:var(--soft)}#xr tbody tr.on{background:var(--bsoft)}
+.eng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}@media (max-width:860px){.eng{grid-template-columns:1fr 1fr}}
+.eng div{background:var(--card);border-radius:14px;padding:1rem}.eng small{color:var(--blue);font-weight:700}.eng b{display:block;margin:.25rem 0}.eng span{font-size:.86rem;color:var(--mute)}
+
+.xf2{display:flex;flex-direction:column;gap:1rem}
+.xf2 .lb{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;margin-bottom:.4rem}
+.xf2 .row{display:flex;justify-content:flex-end}
+.load{list-style:none;margin:1.25rem 0 0;padding:0;display:flex;flex-direction:column;gap:.45rem;font-size:.92rem}
+.load li{display:flex;align-items:center;gap:.6rem;color:var(--mute)}
+.load li i{width:1rem;height:1rem;border-radius:50%;border:2px solid var(--line);flex:none}
+.load li.run{color:var(--ink)}.load li.run i{border-color:var(--blue);border-top-color:transparent;animation:sp .7s linear infinite}
+.load li.ok{color:var(--ink)}.load li.ok i{border-color:var(--ok,#1E7A43);background:var(--ok,#1E7A43);box-shadow:inset 0 0 0 3px var(--card)}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.load li.run i{animation:none}}
+.pils.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:700px){.pils.two{grid-template-columns:1fr}}
+
+.cf{}
 </style>
 </head>
 <body>
@@ -215,8 +285,8 @@ table.pb td:last-child{border-right:1px solid color-mix(in srgb,var(--c) 18%,tra
 <section class="panel on" id="p-setup">
   <div class="sech"><h2>Pipeline setup</h2><p>Start from the target and work back: how many MQLs, SALs and SQLs it takes, who we go after, and with which services.</p></div>
   <div class="card">
-    <h3>Targets for the quarter <span class="lbl">Illustrative</span></h3>
-    <p class="sub">Change any number: the funnel recalculates.</p>
+    <h3>Targets for the year <span class="lbl">Illustrative</span></h3>
+    <p class="sub">Clients won per vertical first. The funnel below is optional, until the CRM data is reliable.</p>
     <div class="g4" id="tg"></div>
     <div class="kpis" id="k" style="margin-top:1rem"></div>
     <p class="calc" id="calc"></p>
@@ -233,24 +303,30 @@ table.pb td:last-child{border-right:1px solid color-mix(in srgb,var(--c) 18%,tra
     <div class="card"><h3>Services in focus</h3><p class="sub">Stellaxius' four service areas, as on stellaxius.com.</p><div class="chips" data-list="svc"></div></div>
   </div>
   <div class="card"><h3>Personas to go after</h3><p class="sub">The buying committee: who signs, who influences, who uses it.</p><div class="chips" data-list="pers"></div><div class="addin"><input type="text" placeholder="Add a persona" data-add="pers" aria-label="Add a persona"><button class="btn sm" data-addb="pers" type="button">Add</button></div></div>
-  <div class="nextp"><button class="btn solid" data-go="aud" type="button">Next: audience →</button></div>
+  <div class="nextp"><button class="btn solid" data-go="aud" type="button">Next: market intelligence →</button></div>
 </section>
 
 <section class="panel" id="p-aud">
-  <div class="sech"><h2>Audience</h2><p>Four buying situations, then the accounts: companies like Stellaxius' published clients, and in adjacent markets, scored and tiered for 1:1, 1:few or 1:many.</p></div>
-  <p class="note" style="margin:-.75rem 0 .75rem">Click a buying situation to see the accounts to go after, and the triggers to watch.</p><div class="g4" id="segs"></div>
-  <div class="card" id="segacc" style="margin-top:1rem"></div>
+  <div class="sech"><h2>Market intelligence &amp; expansion</h2><p>Where Stellaxius already wins, where it can grow, and which accounts to go after.</p></div>
+  <h3 style="margin:0 0 .75rem;font-size:1.05rem">How the engine works</h3>
+  <div class="eng"><div><small>1</small><b>Signals</b><span>Hiring, leadership changes, M&amp;A, Salesforce and AI news, every week</span></div><div><small>2</small><b>Score</b><span>Fit, intent, service relevance, timing and engagement</span></div><div><small>3</small><b>Activate</b><span>1:1 for Tier 1, 1:few for Tier 2, workflows for Tier 3</span></div><div><small>4</small><b>CRM</b><span>Every account, contact and touch recorded from the first contact</span></div></div>
+  <div class="pils two" id="pils" style="margin-top:1.5rem"><button type="button" data-pl="0" aria-pressed="true"><b>1 · Expand the core</b><small>Telecom, Consumer Goods, Multi-Cloud</small></button><button type="button" data-pl="1" aria-pressed="false"><b>2 · Explore adjacent markets</b><small>Energy, utilities, logistics, financial services, manufacturing, AI</small></button></div>
+  <div id="mk-core" style="margin-top:1.25rem">
+    <h3 style="margin:0 0 .6rem;font-size:1.05rem"><span class="lbl v">Verified</span> Public customers <span style="font-weight:400;color:var(--mute);font-size:.85rem">· from stellaxius.com/success-stories</span></h3>
+    <div class="cus" id="mi-cust"></div>
+    <div class="card" style="margin-top:1rem"><h3>Industry distribution · 9 public clients</h3><div class="dist" id="mi-dist"></div></div>
+  </div>
   <div class="card" style="margin-top:1rem">
-    <h3>Target accounts</h3>
-    <p class="sub">Public companies chosen because they resemble Stellaxius' published clients, or sit in adjacent markets. <span class="lbl h">Hypothesis</span> Signals with a source link were found in public news; the rest are still to research. No personal contacts are stored.</p>
-    <div class="wts" id="wts"></div>
+    <h3>Target account explorer</h3>
     <div class="fx" id="fx"></div>
-    <div class="filt"><select id="f-tier" aria-label="Tier"><option value="">All tiers</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select><input type="search" id="f-q" placeholder="Search" aria-label="Search accounts"><button class="btn sm" id="csv" type="button">Export CSV</button></div>
-    <div class="scroll"><table class="t" id="acc"></table></div>
-    <div class="prof" id="pr"></div>
-    <details style="margin-top:1rem"><summary class="lnk" style="cursor:pointer">+ Add an account</summary>
-      <div class="adda"><input type="text" id="na-n" placeholder="Company" aria-label="Company"><input type="text" id="na-i" placeholder="Industry" aria-label="Industry"><input type="text" id="na-c" placeholder="Country" aria-label="Country"><select id="na-s" aria-label="Segment"></select><input type="text" id="na-g" placeholder="Signal (optional)" aria-label="Signal"><button class="btn sm solid" id="na-b" type="button">Add</button></div>
-    </details>
+    <div style="display:flex;justify-content:flex-end;gap:.5rem"><button class="btn sm" id="csv" type="button">Export CSV</button><button class="xbtn" type="button" id="xgo">Explore</button></div>
+    <ul class="load" id="xl" hidden></ul>
+    <div id="xo" hidden style="margin-top:1rem">
+      <p class="cnt" id="xn"></p>
+      <div class="scroll"><table class="t" id="acc"></table></div>
+      <div class="prof" id="pr"></div>
+      <div class="live" style="margin-top:1rem"><div class="pbox"><h5><span id="hp-h">Hunter.io prompt</span><button class="cpy" type="button" data-cp="hp">Copy</button></h5><pre id="hp"></pre></div><div class="pbox"><h5><span id="sp-h">Signal research prompt</span><button class="cpy" type="button" data-cp="sp">Copy</button></h5><pre id="sp"></pre></div></div>
+    </div>
   </div>
   <div class="nextp"><button class="btn solid" data-go="camp" type="button">Next: campaigns →</button></div>
 </section>
@@ -269,18 +345,20 @@ table.pb td:last-child{border-right:1px solid color-mix(in srgb,var(--c) 18%,tra
 
 <section class="panel" id="p-meas">
   <div class="sech"><h2>Measure</h2><p>Every Monday: actuals against the plan, by stage. Enter the numbers to date; each line says if we're on pace.</p></div>
-  <div class="card"><h3>This quarter, to date</h3><div class="g4" id="act"></div></div>
+  <div class="card"><h3>This period, to date</h3><div class="g4" id="act"></div></div>
   <div class="card"><h3>Pacing against the plan</h3><p class="sub" id="pace-sub"></p><div class="bars" id="bars"></div></div>
   <div class="g2">
     <div class="card"><h3>Conversion, actual vs plan</h3><div class="scroll"><table class="t" id="conv"></table></div></div>
-    <div class="card"><h3>Pipeline and cost</h3><div class="kpis" id="pk" style="grid-template-columns:1fr 1fr"></div><p class="note"><b>Sourced:</b> the first touch was marketing. <b>Influenced:</b> marketing touched an open opportunity. Reported separately, never added up.</p></div>
+    <div class="card"><h3>Pipeline and cost</h3><div class="kpis" id="pk" style="grid-template-columns:1fr 1fr"></div><p class="note">No complex attribution model: every form and every new lead asks "How did you hear about us?", a simple source that survives long sales cycles.</p></div>
   </div>
   <div class="card"><h3>What we look at, and when</h3><div class="scroll"><table class="t"><thead><tr><th>Rhythm</th><th>What</th><th>With</th><th>Decision</th></tr></thead><tbody>
-    <tr><td>Weekly · Monday</td><td>MQL → SAL → SQL pace; signals worked; BDR follow-up time</td><td>BDRs, sales</td><td>Where the BDR time goes this week</td></tr>
-    <tr><td>Every 2 weeks</td><td>Campaign results: cost per SAL, reply rate, meetings</td><td>Growth marketing</td><td>Move budget to what converts</td></tr>
-    <tr><td>Monthly</td><td>Pipeline sourced and influenced, by segment and service</td><td>Sales leadership, practice leads</td><td>Which segment and service get more focus</td></tr>
-    <tr><td>Quarterly</td><td>OKRs, win rate, sales cycle, lost reasons</td><td>Leadership</td><td>Next quarter's targets and plan</td></tr>
+    <tr><td>Monday · planning</td><td>Signals and event conversations to follow up; meetings for the week</td><td>Growth marketing, Business Developers</td><td>Where the week goes</td></tr>
+    <tr><td>Wednesday and Friday · check-ins</td><td>Meetings booked, follow-ups due, proposals moving</td><td>Business Developers</td><td>What to unblock</td></tr>
+    <tr><td>Monthly · per vertical</td><td>Accounts, meetings and proposals in Telecom, Consumer Goods and Multi-Cloud</td><td>Industry leads, Business Developers</td><td>Which accounts and motions get more focus</td></tr>
+    <tr><td>Monthly · sales meeting</td><td>Pipeline, proposals, lost reasons</td><td>Sales team</td><td>What marketing changes next month</td></tr>
+    <tr><td>Quarterly</td><td>OKRs, clients won, win rate, sales cycle</td><td>Managing partners</td><td>Next quarter's targets and plan</td></tr>
   </tbody></table></div></div>
+  <div class="card"><h3>Data rules in the CRM</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>A lead or contact is created at the first contact, not after the conversation starts</li><li>Source and vertical are required fields on every new record</li><li>Event conversations logged within 24 hours: a short form, or a Slack message turned into a record with AI and checked by a person</li><li>Once a week: new records checked against meetings booked</li></ul></div>
   <div class="nextp"><button class="btn solid" data-go="loop" type="button">Next: growth loop →</button></div>
 </section>
 
@@ -288,7 +366,7 @@ table.pb td:last-child{border-right:1px solid color-mix(in srgb,var(--c) 18%,tra
   <div class="sech"><h2>Growth loop</h2><p>Every client won makes the next one easier to win: proof, references and lookalike accounts.</p></div>
   <p class="note" style="margin:-.75rem 0 1rem">Click a step to see what we do and who leads it.</p><div class="gl"><div id="glsvg"></div><div class="glp" id="glp"></div></div>
   <div class="g2" style="margin-top:1.5rem">
-    <div class="card"><h3>Retention and expansion</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>Quarterly value review with each client, led by the account owner</li><li>Cross-sell by practice: CRM clients to Data and AI, integration clients to architecture</li><li>Salesforce release notes turned into a short "what's new for you" note</li><li>Health signals in the CRM: low adoption, new stakeholders, renewal dates</li></ul></div>
+    <div class="card"><h3>Retention and expansion</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>Quarterly value review with each client, led by the client lead</li><li>Cross-sell by practice: CRM clients to Data and AI, integration clients to architecture</li><li>Salesforce release notes turned into a short "what's new for you" note</li><li>Health signals in the CRM: low adoption, new stakeholders, renewal dates</li></ul></div>
     <div class="card"><h3>Advocacy and referrals</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>A case study after each go-live, with the client's approval</li><li>Clients as speakers at roundtables and webinars</li><li>Reference calls offered to Tier 1 accounts in the same industry</li><li>Partner referrals: joint account plans with Salesforce, MuleSoft and Tableau AEs</li></ul></div>
   </div>
   <div class="nextp"><button class="btn solid" data-go="okr" type="button">Next: OKRs →</button></div>
@@ -320,7 +398,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 const uid=()=>Math.random().toString(36).slice(2,9);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
-const KEY='stx-planner-v3';
+const KEY='stx-planner-v5';
 
 /* ---------- data ---------- */
 const SEG=[
@@ -339,17 +417,19 @@ const R=(t,c,a,o,w,m)=>({id:uid(),t,c,a,o,w,m});
 const ROWS0=()=>[
  R('aw','Practice-led thought leadership','Heads of CRM, CIOs, RevOps in target industries','A monthly point of view from each practice lead · LinkedIn, newsletter','Practice leads + Growth marketing','Engagement from Tier 1 and 2 accounts'),
  R('aw','Agent-aware integration architecture','Architects and CIOs in Segments 3 and 4','Stellaxius\' existing white paper, promoted with a short summary · LinkedIn, email','Growth marketing','Downloads from ICP accounts'),
- R('acq','Signal-based 1:1 outreach','Tier 1 accounts with a fresh signal','A note on the signal plus an account brief for the BDR · LinkedIn, email, call','BDRs + Growth marketing','Meetings from signals'),
- R('acq','Segment ABM on LinkedIn','Tier 1 and 2 accounts, by segment','One message per buying situation · LinkedIn matched audiences','Growth marketing','Engaged accounts; cost per SAL'),
+ R('acq','Signal-based 1:1 outreach','Tier 1 accounts with a fresh signal','A note on the signal plus an account brief for the BDR · LinkedIn, email, call','Business Developers + Growth marketing','Meetings from signals'),
+ R('acq','Account-based motions on LinkedIn','Tier 1 and 2 accounts, by vertical','One message per vertical and buying situation · LinkedIn matched audiences','Growth marketing','Engaged accounts; cost per SAL'),
  R('acq','Webinar: getting Salesforce ready for agents','Segments 2 and 4','Live session with a practice lead and a client · webinar + LinkedIn','Growth marketing + AI practice','Attendees from ICP accounts → SALs'),
- R('par','Salesforce AE co-selling','Accounts shared with Salesforce, MuleSoft and Tableau AEs','Joint account plans and introductions · partner channel','Partnerships + Sales','Partner-sourced opportunities'),
+ R('par','Salesforce AE co-selling','Accounts shared with Salesforce, MuleSoft and Tableau AEs','Joint account plans and introductions · partner channel','Partnerships + Business Developers','Partner-sourced opportunities'),
  R('par','Salesforce community events','Salesforce users and leaders in Portugal and the UK','A talk or a side meeting at World Tour and local user groups · events','Partnerships + Growth marketing','Meetings booked at the event'),
- R('conv','Executive roundtable','15–25 decision makers from Tier 1 accounts','"CRM, AI and customer experience": a small, practical discussion · in person','Growth marketing + Sales','Meetings and SQLs within 30 days'),
- R('conv','Assessment offer','Engaged SALs in Segments 2–4','A scoped assessment, e.g. AI Readiness or Integration Architecture · sales-led','Sales + Practice leads','SAL → SQL rate'),
- R('re','Stalled and closed-lost nurture','Opportunities lost or stalled in the last 12 months','New proof by industry and a check-in at the next trigger · email','Growth marketing + Sales','Reopened opportunities'),
+ R('conv','Event follow-up engine','Every conversation at Salesforce and industry events','Follow-up within 48h by tier: Tier 1 a personal note and a meeting ask, Tier 2 a relevant case study, Tier 3 the vertical workflow · email, LinkedIn, call','Growth marketing + Business Developers','Meetings booked per event'),
+ R('conv','Proposal to decision','Open proposals, by vertical','Budget signals early in discovery, an executive sponsor, a case study and a reference call, a short value note · sales-led','Business Developers + Industry leads + Growth marketing','Proposal win rate; proposals lost for budget'),
+ R('conv','Executive roundtable','15–25 decision makers from Tier 1 accounts','"CRM, AI and customer experience": a small, practical discussion · in person','Growth marketing + Industry leads','Meetings and SQLs within 30 days'),
+ R('conv','Assessment offer','Engaged SALs in Segments 2–4','A scoped assessment, e.g. AI Readiness or Integration Architecture · sales-led','Business Developers + Industry leads','SAL → SQL rate'),
+ R('re','Stalled and closed-lost nurture','Opportunities lost or stalled in the last 12 months','New proof by industry and a check-in at the next trigger · email','Growth marketing + Industry leads','Reopened opportunities'),
  R('re','Webinar and content follow-up','Attendees and downloaders who didn\'t convert','A segment workflow with a soft CTA · email','Growth marketing','MQL → SAL rate'),
- R('ret','Client value reviews and cross-sell','Existing clients, by practice','A quarterly review and a next-step proposal · account meeting','Account owners + Practice leads','Expansion pipeline'),
- R('ret','Case studies and references','Clients after go-live','A case study, a quote, a reference call · website, sales deck','Growth marketing + Account owners','Case studies published; used in deals')];
+ R('ret','Client value reviews and cross-sell','Existing clients, by practice','A quarterly review and a next-step proposal · account meeting','Client leads + Industry leads','Expansion pipeline'),
+ R('ret','Case studies and references','Clients after go-live','A case study, a quote, a reference call · website, sales deck','Growth marketing + Client leads','Case studies published; used in deals')];
 const TESTS=[
  {k:'Outreach',n:'Signal vs static list',r:5,e:2,h:'Outreach tied to a fresh signal gets more meetings than outreach to a static list.',m:'Meetings per 100 contacts',d:'4 weeks'},
  {k:'Offer',n:'Assessment vs webinar CTA',r:4,e:2,h:'A scoped assessment converts more SALs to SQLs than a webinar invite.',m:'SAL → SQL rate',d:'6 weeks'},
@@ -385,15 +465,15 @@ const TAIL=[
  {n:'Reference call',r:4,e:1,a:['A client in the same industry, with their approval','For Tier 1 accounts late in the cycle','Thank-you and a case study ask afterwards'],m:'Win rate where a reference was used'},
  {n:'Personal video from a practice lead',r:3,e:2,a:['90 seconds on the account\'s signal and what others did','Sent by the BDR, with the account brief','Only for Tier 1'],m:'Reply rate'}];
 const LOOP=[
- {n:'Win',d:'A new client, in a segment and industry we chose',lead:'Account Executive',with:'BDRs, Growth marketing',m:'Wins by segment and service',a:['Close with a clear success plan, agreed with the client','Log segment, service, source and the reference used in the CRM','Hand over to delivery with the client\'s goals written down']},
- {n:'Deliver',d:'A project that delivers what was promised',lead:'Practice lead',with:'Delivery team, Account owner',m:'On-time go-lives; client satisfaction',a:['Measure the before and after from day one','Share early wins with the client sponsor','Spot the next need: data, AI, integration']},
+ {n:'Win',d:'A new client, in a segment and industry we chose',lead:'Business Developer',with:'BDRs, Growth marketing',m:'Wins by segment and service',a:['Close with a clear success plan, agreed with the client','Log segment, service, source and the reference used in the CRM','Hand over to delivery with the client\'s goals written down']},
+ {n:'Deliver',d:'A project that delivers what was promised',lead:'Practice lead',with:'Delivery team, Client lead',m:'On-time go-lives; client satisfaction',a:['Measure the before and after from day one','Share early wins with the client sponsor','Spot the next need: data, AI, integration']},
  {n:'Prove',d:'A case study, a quote, a reference',lead:'Growth marketing',with:'Client, Practice lead',m:'Case studies published; references available',a:['Case study within 60 days of go-live, with the client\'s approval','Numbers first: what changed, by how much','Ask the client to speak at a roundtable or webinar']},
- {n:'Reuse',d:'Proof in ads, emails, roundtables and sales decks',lead:'Growth marketing',with:'Sales, BDRs',m:'Deals where a case study or reference was used',a:['Case study in the segment workflow and LinkedIn ads','Reference calls for Tier 1 accounts in the same industry','A one-page version in every account brief']},
+ {n:'Reuse',d:'Proof in ads, emails, roundtables and sales decks',lead:'Growth marketing',with:'Business Developers, Industry leads',m:'Deals where a case study or reference was used',a:['Case study in the segment workflow and LinkedIn ads','Reference calls for Tier 1 accounts in the same industry','A one-page version in every account brief']},
  {n:'Find lookalikes',d:'More accounts like this client, scored and tiered',lead:'Growth marketing',with:'BDRs, Partnerships',m:'New Tier 1–2 accounts added',a:['Same industry, size and systems as the new client','Add them to the account list with the new reference','Ask Salesforce AEs for accounts with the same profile']}];
 
 /* ---------- state ---------- */
-const DEF=()=>({tgt:{rev:450000,deal:75000,win:25,sqlOpp:50,salSql:50,mqlSal:40,weeks:13,budget:30000},
- defs:{mql:'An ICP contact (industry, market, size, role) who took a buying action: assessment, checklist, webinar attendance, or a reply to outreach.',sal:'Sales or a BDR accepted it within 2 working days and agreed to work it.',sql:'A discovery call confirmed a problem we solve, a timeframe, and access to the decision maker.'},
+const DEF=()=>({tgt:{w_tel:3,w_cg:2,w_mc:1,rev:450000,deal:75000,win:25,sqlOpp:50,salSql:50,mqlSal:40,weeks:52,budget:60000},
+ defs:{mql:'Qualified by marketing: an ICP contact who took a buying action, such as an event conversation, an assessment request, a webinar or a reply.',sal:'Accepted by the Business Developer or Industry Lead within 2 working days.',sql:'Qualified by sales: a problem we solve, a timeframe and access to the decision maker. MQL and SQL can overlap: a lead sales finds directly is an SQL without being an MQL.'},
  ind:["Telecommunications", "Fibre broadband", "Digital infrastructure", "Transportation infrastructure", "Consumer electronics & technology", "Consumer goods & distribution", "Real estate & property", "Energy & utilities", "Logistics & mobility", "Banking, insurance & fintech", "Manufacturing", "AI & tech scale-ups"],indOn:["Telecommunications", "Fibre broadband", "Digital infrastructure", "Transportation infrastructure", "Energy & utilities", "Logistics & mobility"],
  geo:['United Kingdom','Portugal','Spain','Netherlands','Belgium','Germany','Ireland','Denmark','Sweden','Finland','Switzerland'],geoOn:['United Kingdom','Portugal','Spain','Netherlands','Ireland'],
  size:['200–1,000 employees','1,000–5,000','5,000+'],sizeOn:['1,000–5,000','5,000+'],
@@ -405,17 +485,17 @@ if(!st||!st.tgt)st=DEF();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
 /* ---------- maths ---------- */
-function plan(){const t=st.tgt;const wins=Math.ceil(t.rev/Math.max(1,t.deal));const opp=Math.ceil(wins/Math.max(.01,t.win/100));const sql=Math.ceil(opp/Math.max(.01,t.sqlOpp/100));const sal=Math.ceil(sql/Math.max(.01,t.salSql/100));const mql=Math.ceil(sal/Math.max(.01,t.mqlSal/100));return{wins,opp,sql,sal,mql,pipe:opp*t.deal,per:t.budget/Math.max(1,opp),cpm:t.budget/Math.max(1,mql)}}
+function plan(){const t=st.tgt;['w_tel','w_cg','w_mc'].forEach(k=>{if(t[k]==null)t[k]=0});const wins=Math.max(1,(+t.w_tel||0)+(+t.w_cg||0)+(+t.w_mc||0));t.rev=wins*t.deal;const opp=Math.ceil(wins/Math.max(.01,t.win/100));const sql=Math.ceil(opp/Math.max(.01,t.sqlOpp/100));const sal=Math.ceil(sql/Math.max(.01,t.salSql/100));const mql=Math.ceil(sal/Math.max(.01,t.mqlSal/100));return{wins,opp,sql,sal,mql,pipe:opp*t.deal,per:t.budget/Math.max(1,opp),cpm:t.budget/Math.max(1,mql)}}
 
 /* ---------- steps nav ---------- */
-const STEPS=[['setup','Pipeline setup'],['aud','Audience'],['camp','Campaigns'],['meas','Measure'],['loop','Growth loop'],['okr','OKRs'],['sum','Summary ↗']];
+const STEPS=[['setup','Pipeline setup'],['aud','Market intelligence'],['camp','Campaigns'],['meas','Measure'],['loop','Growth loop'],['okr','OKRs'],['sum','Summary ↗']];
 $('#steps').innerHTML=STEPS.map((s,i)=>`<button role="tab" data-p="${s[0]}" aria-selected="${i===0}" class="${s[0]==='sum'?'sum':''}">${s[0]==='sum'?'':`<em>${i+1}</em>`}${s[1]}</button>`).join('');
 function go(p){$$('#steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));render(p);window.scrollTo({top:$('.steps').offsetTop,behavior:'smooth'});try{history.replaceState(null,'','#'+p)}catch(e){}}
 $$('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 
 /* ---------- 1 setup ---------- */
-const TG=[['rev','Closed-won target (€)'],['deal','Average deal (€)'],['win','Win rate (%)'],['sqlOpp','SQL → opportunity (%)'],['salSql','SAL → SQL (%)'],['mqlSal','MQL → SAL (%)'],['weeks','Weeks in the quarter'],['budget','Campaign budget (€)']];
+const TG=[['w_tel','Clients won · Telecom'],['w_cg','Clients won · Consumer Goods'],['w_mc','Clients won · Multi-Cloud'],['deal','Average deal (€)'],['win','Win rate (%)'],['sqlOpp','SQL → opportunity (%)'],['salSql','SAL → SQL (%)'],['mqlSal','MQL → SAL (%)'],['weeks','Weeks in the period'],['budget','Campaign budget (€)']];
 $('#tg').innerHTML=TG.map(t=>`<label class="f">${t[1]}<input type="number" min="0" data-t="${t[0]}" value="${st.tgt[t[0]]}"></label>`).join('');
 $$('#tg input').forEach(i=>i.oninput=()=>{st.tgt[i.dataset.t]=Math.max(0,+i.value||0);save();rSetup()});
 $('#defs').innerHTML=[['mql','MQL · marketing qualified'],['sal','SAL · sales accepted'],['sql','SQL · sales qualified']].map(d=>`<div><b>${d[1]}</b><textarea rows="4" data-d="${d[0]}">${esc(st.defs[d[0]])}</textarea></div>`).join('');
@@ -424,47 +504,62 @@ function chips(k){const el=$(`[data-list="${k}"]`);if(!el)return;const on=st[k+'
 document.addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(c){const k=c.dataset.ck,v=c.dataset.v;const on=st[k+'On'];const i=on.indexOf(v);i>=0?on.splice(i,1):on.push(v);save();chips(k)}
  const a=e.target.closest('[data-addb]');if(a){const k=a.dataset.addb;const inp=$(`[data-add="${k}"]`);const v=inp.value.trim();if(!v)return;if(!st[k].includes(v))st[k].push(v);if(!st[k+'On'].includes(v))st[k+'On'].push(v);inp.value='';save();chips(k)}});
 function rSetup(){const p=plan(),t=st.tgt;
- $('#k').innerHTML=[[p.mql,'MQLs'],[p.sal,'SALs'],[p.sql,'SQLs'],[p.opp,'Opportunities',1],[p.wins,'Wins']].map(k=>`<div class="kpi${k[2]?' hl':''}"><b>${k[0]}</b><span>${k[1]} needed</span></div>`).join('');
- $('#calc').innerHTML=`${eur(t.rev)} ÷ ${eur(t.deal)} = <b>${p.wins} wins</b> → at ${t.win}% win rate, <b>${p.opp} opportunities</b> (${eur(p.pipe)} pipeline) → ${p.sql} SQLs → ${p.sal} SALs → <b>${p.mql} MQLs</b>, about ${Math.ceil(p.mql/Math.max(1,t.weeks))} a week. Budget: ${eur(p.cpm)} per MQL, ${eur(p.per)} per opportunity.`;
+ $('#k').innerHTML=[[p.mql,'MQLs'],[p.sal,'SALs'],[p.sql,'SQLs'],[p.opp,'Opportunities',1],[p.wins,'Clients won']].map((k,i)=>`<div class="kpi${i===4?' hl':''}"><b>${k[0]}</b><span>${k[1]}${i===4?' · target':' needed'}</span></div>`).join('');
+ $('#calc').innerHTML=`<b>${p.wins} clients won</b> (${t.w_tel} Telecom, ${t.w_cg} Consumer Goods, ${t.w_mc} Multi-Cloud) × ${eur(t.deal)} = ${eur(t.rev)}. Optional funnel → at ${t.win}% win rate, <b>${p.opp} opportunities</b> (${eur(p.pipe)} pipeline) → ${p.sql} SQLs → ${p.sal} SALs → <b>${p.mql} MQLs</b>, about ${Math.ceil(p.mql/Math.max(1,t.weeks))} a week. Budget: ${eur(p.cpm)} per MQL, ${eur(p.per)} per opportunity.`;
  ['ind','geo','size','biz','svc','pers'].forEach(chips)}
 
 /* ---------- 2 audience ---------- */
 const FXS=['New CRM, new CRO or CIO, expansion','Salesforce hiring, low adoption','M&A, ERP change, integration roles','AI and Agentforce moves'];
-function fx(){if(!st.fx)st.fx={ty:[],c:[],sg:[]};return st.fx}
-function rFx(){const F=fx();const pool=ACC().filter(a=>!F.ty.length||F.ty.includes(a.g));const cs=[...new Set(pool.map(a=>a.c))];F.c=F.c.filter(c=>cs.includes(c));
- const ch=(k,v,n)=>`<button type="button" data-fk="${k}" data-fv="${esc(v)}" aria-pressed="${F[k].includes(v)}">${esc(n)}</button>`;
- $('#fx').innerHTML=`<div><div class="lb">Business type <span>· all if none</span></div><div class="ck"><i>Core</i>${CORE.map(g=>ch('ty',g,TYL[g])).join('')}<i>Adjacent</i>${ADJ.map(g=>ch('ty',g,TYL[g])).join('')}</div></div><div><div class="lb">Countries <span>· any if none</span></div><div class="ck">${cs.map(c=>ch('c',c,c)).join('')}</div></div><div><div class="lb">Buying signals <span>· any if none</span></div><div class="ck">${FXS.map((n,i)=>ch('sg',String(i),n)).join('')}</div></div>`;
- $$('#fx [data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv;const L=F[k];const i=L.indexOf(v);i>=0?L.splice(i,1):L.push(v);save();rAud()})}
-function rSegs(){const F=fx();const cur=F.sg.length===1?F.sg[0]:'';$('#segs').innerHTML=SEG.map((s,i)=>`<button type="button" class="seg" data-sg="${i}" aria-pressed="${cur===String(i)}"><span class="lbl h">Segment ${i+1}</span><b>${esc(s.n)}</b><p><strong>Trigger:</strong> ${esc(s.tr)}</p><p><strong>Message:</strong> ${esc(s.msg)}</p><p><strong>Service:</strong> ${esc(s.svc)}</p><p><strong>Personas:</strong> ${esc(s.p)}</p></button>`).join('');
- $$('#segs .seg').forEach(b=>b.onclick=()=>{const F=fx();F.sg=(F.sg.length===1&&F.sg[0]===b.dataset.sg)?[]:[b.dataset.sg];save();rAud()});
- const box=$('#segacc');if(cur===''){box.innerHTML='<h3>Accounts by buying situation</h3><p class="sub" style="margin:0">Pick a segment above: the accounts to go after appear here, best fit first, with the trigger to watch for each one.</p>';return}
- const i=+cur,S=SEG[i];const L=ACC().map((a,k)=>({...a,k,sc:score(a)})).filter(a=>a.seg===i&&(!F.ty.length||F.ty.includes(a.g))&&(!F.c.length||F.c.includes(a.c))).sort((x,y)=>y.sc-x.sc);
- box.innerHTML=`<h3>Segment ${i+1} · ${esc(S.n)} <span class="lbl">${L.length} accounts</span></h3><p class="sub" style="margin:0">Triggers to watch, then the accounts to go after. Click one to open its profile and draft the outreach.</p><div class="trg">${WATCH[i].split('; ').map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="sacc">${L.map(a=>`<button type="button" class="sa" data-k="${a.k}"><b>${esc(a.n)}</b><span>${esc(a.ind)} · ${esc(a.c)}</span><span>Reference: ${esc(a.like)}</span><span class="tg"><span class="sb ${tier(a.sc)==='Tier 1'?'t1':tier(a.sc)==='Tier 2'?'t2':'t3'}">${a.sc}</span>${a.sig.length?'<span class="lbl v">Signal found</span>':'<span class="lbl">Watch the triggers</span>'}</span></button>`).join('')}</div>`;
- $$('#segacc .sa').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.k;save();rAud();$('#pr').scrollIntoView({behavior:'smooth',block:'nearest'})})}
-$('#wts').innerHTML=W.map(w=>`<label>${w[1]} <b id="wv-${w[0]}">${st.w[w[0]]}%</b><input type="range" min="0" max="60" step="5" value="${st.w[w[0]]}" data-w="${w[0]}"></label>`).join('');
-SEG.forEach((s,i)=>{$('#na-s').insertAdjacentHTML('beforeend',`<option value="${i}">Segment ${i+1}</option>`)});
-const ACC=()=>ACC0.concat(st.accX);
+const VERT={tel:['Telecom',['tc','fb','di']],cgd:['Consumer Goods',['cg','ce']],mc:['Multi-Cloud',['tr','re']]};
+const CUST=[["Vodafone", "Telecommunications", "2,000 users · 1,500 fewer development days a year", "https://stellaxius.com/success-stories/vodafone-configure-price-quote-program-cpq/", 0], ["MEO", "Telecommunications", "Design Authority partner · 100% of technical reviews supported in 2025", "https://stellaxius.com/success-stories/digital-transformation-governance/", 0], ["Eutelsat OneWeb", "Satellite communications", "Commercial launch in 9 months · 10+ integrations", "https://stellaxius.com/success-stories/eutelsat-oneweb-account-hub-for-customer-management/", 0], ["Gigaclear", "Fibre broadband", "Data strategy · 12 systems' data models documented", "https://stellaxius.com/success-stories/building-data-driven-future/", 0], ["euNetworks", "Digital infrastructure", "Carbon reporting fully automated in Salesforce", "https://stellaxius.com/success-stories/data-driven-carbon-management/", 0], ["Brisa", "Transportation & infrastructure", "80% less time on non-conformities · 75% less on reports", "https://stellaxius.com/success-stories/connected-field-operations/", 1], ["Sony", "Technology", "Health check · 100+ prioritised recommendations", "https://stellaxius.com/success-stories/sonys-stellaxius-salesforce-assessment/", 2], ["Falua", "Consumer goods", "Field sales on Consumer Goods Cloud", "https://stellaxius.com/success-stories/falua-consumer-goods-cloud/", 3], ["Quintela + Penalva | Knight Frank", "Real estate", "Property publishing and lead generation automated", "https://stellaxius.com/success-stories/salesforce-implementation-for-real-estate-quintela-penalva/", 4]];
+const ACC=()=>ACC0.concat(st.accX||[]);
+function fx(){if(!st.fx||!st.fx.mode&&st.fx.mode!==0)st.fx={mode:0,ty:['tel','cgd','mc'],c:[],sg:[],done:false};return st.fx}
+function expTy(){const F=fx();return F.ty.flatMap(k=>VERT[k]?VERT[k][1]:[k])}
 const score=a=>{const t=W.reduce((s,w)=>s+st.w[w[0]],0)||1;return Math.round(W.reduce((s,w)=>s+a[w[0]]*st.w[w[0]],0)/t)};
 const tier=s=>s>=70?'Tier 1':s>=55?'Tier 2':'Tier 3';
-const act=t=>t==='Tier 1'?'1:1 · BDR outreach this week, with an account brief':t==='Tier 2'?'1:few · segment campaign and roundtable invite':'1:many · segment workflow and retargeting';
-function rows(){const F=fx(),ft=$('#f-tier').value,q=$('#f-q').value.toLowerCase();return ACC().map((a,i)=>({...a,i,sc:score(a)})).map(a=>({...a,tr:tier(a.sc)})).filter(a=>(!F.ty.length||F.ty.includes(a.g))&&(!F.c.length||F.c.includes(a.c))&&(!F.sg.length||F.sg.includes(String(a.seg)))&&(ft===''||a.tr===ft)&&(!q||(a.n+a.ind+a.c).toLowerCase().includes(q))).sort((x,y)=>y.sc-x.sc)}
-function rAud(){rFx();rSegs();const L=rows();
- $('#acc').innerHTML='<thead><tr><th>Account</th><th>Industry</th><th>Country</th><th>Reference</th><th>Segment</th><th>Signal</th><th>Score</th><th>Tier</th></tr></thead><tbody>'+L.map(a=>`<tr data-i="${a.i}" tabindex="0" class="${a.i===st.sel?'on':''}"><td><b>${esc(a.n)}</b></td><td>${esc(a.ind)}</td><td>${esc(a.c)}</td><td>${esc(a.like||'—')}</td><td>${a.seg+1}</td><td>${a.sig.length?'<span class="lbl v">Found</span>':'<span class="lbl">To research</span>'}</td><td><span class="sb ${a.tr==='Tier 1'?'t1':a.tr==='Tier 2'?'t2':'t3'}">${a.sc}</span></td><td>${a.tr}</td></tr>`).join('')+'</tbody>';
- $$('#acc tbody tr').forEach(r=>{const f=()=>{st.sel=+r.dataset.i;save();rAud()};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter')f()}});rProf()}
+const act=t=>t==='Tier 1'?'1:1 · Business Developer outreach this week, with an account brief':t==='Tier 2'?'1:few · vertical campaign and roundtable invite':'1:many · vertical workflow and retargeting';
+function rows(){const F=fx(),T=expTy();return ACC().map((a,i)=>({...a,i,sc:a.fit})).map(a=>({...a,tr:tier(a.sc)})).filter(a=>(!T.length||T.includes(a.g))&&(!F.c.length||F.c.includes(a.c))&&(!F.sg.length||F.sg.includes(String(a.seg)))).sort((x,y)=>y.sc-x.sc)}
+function rFx(){const F=fx();const keys=F.mode===0?Object.keys(VERT):ADJ;const T=expTy();const pool=ACC().filter(a=>T.includes(a.g));const cs=[...new Set(pool.map(a=>a.c))];F.c=F.c.filter(c=>cs.includes(c));
+ const ch=(k,v,n)=>`<button type="button" data-fk="${k}" data-fv="${esc(v)}" aria-pressed="${F[k].includes(v)}">${esc(n)}</button>`;
+ $('#fx').innerHTML=`<div><div class="lb">Business type</div><div class="ck">${keys.map(k=>ch('ty',k,VERT[k]?VERT[k][0]:TYL[k])).join('')}</div></div><div><div class="lb">Countries <span>· any if none</span></div><div class="ck">${cs.map(c=>ch('c',c,c)).join('')}</div></div><div><div class="lb">Buying signals <span>· any if none</span></div><div class="ck">${FXS.map((n,i)=>ch('sg',String(i),n)).join('')}</div></div>`;
+ $$('#fx [data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv;const L=F[k];const i=L.indexOf(v);i>=0?L.splice(i,1):L.push(v);F.done=false;$('#xo').hidden=true;save();rFx()})}
+function rCore(){$('#mk-core').hidden=fx().mode!==0;$$('#pils button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pl===fx().mode))}
+$('#mi-cust').innerHTML=CUST.map(c=>`<a href="${c[3]}" target="_blank" rel="noopener"><b>${esc(c[0])}</b><small>${esc(c[1])}</small><span>${esc(c[2])}</span></a>`).join('');
+(()=>{const cnt={};CUST.forEach(c=>cnt[c[1]]=(cnt[c[1]]||0)+1);const core=new Set(CUST.filter(c=>c[4]===0).map(c=>c[1]));$('#mi-dist').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(k)}</span><i class="${core.has(k)?'core':''}" style="width:${v/2*100}%"></i><b>${v}</b></div>`).join('')})();
+$$('#pils button').forEach(b=>b.onclick=()=>{const F=fx();F.mode=+b.dataset.pl;F.ty=F.mode===0?['tel','cgd','mc']:['ene'];F.c=[];F.sg=[];F.done=false;$('#xo').hidden=true;save();rAud()});
+const enc=encodeURIComponent;
+const links=a=>`<div class="rl"><a href="https://www.google.com/search?q=${enc('"'+a.n+'" Salesforce OR CRM OR Agentforce OR "Head of CRM"')}" target="_blank" rel="noopener">Search ↗</a><a href="https://news.google.com/search?q=${enc('"'+a.n+'" (Salesforce OR CRM OR Agentforce OR MuleSoft)')}" target="_blank" rel="noopener">News ↗</a><a href="https://www.linkedin.com/jobs/search/?keywords=${enc('Salesforce '+a.n)}" target="_blank" rel="noopener">Jobs ↗</a>${a.d?`<a href="https://hunter.io/search/${a.d}" target="_blank" rel="noopener">Hunter${a.chk?' *':''} ↗</a>`:''}</div>`;
+let busy=false;
+$('#xgo').onclick=()=>{if(busy)return;if(!fx().ty.length){toast('Pick at least one business type');return}busy=true;$('#xo').hidden=true;const L=$('#xl');L.hidden=false;const S=['Exploring companies','Matching ICPs','Finding personas','Checking buying signals','Scoring fit'];L.innerHTML=S.map(x=>`<li><i></i>${x}…</li>`).join('');const it=$$('#xl li');let i=0;
+ const step=()=>{if(i>0)it[i-1].className='ok';if(i<it.length){it[i].className='run';i++;setTimeout(step,420+Math.random()*260)}else setTimeout(()=>{L.hidden=true;busy=false;fx().done=true;save();rAud()},250)};step()};
+function rAud(){rCore();rFx();if(!fx().done){$('#xo').hidden=true;return}$('#xo').hidden=false;const L=rows();
+ $('#xn').textContent=L.length?`${L.length} ${L.length===1?'company':'companies'} found`:'No accounts match. Widen the countries or the signals.';
+ if(L.length&&!L.some(a=>a.i===st.sel))st.sel=L[0].i;
+ $('#acc').innerHTML=L.length?'<thead><tr><th>Company</th><th>Country</th><th>Fit</th><th>Buying situation</th><th>Trigger to watch</th><th>Signal</th><th>Research</th></tr></thead><tbody>'+L.map(a=>`<tr data-i="${a.i}" tabindex="0" class="${a.i===st.sel?'on':''}"><td><b>${esc(a.n)}</b><br><span style="font-size:.78rem;color:var(--mute)">Reference: ${esc(a.like)}</span></td><td>${esc(a.c)}</td><td><span class="fitb">${a.sc}<i><u style="width:${a.sc}%"></u></i></span></td><td>${esc(SEG[a.seg].n)}</td><td style="color:var(--mute)">${esc(WATCH[a.seg].replace(/; /g,', '))}</td><td>${a.sig.length?`${esc(a.sig[0][0])} ${a.sig[0][1]?`<a class="src" href="${esc(a.sig[0][1])}" target="_blank" rel="noopener">source ↗</a>`:''}`:'<span class="lbl">To research</span>'}</td><td>${links(a)}</td></tr>`).join('')+'</tbody>':'';
+ $$('#acc tbody tr').forEach(r=>{const f=e=>{if(e&&e.target.closest('a'))return;st.sel=+r.dataset.i;save();rAud()};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter')f()}});
+ rProf();mkPrompts()}
+function mkPrompts(){const F=fx(),A=ACC(),a=A[st.sel];const T=expTy();const core=T.filter(x=>CORE.includes(x)),adj=T.filter(x=>ADJ.includes(x));
+ const single=a?{n:a.n,d:a.d||a.n,s:a.seg}:null;
+ $('#hp-h').textContent=`Hunter.io prompt · ${F.mode===0?'lookalikes of clients':'new markets'}`;
+ $('#hp').textContent=F.mode===0?corePrompt(null,core):adjPrompt(null,adj);
+ $('#sp-h').textContent=a?`Signal research prompt · ${a.n}`:'Signal research prompt';
+ $('#sp').textContent=a?`Research ${a.n}${a.d?` (${a.d})`:''}, ${a.c}.
+In the last 6 months, find public signals that it may need help with Salesforce, CRM, data, integration or AI: Salesforce/CRM/MuleSoft/Agentforce job posts, a new CIO/CRO/CDO/Head of CRM, M&A, an ERP change, AI announcements.
+For each signal: date, one line, source link. Only signals with a source.
+Then say which situation fits best and why. Current hypothesis: ${SEG[a.seg].n}.`:''}
+document.addEventListener('click',e=>{const b=e.target.closest('#p-aud .cpy');if(b){try{navigator.clipboard.writeText($('#'+b.dataset.cp).textContent).then(()=>toast('Prompt copied'),()=>{})}catch(_){}}});
 const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 function msg(a,p,ch){const S=SEG[a.seg],sig=a.sig.length?a.sig[0][0]:'[the signal you found]';
  if(ch==='li')return `Hi [Name], I saw that ${a.n} ${lc(sig)}. Teams at that point often ask how to ${a.seg===3?'get agents working on clean data and real processes':a.seg===2?'connect their systems without another big project':a.seg===1?'get more out of Salesforce without slowing the business down':'plan a CRM programme that pays back'}. We help companies in ${lc(a.ind.split(' · ')[0])} with exactly that. Happy to connect.`;
  if(ch==='mail')return `Subject: ${a.n} · ${lc(S.n)}\n\nHi [Name],\n\n${sig}. That usually means ${a.seg===3?'AI is about to depend on the CRM and the data behind it':'the CRM is about to matter more'}.\n\nAs ${p}, you're probably weighing [their likely priority]. Stellaxius works with companies like ${a.like||'yours'} on ${S.svc}.\n\nWould 20 minutes next week be useful? I can share what others in ${lc(a.ind.split(' · ')[0])} did first.\n\n[Signature]`;
- if(ch==='brief')return `Account brief · ${a.n}\nSegment ${a.seg+1}: ${S.n} · ${tier(score(a))}\nLooks like: ${a.like||'—'}\nSignal: ${a.sig.length?a.sig.map(s=>s[0]).join('; '):'to research (hiring, leadership, funding, Salesforce news)'}\nPersonas: ${S.p}\nService: ${S.svc}\nOpening angle: ${S.msg}\nLikely objection: "We already have a partner / an internal team" → a second opinion on one specific problem\nNext step: ${act(tier(score(a)))}`;
+ if(ch==='brief')return `Account brief · ${a.n}\nSegment ${a.seg+1}: ${S.n} · ${tier((a.fit))}\nLooks like: ${a.like||'—'}\nSignal: ${a.sig.length?a.sig.map(s=>s[0]).join('; '):'to research (hiring, leadership, funding, Salesforce news)'}\nPersonas: ${S.p}\nService: ${S.svc}\nOpening angle: ${S.msg}\nLikely objection: "We already have a partner / an internal team" → a second opinion on one specific problem\nNext step: ${act(tier((a.fit)))}`;
  return `Invitation · A roundtable for ${p}s in ${lc(a.ind.split(' · ')[0])}: "CRM, AI and customer experience". 15–25 people, practical, no pitches. Would you like a seat?`}
-function rProf(){const A=ACC();const a=A[st.sel]||A[0];if(!a){$('#pr').innerHTML='';return}const sc=score(a),t=tier(sc),S=SEG[a.seg];
+function rProf(){const A=ACC();const a=A[st.sel]||A[0];if(!a){$('#pr').innerHTML='';return}const sc=(a.fit),t=tier(sc),S=SEG[a.seg];
  $('#pr').innerHTML=`<div class="box"><h4>Account profile</h4><p style="margin:0 0 .5rem"><b>${esc(a.n)}</b> · ${esc(a.ind)} · ${esc(a.c)}</p><ul><li><b>Score:</b> ${sc} · ${t}</li><li><b>Reference to use:</b> ${esc(a.like||'—')}</li><li><b>Trigger to watch:</b> ${esc(WATCH[a.seg])}</li><li><b>Segment:</b> ${a.seg+1} · ${esc(S.n)}</li><li><b>Signals:</b> ${a.sig.length?a.sig.map(s=>`${esc(s[0])} ${s[1]?`<a class="src" href="${esc(s[1])}" target="_blank" rel="noopener">source ↗</a>`:''}`).join('; '):'None found yet · watch the triggers below'}</li><li><b>Personas:</b> ${esc(S.p)}</li><li><b>Next action:</b> ${act(t)}</li></ul>${a.x?`<button class="lnk" data-rma="${a.i!=null?a.i:st.sel}" type="button" style="margin-top:.5rem">Remove account</button>`:''}</div>
  <div class="box"><h4>Outreach draft · from templates, reviewed before sending</h4><div class="og"><select id="o-p" aria-label="Persona">${S.p.split(', ').map(x=>`<option>${esc(x)}</option>`).join('')}</select><select id="o-c" aria-label="Type"><option value="li">LinkedIn note</option><option value="mail">Email</option><option value="brief">Sales brief</option><option value="inv">Roundtable invite</option></select></div><div class="msg" id="o-m"></div></div>`;
  const up=()=>$('#o-m').textContent=msg(a,$('#o-p').value,$('#o-c').value);$('#o-p').onchange=up;$('#o-c').onchange=up;up();
  const rm=$('[data-rma]');if(rm)rm.onclick=()=>{const k=st.sel-ACC0.length;if(k>=0){st.accX.splice(k,1);st.sel=0;save();rAud()}}}
-$$('#wts input').forEach(r=>r.oninput=()=>{st.w[r.dataset.w]=+r.value;$('#wv-'+r.dataset.w).textContent=r.value+'%';save();rAud()});
-['#f-tier','#f-q'].forEach(s=>$(s).oninput=rAud);
-$('#na-b').onclick=()=>{const n=$('#na-n').value.trim();if(!n){$('#na-n').focus();return}const g=$('#na-g').value.trim();st.accX.push({n,g:'',d:'',ind:$('#na-i').value.trim()||'—',c:$('#na-c').value.trim()||'—',like:'',seg:+$('#na-s').value,fit:60,int:g?70:40,svc:60,tim:g?60:40,eng:0,sig:g?[[g,'']]:[],x:1});['#na-n','#na-i','#na-c','#na-g'].forEach(s=>$(s).value='');st.sel=ACC().length-1;save();rAud();toast('Account added')};
+
 const dl=(name,txt,type)=>{const u=URL.createObjectURL(new Blob([txt],{type}));const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),500)};
 const csvOf=L=>L.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
 $('#csv').onclick=()=>dl('target-accounts.csv',csvOf([['account','industry','country','looks_like','segment','score','tier','signal','source','next_action']].concat(rows().map(a=>[a.n,a.ind,a.c,a.like||'',SEG[a.seg].n,a.sc,a.tr,a.sig.length?a.sig[0][0]:'to research',a.sig.length?a.sig[0][1]:'',act(a.tr)]))),'text/csv');
@@ -575,7 +670,7 @@ Match companies to potential Stellaxius service opportunities:
 
 ${bl(SVC_ALL)}`}
 
-function rHunter(){const el=$('#hpw');if(!el)return;const F=fx();const ty=F.ty.length?F.ty:[...CORE,...ADJ];const c=ty.filter(g=>CORE.includes(g)),a=ty.filter(g=>ADJ.includes(g));
+function rHunter(){const el=$('#hpw');if(!el)return;const F=fx();const ty=expTy().length?expTy():[...CORE,...ADJ];const c=ty.filter(g=>CORE.includes(g)),a=ty.filter(g=>ADJ.includes(g));
  const box=(h,txt,id)=>`<div class="card" style="margin:0"><h3>${h}<button class="btn sm" type="button" data-hc="${id}">Copy</button></h3><div class="prompt" id="${id}">${esc(txt)}</div></div>`;
  el.innerHTML=(c.length?box('Lookalikes of Stellaxius clients',corePrompt(null,c),'hc1'):'')+(a.length?box('New markets',adjPrompt(null,a),'hc2'):'');
  $$('#hpw [data-hc]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText($('#'+b.dataset.hc).textContent).then(()=>toast('Prompt copied'),()=>{})}catch(e){}})}
@@ -585,13 +680,13 @@ function rCT(){const p=plan();const B=st.tgt.budget;const TESTS_=byRE(TESTS,x=>x
  `<div class="cpan on" id="c-tests"><div class="cards">${TESTS_.map(t=>`<div class="ic"><div class="rehd"><span class="k">${esc(t.k)} test</span>${REv(t.r,t.e)}</div><h4>${esc(t.n)}</h4><p><b>Hypothesis:</b> ${esc(t.h)}</p><p><b>Metric:</b> ${esc(t.m)} · <b>Run for:</b> ${esc(t.d)}</p><div class="row"><span></span>${ADD('acq','Test: '+t.n,'A split of the same audience',t.h,'Growth marketing',t.m)}</div></div>`).join('')}</div><p class="note">One test at a time per audience; a result only counts with enough volume. Winners go into the workflows and the playbook.</p></div>`+
  `<div class="cpan" id="c-lg"><div class="cards">${LG_.map(l=>`<div class="ic"><div class="rehd"><span class="k">Segment ${l.seg+1}</span>${REv(l.r,l.e)}</div><h4>${esc(l.n)}</h4><p>${esc(l.f)}</p><p><b>Gate:</b> ${esc(l.gate)}</p><p><b>Then:</b> ${esc(l.next)}</p><div class="row"><span class="lbl h">Concept</span>${ADD('acq',l.n,SEG[l.seg].p,l.f+' · landing page + LinkedIn','Growth marketing','MQLs from ICP accounts')}</div></div>`).join('')}</div><p class="note">Lead magnets are concepts for the interview, not existing Stellaxius assets. The white paper on agent-aware integration architecture does exist on stellaxius.com.</p></div>`+
  `<div class="cpan" id="c-wf"><div class="cards">${WF_.map(w=>`<div class="ic"><div class="rehd"><span class="k">Segment ${w.seg+1} · ${esc(SEG[w.seg].n)}</span>${REv(w.r,w.e)}</div><h4>${esc(w.n)}</h4><p><b>Enrolment:</b> ${esc(w.tr)}</p><p><b>Goal (exit):</b> ${esc(w.goal)} · leaves the flow on reply or meeting</p><ol class="seq">${w.steps.map(s=>`<li><span>${esc(s[0])}</span>${esc(s[1])}</li>`).join('')}</ol><div class="row"><span class="note" style="margin:0">Suppressed: clients, open opportunities, competitors</span>${ADD('re','Workflow: '+w.n,'Segment '+(w.seg+1)+' · '+SEG[w.seg].n,w.tr+' → 5 steps, BDR task on day 10–12 · email','Growth marketing + BDRs',w.goal)}</div></div>`).join('')}</div></div>`+
- `<div class="cpan" id="c-paid"><div class="card" style="margin:0"><div class="scroll"><table class="t"><thead><tr><th>Campaign</th><th>Audience</th><th>Message &amp; offer</th><th>Budget</th><th>Reward / effort</th><th></th></tr></thead><tbody>${PAID_.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]}<br><span class="note" style="margin:0">${eur(B*parseFloat(r[3])/100)}</span></td><td>${REv(r[4],r[5])}</td><td>${ADD('acq','LinkedIn '+r[0],r[1],r[2]+' · LinkedIn','Growth marketing','Cost per SAL')}</td></tr>`).join('')}</tbody></table></div><p class="note">LinkedIn, all excluding clients and open opportunities. Budget from step 1: ${eur(B)} this quarter. At the monthly review, budget moves to the campaign with the lowest cost per SAL.</p></div></div>`+
+ `<div class="cpan" id="c-paid"><div class="card" style="margin:0"><div class="scroll"><table class="t"><thead><tr><th>Campaign</th><th>Audience</th><th>Message &amp; offer</th><th>Budget</th><th>Reward / effort</th><th></th></tr></thead><tbody>${PAID_.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]}<br><span class="note" style="margin:0">${eur(B*parseFloat(r[3])/100)}</span></td><td>${REv(r[4],r[5])}</td><td>${ADD('acq','LinkedIn '+r[0],r[1],r[2]+' · LinkedIn','Growth marketing','Cost per SAL')}</td></tr>`).join('')}</tbody></table></div><p class="note">LinkedIn, all excluding clients and open opportunities. Budget from step 1: ${eur(B)} this quarter. At the monthly review, budget moves to the campaign with the lowest cost per meeting.</p></div><div class="card" style="margin-top:1rem"><h3>If LinkedIn runs through an agency</h3><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>I own the brief: audiences by vertical, message, offer and the accounts to exclude</li><li>KPIs the agency is judged on: cost per meeting and engaged Tier 1–2 accounts, not CTR</li><li>A review every 2 weeks, with budget moved to what converts</li><li>Every lead from ads goes into the CRM with source and vertical</li></ul></div></div>`+
  `<div class="cpan" id="c-tl"><div class="card" style="margin:0"><p class="sub">Each practice lead owns one point of view a month. Growth marketing turns it into posts, an email and an ad.</p><div class="scroll"><table class="t"><thead><tr><th>Practice</th><th>Topic</th><th>Format</th><th>Reward / effort</th><th></th></tr></thead><tbody>${TL_.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${REv(r[3],r[4])}</td><td>${ADD('aw','Thought leadership: '+r[1],'Leaders in ICP accounts',r[2],r[0]+' lead + Growth marketing','Engagement from Tier 1–2 accounts')}</td></tr>`).join('')}</tbody></table></div><p class="note">Practice names follow the four service areas on stellaxius.com; topics are proposals.</p></div></div>`+
- `<div class="cpan" id="c-hunter"><p class="note" style="margin:0 0 .8rem">Built from the filters in step 2 (business type, countries, buying signals). Paste it into Hunter.io Discover to find these companies and their lookalikes.</p><div class="hpw" id="hpw"></div></div>`+
- `<div class="cpan" id="c-tail"><div class="cards">${TAIL_.map(t=>`<div class="ic"><div class="rehd"><span class="k">Tailored initiative</span>${REv(t.r,t.e)}</div><h4>${esc(t.n)}</h4><ul>${t.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Metric:</b> ${esc(t.m)}</p><div class="row"><span></span>${ADD('conv',t.n,'Tier 1 accounts',t.a.join('; '),'Growth marketing + Sales',t.m)}</div></div>`).join('')}</div></div>`}
+ `<div class="cpan" id="c-hunter"><p class="note" style="margin:0 0 .8rem">Built from the filters in step 2, Market intelligence (business type, countries, buying signals). Paste it into Hunter.io Discover to find these companies and their lookalikes.</p><div class="hpw" id="hpw"></div></div>`+
+ `<div class="cpan" id="c-tail"><div class="cards">${TAIL_.map(t=>`<div class="ic"><div class="rehd"><span class="k">Tailored initiative</span>${REv(t.r,t.e)}</div><h4>${esc(t.n)}</h4><ul>${t.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Metric:</b> ${esc(t.m)}</p><div class="row"><span></span>${ADD('conv',t.n,'Tier 1 accounts',t.a.join('; '),'Growth marketing + Industry leads',t.m)}</div></div>`).join('')}</div></div>`}
 
 /* ---------- 4 measure ---------- */
-const AC=[['week','Week of the quarter'],['mql','MQLs'],['sal','SALs'],['sql','SQLs'],['opp','Opportunities'],['won','Wins'],['sourced','Pipeline sourced (€)'],['influenced','Pipeline influenced (€)'],['spend','Spend to date (€)']];
+const AC=[['week','Week of the quarter'],['mql','MQLs'],['sal','SALs'],['sql','SQLs'],['opp','Opportunities'],['won','Wins'],['sourced','Pipeline from marketing (€)'],['spend','Spend to date (€)']];
 $('#act').innerHTML=AC.map(a=>`<label class="f">${a[1]}<input type="number" min="0" data-a="${a[0]}" value="${st.act[a[0]]}"></label>`).join('');
 $$('#act input').forEach(i=>i.oninput=()=>{st.act[i.dataset.a]=Math.max(0,+i.value||0);save();rMeas()});
 function rMeas(){const p=plan(),a=st.act,t=st.tgt;const wk=Math.min(a.week,t.weeks),f=t.weeks?wk/t.weeks:0;
@@ -601,7 +696,7 @@ function rMeas(){const p=plan(),a=st.act,t=st.tgt;const wk=Math.min(a.week,t.wee
  const r=(x,y)=>y?Math.round(x/y*100)+'%':'–';
  $('#conv').innerHTML='<thead><tr><th>Step</th><th>Plan</th><th>Actual</th></tr></thead><tbody>'+[['MQL → SAL',t.mqlSal+'%',r(a.sal,a.mql)],['SAL → SQL',t.salSql+'%',r(a.sql,a.sal)],['SQL → opportunity',t.sqlOpp+'%',r(a.opp,a.sql)],['Win rate',t.win+'%',r(a.won,a.opp)]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join('')+'</tbody>';
  const d=(x,y)=>y?eur(x/y):'–';
- $('#pk').innerHTML=[[eur(a.sourced),'pipeline sourced'],[eur(a.influenced),'pipeline influenced'],[d(a.spend,a.sal),'cost per SAL'],[d(a.spend,a.opp),'cost per opportunity'],[a.spend?(a.sourced/a.spend).toFixed(1)+'x':'–','sourced pipeline / spend'],[eur(p.pipe),'pipeline target']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}
+ $('#pk').innerHTML=[[eur(a.sourced),'pipeline from marketing'],[d(a.spend,a.sal),'cost per SAL'],[d(a.spend,a.opp),'cost per opportunity'],[a.spend?(a.sourced/a.spend).toFixed(1)+'x':'–','sourced pipeline / spend'],[eur(p.pipe),'pipeline target']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}
 
 /* ---------- 5 loop ---------- */
 (function(){const cx=180,cy=180,Rr=125,N=LOOP.length;let g=`<svg viewBox="0 0 360 360" role="group" aria-label="Growth loop"><circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>`;
@@ -612,10 +707,10 @@ function rMeas(){const p=plan(),a=st.act,t=st.tgt;const wk=Math.min(a.week,t.wee
 
 /* ---------- 6 okrs ---------- */
 function okrDef(){const p=plan(),t=st.tgt;return[
- {o:'Build a pipeline sales can rely on',kr:[[`${eur(p.pipe)} in pipeline from ICP accounts`,'pipe'],[`${p.opp} opportunities created`,'opp'],[`${p.sql} SQLs from target segments`,'sql']]},
- {o:'Make marketing and sales one motion',kr:[['MQL, SAL and SQL definitions signed off in week 2','manual'],[`${t.mqlSal}% of MQLs accepted by sales`,'mqlsal'],['Every Tier 1 signal worked by a BDR within 48 hours','manual']]},
- {o:'Prove which segment and service to scale',kr:[['A pilot campaign live in each of the 4 segments','manual'],['3 growth tests completed, with a decision each','manual'],['2 new client case studies published','manual']]}]}
-function krPct(k){const p=plan(),a=st.act,t=st.tgt;if(k[1]==='pipe')return p.pipe?a.sourced/p.pipe:0;if(k[1]==='opp')return p.opp?a.opp/p.opp:0;if(k[1]==='sql')return p.sql?a.sql/p.sql:0;if(k[1]==='mqlsal')return a.mql&&t.mqlSal?(a.sal/a.mql)/(t.mqlSal/100):0;return(k[2]||0)/100}
+ {o:'Win new clients in the three verticals',kr:[[`${p.wins} clients won: ${t.w_tel} Telecom, ${t.w_cg} Consumer Goods, ${t.w_mc} Multi-Cloud`,'won'],[`${p.opp} opportunities created`,'opp'],[`${eur(p.pipe)} in pipeline from ICP accounts`,'pipe']]},
+ {o:'Make marketing and sales one motion',kr:[['MQL, SAL and SQL definitions signed off in week 2','manual'],[`${t.mqlSal}% of MQLs accepted by sales`,'mqlsal'],['Every event conversation followed up within 48 hours','manual']]},
+ {o:'Find what works in acquisition',kr:[['An account-based motion live in each vertical','manual'],['3 growth tests completed, with a decision each','manual'],['2 new client case studies published','manual']]}]}
+function krPct(k){const p=plan(),a=st.act,t=st.tgt;if(k[1]==='won')return p.wins?a.won/p.wins:0;if(k[1]==='pipe')return p.pipe?a.sourced/p.pipe:0;if(k[1]==='opp')return p.opp?a.opp/p.opp:0;if(k[1]==='sql')return p.sql?a.sql/p.sql:0;if(k[1]==='mqlsal')return a.mql&&t.mqlSal?(a.sal/a.mql)/(t.mqlSal/100):0;return(k[2]||0)/100}
 function rOKR(){if(!st.okr)st.okr=okrDef();
  $('#okrs').innerHTML=st.okr.map((o,i)=>`<div class="okr"><span class="lbl v">Objective ${i+1}</span><input class="o" type="text" data-o="${i}" value="${esc(o.o)}" aria-label="Objective ${i+1}"><table><tbody>${o.kr.map((k,j)=>{const pc=Math.max(0,Math.min(1,krPct(k)));return `<tr><td style="width:2.2rem;color:var(--mute);font-size:.78rem">KR${j+1}</td><td><input type="text" data-k="${i}-${j}" value="${esc(k[0])}" aria-label="Key result"></td><td class="pct">${k[1]==='manual'?`<input type="number" min="0" max="100" data-kp="${i}-${j}" value="${k[2]||0}" style="width:4.5rem" aria-label="Progress %"> %`:`<span class="note" style="margin:0">from Measure</span>`}<div class="pr"><i style="width:${pc*100}%"></i></div></td><td style="width:3rem;text-align:right;font-weight:600">${Math.round(pc*100)}%</td></tr>`}).join('')}</tbody></table></div>`).join('')+`<button class="lnk" id="okr-r" type="button">Reset OKRs to the targets in step 1</button>`;
  $$('[data-o]').forEach(x=>x.oninput=()=>{st.okr[+x.dataset.o].o=x.value;save()});
@@ -629,11 +724,11 @@ function rSum(){const p=plan(),t=st.tgt;
  $('#sum-sub').textContent=`${eur(t.rev)} closed-won target this quarter, ${st.rows.length} campaigns across ${new Set(st.rows.map(r=>r.t)).size} stages.`;
  $('#sk').innerHTML=[[p.mql,'MQLs'],[p.sal,'SALs'],[p.sql,'SQLs'],[p.opp,'opportunities',1],[eur(p.pipe),'pipeline']].map(k=>`<div class="kpi${k[2]?' hl':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  $('#sf').innerHTML=FUN.map((f,i)=>`<div class="fs"><div class="fb" style="background:${f[2]};width:${100-i*8}%"><b>${f[0]}</b><small>${st.rows.filter(r=>f[1].includes(r.t)).length} campaigns</small></div><div class="fc">${st.rows.filter(r=>f[1].includes(r.t)).map(r=>`<span title="${esc(r.w)}">${esc(r.c)}</span>`).join('')}</div></div>`).join('');
- const T1=ACC().map(a=>({...a,sc:score(a)})).filter(a=>tier(a.sc)==='Tier 1');
+ const T1=ACC().map(a=>({...a,sc:(a.fit)})).filter(a=>tier(a.sc)==='Tier 1');
  $('#sa').innerHTML=`<ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li><b>Industries:</b> ${esc(st.indOn.join(', ')||'—')}</li><li><b>Markets:</b> ${esc(st.geoOn.join(', ')||'—')} · ${esc(st.sizeOn.join(', ')||'—')}</li><li><b>Situations:</b> ${esc(st.bizOn.join('; ')||'—')}</li><li><b>Personas:</b> ${esc(st.persOn.join(', ')||'—')}</li><li><b>Tier 1 accounts:</b> ${esc(T1.map(a=>a.n).join(', ')||'—')}</li></ul>`;
  if(!st.okr)st.okr=okrDef();
  $('#so').innerHTML=st.okr.map((o,i)=>`<p style="margin:.2rem 0;font-size:.9rem"><b>O${i+1}. ${esc(o.o)}</b></p><ul style="margin:0 0 .5rem;padding-left:1.1rem;font-size:.86rem">${o.kr.map(k=>`<li>${esc(k[0])}</li>`).join('')}</ul>`).join('')}
-function md(){const p=plan(),t=st.tgt;const L=[`# Growth plan · ${eur(t.rev)} closed-won target`,'',`## Funnel`,`- ${p.mql} MQLs → ${p.sal} SALs → ${p.sql} SQLs → ${p.opp} opportunities (${eur(p.pipe)}) → ${p.wins} wins`,`- Budget ${eur(t.budget)}: ${eur(p.cpm)} per MQL, ${eur(p.per)} per opportunity`,'',`## Definitions`,`- MQL: ${st.defs.mql}`,`- SAL: ${st.defs.sal}`,`- SQL: ${st.defs.sql}`,'',`## ICP`,`- Industries: ${st.indOn.join(', ')}`,`- Markets: ${st.geoOn.join(', ')} · ${st.sizeOn.join(', ')}`,`- Situations: ${st.bizOn.join('; ')}`,`- Services: ${st.svcOn.join(', ')}`,`- Personas: ${st.persOn.join(', ')}`,'',`## Accounts`].concat(ACC().map(a=>({...a,sc:score(a)})).sort((x,y)=>y.sc-x.sc).map(a=>`- ${a.n} (${a.ind}, ${a.c}) · segment ${a.seg+1} · ${a.sc} · ${tier(a.sc)}${a.sig.length?' · '+a.sig[0][0]:''}`),['',`## Campaign playbook`]);
+function md(){const p=plan(),t=st.tgt;const L=[`# Growth plan · ${eur(t.rev)} closed-won target`,'',`## Funnel`,`- ${p.mql} MQLs → ${p.sal} SALs → ${p.sql} SQLs → ${p.opp} opportunities (${eur(p.pipe)}) → ${p.wins} wins`,`- Budget ${eur(t.budget)}: ${eur(p.cpm)} per MQL, ${eur(p.per)} per opportunity`,'',`## Definitions`,`- MQL: ${st.defs.mql}`,`- SAL: ${st.defs.sal}`,`- SQL: ${st.defs.sql}`,'',`## ICP`,`- Industries: ${st.indOn.join(', ')}`,`- Markets: ${st.geoOn.join(', ')} · ${st.sizeOn.join(', ')}`,`- Situations: ${st.bizOn.join('; ')}`,`- Services: ${st.svcOn.join(', ')}`,`- Personas: ${st.persOn.join(', ')}`,'',`## Accounts`].concat(ACC().map(a=>({...a,sc:(a.fit)})).sort((x,y)=>y.sc-x.sc).map(a=>`- ${a.n} (${a.ind}, ${a.c}) · segment ${a.seg+1} · ${a.sc} · ${tier(a.sc)}${a.sig.length?' · '+a.sig[0][0]:''}`),['',`## Campaign playbook`]);
  TYPES.forEach(ty=>{const rs=st.rows.filter(r=>r.t===ty[0]);if(!rs.length)return;L.push('',`### ${ty[1]}`);rs.forEach(r=>L.push(`- **${r.c}** · ${r.a} · ${r.o} · owner: ${r.w} · metric: ${r.m}`))});
  L.push('',`## OKRs`);(st.okr||okrDef()).forEach((o,i)=>{L.push(`- O${i+1}. ${o.o}`);o.kr.forEach(k=>L.push(`  - ${k[0]}`))});return L.join('\n')}
 $('#md').onclick=()=>dl('growth-plan.md',md(),'text/markdown');
